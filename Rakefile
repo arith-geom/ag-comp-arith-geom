@@ -25,7 +25,7 @@ end
 namespace :audit do
   desc "Report duplicate, oversized, unreferenced, and mislabeled assets"
   task :assets do
-    sh "#{python} scripts/audit_assets.py"
+    sh "#{python} scripts/audit_assets.py --strict"
   end
 end
 

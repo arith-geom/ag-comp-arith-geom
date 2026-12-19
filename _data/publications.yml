@@ -427,8 +427,8 @@ publications:
     status: Journal Article
     type: Article
     pdfs:
-      - label: PDF
-        file: https://jtnb.centre-mersenne.org/article/JTNB_2019__31_3_727_0.pdf
+      - label: arXiv PDF
+        file: https://arxiv.org/pdf/1807.10082
   - title: "A control theorem for p-adic automorphic forms and Teitelbaum’s L-invariant"
     slug: published-version-2
     year: "2019"

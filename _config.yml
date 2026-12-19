@@ -81,8 +81,6 @@ exclude:
   - e2e/
   - docs/
   - SECURITY.md
-  # The legacy upload contains a university HTML page, not a PDF.
-  - assets/uploads/Boeckle.pdf
   - vendor/bundle/
   - vendor/cache/
   - vendor/gems/

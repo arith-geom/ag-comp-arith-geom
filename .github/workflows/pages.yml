@@ -37,9 +37,9 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           base="${PAGE_URL%/}/"
-          for path in robots.txt sitemap.xml; do
+          for path in robots.txt sitemap.xml sitemap.txt; do
             code=$(curl --fail --silent --show-error --retry 3 --retry-all-errors \
-              --max-time 20 -w '%{http_code}' "${base}${path}" -o "${RUNNER_TEMP}/${path}")
+              --max-time 20 -w '%{http_code}' "${base}${path}?deploy=${GITHUB_SHA}" -o "${RUNNER_TEMP}/${path}")
             if [ "$code" != "200" ]; then
               echo "::error::${base}${path} returned HTTP ${code}"
               exit 1
@@ -49,4 +49,14 @@ jobs:
             echo "::error::robots.txt does not advertise the sitemap"
             exit 1
           fi
-          echo "robots.txt and sitemap.xml verified at ${base}"
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"])
+          urls = ET.parse(root / "sitemap.xml").findall("{*}url/{*}loc")
+          if not urls or [url.text for url in urls] != (root / "sitemap.txt").read_text().splitlines():
+              raise SystemExit("Live XML and text sitemaps disagree")
+          print(f"Verified {len(urls)} URLs in both live sitemaps")
+          PY

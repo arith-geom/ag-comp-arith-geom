@@ -47,6 +47,12 @@ class SeoTest(unittest.TestCase):
             encoding="utf-8",
         )
 
+        (self.site / "sitemap.txt").write_text(f"{base}\n{base}de/\n", encoding="utf-8")
+
+    def test_incomplete_text_sitemap(self):
+        (self.site / "sitemap.txt").write_text(check_seo.PUBLIC_ROOT, encoding="utf-8")
+        self.check("expected the same URL list")
+
     def replace(self, path, before, after):
         file = self.site / path
         text = file.read_text(encoding="utf-8")

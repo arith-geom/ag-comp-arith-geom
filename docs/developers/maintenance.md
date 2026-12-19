@@ -87,6 +87,14 @@ moving or removing a document, check its published URL, generated pages and cour
 materials. Confirm any replacement with the content owner, especially when a file’s
 contents disagree with its extension. See the [upload guide](../uploading-files.md).
 
+## Check sitemap reporting
+
+The build publishes `sitemap.xml` and a plain-text `sitemap.txt` derived from the
+same canonical URLs. The deployment job compares both live files. If Search
+Console reports a fetch failure, open the sitemap's details and test the URL
+live. Check the exact property and path before submitting the text version.
+Submission confirms receipt. Check the discovered page count separately.
+
 ## Check external links
 
 The [external link check](../../.github/workflows/external-links.yml) runs monthly

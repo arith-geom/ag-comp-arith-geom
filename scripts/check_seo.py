@@ -234,6 +234,13 @@ def main() -> int:
         if len(sitemap_urls) != len(set(sitemap_urls)):
             errors.append("_site/sitemap.xml: contains duplicate URLs")
 
+    try:
+        text_urls = (SITE_DIR / "sitemap.txt").read_text(encoding="utf-8").splitlines()
+        if not text_urls or text_urls != sitemap_urls:
+            errors.append("_site/sitemap.txt: expected the same URL list as sitemap.xml")
+    except (OSError, UnicodeError) as error:
+        errors.append(f"_site/sitemap.txt: cannot read text sitemap: {error}")
+
     missing_from_sitemap = sorted(set(alternates) - set(sitemap_urls))
     for url in missing_from_sitemap:
         errors.append(f"_site/sitemap.xml: missing canonical URL {url}")

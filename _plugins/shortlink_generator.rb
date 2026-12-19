@@ -18,7 +18,7 @@ module Jekyll
     # Keep these top-level routes in sync with scripts/validate.py.
     RESERVED = %w[
       . .. assets docs contact home links members publications research teaching
-      index.html favicon.ico robots.txt feed.xml sitemap.xml search-index.json 404.html
+      index.html favicon.ico robots.txt feed.xml sitemap.xml sitemap.txt search-index.json 404.html
     ].freeze
 
     def generate(site)

@@ -22,7 +22,7 @@ jobs:
         env:
           JEKYLL_ENV: production
       - name: Check public HTTP links
-        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8  # v2.9.0
         with:
           # Resolve root-relative paths before filtering out local files.
           # The production build checks those links with HTMLProofer.

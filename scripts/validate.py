@@ -20,7 +20,7 @@ SAFE_FILENAME = re.compile(r"^[A-Za-z0-9._-]+$")
 RESERVED_SHORTLINKS = {
     ".", "..", "assets", "docs", "contact", "home", "links", "members",
     "publications", "research", "teaching", "index.html", "favicon.ico",
-    "robots.txt", "feed.xml", "sitemap.xml", "search-index.json", "404.html",
+    "robots.txt", "feed.xml", "sitemap.xml", "sitemap.txt", "search-index.json", "404.html",
 }
 INVALID_URL_CHAR = re.compile(r"[\s\x00-\x1f\x7f-\x9f\\]")
 EMAIL_ADDRESS = re.compile(r"[\w%+'-]+(?:\.[\w%+'-]+)*@[\w-]+(?:\.[\w-]+)+")
@@ -29,7 +29,6 @@ SENSITIVE_QUERY_PARAMETER = re.compile(
     re.IGNORECASE,
 )
 UPLOAD_EXTENSIONS = {".gif", ".jpeg", ".jpg", ".pdf", ".png", ".svg", ".webp"}
-LEGACY_UPLOAD_MISMATCHES = {"assets/uploads/Boeckle.pdf"}
 
 
 def has_safe_path_components(path: PurePosixPath) -> bool:
@@ -132,7 +131,8 @@ class Validator:
             if not path.is_file():
                 continue
             relative = path.relative_to(ROOT)
-            relative_name = relative.as_posix()
+            if path == UPLOADS_DIR / ".gitkeep":
+                continue
             upload_path = path.relative_to(UPLOADS_DIR)
             if not has_safe_path_components(PurePosixPath(upload_path.as_posix())):
                 self.error(f"{relative}: path contains unsafe characters")
@@ -157,12 +157,7 @@ class Validator:
                 except OSError as error:
                     self.warning(f"{relative}: cannot inspect file type: {error}")
                     continue
-                if not is_pdf and relative_name in LEGACY_UPLOAD_MISMATCHES:
-                    self.warning(
-                        f"{relative}: legacy file is not a PDF; replace it through a "
-                        "content-reviewed asset change"
-                    )
-                elif not is_pdf:
+                if not is_pdf:
                     self.error(f"{relative}: file content does not match its .pdf extension")
 
     def validate_pages_cms(self) -> None:
