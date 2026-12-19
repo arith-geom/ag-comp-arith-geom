@@ -14,27 +14,6 @@
           defer></script>
 {% endif %}
 <script>
-  // Ensure navigation helpers are available to search.js in case it loads first
-  if (!window.prefixBase) {
-    window.__BASEURL__ = window.__BASEURL__ || '';
-    window.prefixBase = function(path) {
-      if (!path) return path;
-      if (/^https?:\/\//.test(path)) return path;
-      if (window.__BASEURL__ && path.startsWith(window.__BASEURL__ + '/')) return path;
-      if (path.startsWith('/')) return (window.__BASEURL__ || '') + path;
-      return path;
-    };
-  }
-  // Patch anchor navigation for root-relative hrefs
-  (function(){
-    document.addEventListener('click', function(e){
-      const a = e.target.closest('a[href^="/"]');
-      if (!a) return;
-      const href = a.getAttribute('href');
-      if (!href || /^https?:\/\//.test(href)) return;
-      a.setAttribute('href', window.prefixBase(href));
-    }, true);
-  })();
   // Patch <img src="/..."> and other asset URLs after DOMContentLoaded
   document.addEventListener('DOMContentLoaded', function(){
     const fixAttr = (el, attr) => {
@@ -43,9 +22,9 @@
         el.setAttribute(attr, window.prefixBase(v));
       }
     };
-    document.querySelectorAll('img[src^="/"], script[src^="/"], link[href^="/"], a[href^="/"], source[srcset^="/"]').forEach(el => {
+    document.querySelectorAll('img[src^="/"], script[src^="/"], link[href^="/"], source[srcset^="/"]').forEach(el => {
       const tag = el.tagName;
-      if (tag === 'A' || tag === 'LINK') fixAttr(el, 'href');
+      if (tag === 'LINK') fixAttr(el, 'href');
       else if (tag === 'SOURCE') fixAttr(el, 'srcset');
       else fixAttr(el, 'src');
     });

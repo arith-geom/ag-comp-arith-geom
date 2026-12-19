@@ -1,5 +1,6 @@
 ---
-description: ''
+description: "Drinfeld modular varieties and modular forms over global function fields."
+mathjax: true
 featured: false
 layout: page
 order: 2

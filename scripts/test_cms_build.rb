@@ -28,6 +28,7 @@ class CmsBuildTest < Minitest::Test
 
       config = Jekyll.configuration(
         "source" => source, "destination" => output, "baseurl" => "/group",
+        "url" => "https://example.org",
         "quiet" => true, "disable_disk_cache" => true
       )
       Jekyll::Site.new(config).process
@@ -62,6 +63,30 @@ class CmsBuildTest < Minitest::Test
       links = slugs.map { |slug| { "slug" => slug, "target" => "/research/" } }
       error = assert_raises(Jekyll::Errors::FatalException) { build(links: links) }
       assert_includes error.message, "shortlinks.yml"
+    end
+  end
+
+  def test_shortlink_cycles_abort_before_writing_redirects
+    [
+      { "intro" => "/intro/?source=menu#top" },
+      { "intro" => "https://example.org/group/intro/index.html" },
+      { "intro" => "/start", "start" => "/finish/", "finish" => "https://example.org/group/intro/" }
+    ].each do |routes|
+      links = routes.map { |slug, target| { "slug" => slug, "target" => target } }
+      error = assert_raises(Jekyll::Errors::FatalException) { build(links: links) }
+      assert_includes error.message, "redirect cycle"
+      assert_includes error.message, "intro"
+    end
+  end
+
+  def test_shortlink_chains_may_end_at_other_projects_or_hosts
+    links = [
+      { "slug" => "intro", "target" => "/start/" },
+      { "slug" => "start", "target" => "https://example.org/other/intro/" },
+      { "slug" => "external", "target" => "https://other.example.org/group/external/" }
+    ]
+    build(links: links) do |output|
+      links.each { |link| assert File.file?(File.join(output, link["slug"], "index.html")) }
     end
   end
 

@@ -21,6 +21,8 @@
 }
 
 .course-card {
+  --bs-dark-rgb: 51, 45, 45;
+
   border: 1px solid var(--border-color);
   border-radius: v.$radius-sm;
   padding: 0.5rem;
@@ -52,6 +54,33 @@
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: 0.5rem;
+
+    // Preserve the resource buttons without loading MDB on the course list.
+    .btn.btn-sm {
+      border-width: 2px;
+      padding: 0.25rem 0.875rem 0.1875rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.5;
+      text-transform: uppercase;
+      vertical-align: bottom;
+    }
+
+    .btn-outline-primary {
+      --bs-btn-color: #3b71ca;
+      --bs-btn-border-color: #3b71ca;
+      --bs-btn-hover-color: #386bc0;
+      --bs-btn-hover-bg: #f5f8fc;
+      --bs-btn-hover-border-color: #2f5aa2;
+    }
+
+    .btn-outline-danger {
+      --bs-btn-color: #dc4c64;
+      --bs-btn-border-color: #dc4c64;
+      --bs-btn-hover-color: #d1485f;
+      --bs-btn-hover-bg: #fdf6f7;
+      --bs-btn-hover-border-color: #b03d50;
+    }
 
     .resource-link {
       color: var(--link-color);

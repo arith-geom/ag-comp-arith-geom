@@ -1,5 +1,6 @@
 ---
-description: ''
+description: "How Galois representations connect number fields, algebraic geometry and modular forms."
+mathjax: true
 featured: false
 layout: page
 order: 1

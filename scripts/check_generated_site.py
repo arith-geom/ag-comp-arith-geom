@@ -6,7 +6,9 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
+import yaml
 from bs4 import BeautifulSoup
 
 
@@ -25,6 +27,8 @@ def main() -> int:
         return 1
 
     errors: list[str] = []
+    config = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))
+    baseurl = (config.get("baseurl") or "").rstrip("/")
     for name in DEVELOPMENT_PATHS:
         if (SITE_DIR / name).exists():
             errors.append(f"_site/{name}: development files must be excluded from deployment")
@@ -61,6 +65,12 @@ def main() -> int:
             for element in soup.find_all(tag):
                 if element.has_attr(attribute) and not str(element[attribute]).strip():
                     errors.append(f"{relative}: empty {tag}[{attribute}]")
+                if tag == "a" and baseurl:
+                    href = str(element.get("href", "")).strip()
+                    if href.startswith("/") and not href.startswith("//"):
+                        route = urlsplit(href).path
+                        if route != baseurl and not route.startswith(baseurl + "/"):
+                            errors.append(f"{relative}: link {href!r} is missing project prefix {baseurl!r}")
 
     search_index_path = SITE_DIR / "search-index.json"
     try:

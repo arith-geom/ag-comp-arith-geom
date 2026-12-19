@@ -53,7 +53,11 @@ def main() -> int:
         if soup.select('script[src*="mdb.umd.min.js"]'):
             errors.append(f"/{relative}: unused MDB JavaScript is still loaded")
 
-    for relative in ("publications", "research", "teaching"):
+    if load_page("teaching").select_one('link[href*="mdb.min.css"]'):
+        errors.append("/teaching/: resource buttons should not require the full MDB stylesheet")
+
+    for relative in ("publications", "research", "teaching", "research/galois-representations",
+                     "research/drinfeld-modular-forms"):
         if not load_page(relative).select_one("#MathJax-script"):
             errors.append(f"/{relative}: MathJax is required but missing")
 

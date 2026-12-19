@@ -39,7 +39,7 @@ excerpt_separator: ""
               {% endif %}
               <div class="member-header-info">
                 <h3 class="member-name {% if member.name.size > 25 %}long-name{% endif %}">
-                  {% assign member_slug = member.name | slugify: "latin" %}
+                  {% assign member_slug = member.name | slugify: "latin" | slice: 0, 101 %}
                   <a href="{{ '/members/' | append: member_slug | append: '/' | relative_url }}" class="text-reset text-decoration-none stretched-link">{{ member.name | escape }}</a>
                 </h3>
                 <p class="member-role">{{ member.role | escape }}</p>
@@ -76,7 +76,7 @@ excerpt_separator: ""
     "numberOfItems": {{ all_members.size }},
     "itemListElement": [
       {% for member in all_members %}
-        {% assign member_slug = member.name | slugify: "latin" %}
+        {% assign member_slug = member.name | slugify: "latin" | slice: 0, 101 %}
         {
           "@type": "ListItem",
           "position": {{ forloop.index }},

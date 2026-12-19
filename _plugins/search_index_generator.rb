@@ -64,7 +64,7 @@ module Jekyll
     private
 
     def add_navigation(entries, site)
-      pages_by_url = site.pages.each_with_object({}) { |page, result| result[page.url] = page }
+      pages_by_url = (site.pages + site.documents).to_h { |page| [page.url, page] }
       Array(site.data['navigation']).each do |item|
         page = pages_by_url[item['url']]
         SiteSearchIndex.add(
