@@ -6,7 +6,11 @@ import unittest
 from pathlib import Path
 from urllib.parse import urljoin
 
-from check_generated_site import check_citations, check_links, check_search
+from bs4 import BeautifulSoup
+
+from check_generated_site import (
+    check_citations, check_links, check_search, check_translations, is_resource, language_switch,
+)
 
 
 class GeneratedSiteTests(unittest.TestCase):
@@ -79,6 +83,53 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertEqual(check_citations(page, set(files)), [])
         (page.parent / "citation.bib").write_bytes(b"")
         self.assertTrue(check_citations(page, set(files)))
+
+    def test_language_switch_must_match_alternate(self):
+        page = "https://example.org/group/members/ada/"
+        target = "https://example.org/group/de/mitglieder/ada/"
+        html = f'''<html lang="en"><link rel="alternate" hreflang="de" href="{target}">
+                   <header class="header-main"><a class="language-switch" hreflang="de"
+                   href="../../de/mitglieder/ada/">DE</a></header></html>'''
+        errors = []
+        self.assertEqual(language_switch(BeautifulSoup(html, "html.parser"), page, errors), target)
+        self.assertFalse(errors)
+        for bad in (html.replace("language-switch", "other"), html.replace(">DE<", ">EN<"),
+                    html.replace("../../de/mitglieder/ada/", "../../de/")):
+            with self.subTest(bad=bad):
+                errors = []
+                language_switch(BeautifulSoup(bad, "html.parser"), page, errors)
+                self.assertTrue(errors)
+
+    def test_translated_detail_links_resolve_to_identical_resources(self):
+        root = "https://example.org/group/"
+        en = root + "publications/paper/"
+        de = root + "de/publikationen/paper/"
+        switches = {en: de, de: en}
+        resources = {
+            en: {urljoin(en, href) for href in ("../../notes.PDF#page=5", "citation.ris",
+                                               "//publisher.example/item", "../export?id=4")},
+            de: {urljoin(de, href) for href in ("../../../notes.PDF#page=5", "/group/publications/paper/citation.ris",
+                                               "https://publisher.example/item", "/group/publications/export?id=4")},
+        }
+        self.assertEqual(check_translations(switches, resources, root), [])
+        self.assertFalse(is_resource(en, root, False))
+        for link in resources[en]:
+            with self.subTest(link=link):
+                self.assertTrue(is_resource(link, root, "export?" in link))
+                missing = {en: resources[en], de: resources[de] - {link}}
+                self.assertIn(link, " ".join(check_translations(switches, missing, root)))
+        self.assertTrue(check_translations({en: de}, resources, root))
+        self.assertTrue(check_translations({en: en}, resources, root))
+
+    def test_overviews_can_localize_catalogues_but_must_share_pdfs(self):
+        root = "https://example.org/group/"
+        en = root + "teaching/"
+        de = root + "de/lehre/"
+        switches = {en: de, de: en}
+        resources = {en: {"https://university.example/en/"}, de: {"https://university.example/de/"}}
+        self.assertEqual(check_translations(switches, resources, root), [])
+        resources[de].add("https://university.example/notes.pdf")
+        self.assertTrue(check_translations(switches, resources, root))
 
 
 if __name__ == "__main__":

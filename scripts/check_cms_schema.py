@@ -41,20 +41,21 @@ def check_fields(fields: Any, records: list[tuple[str, Any]], schema: str) -> li
 
     for name, field in definitions.items():
         location = f"{schema}.{name}"
-        is_list = field.get("type") == "list"
-        repeated = is_list or field.get("list") is True or isinstance(field.get("list"), dict)
-        element = field.get("field") if is_list else field
-        kind = element.get("type") if isinstance(element, dict) else None
+        if field.get("type") == "list" or "field" in field or "hint" in field:
+            errors.append(f"{location}: obsolete CMS syntax, use list and description properties")
+            continue
+        repeated = field.get("list") is True or isinstance(field.get("list"), dict)
+        kind = field.get("type")
         if not isinstance(kind, str) or not kind:
             errors.append(f"{location}: missing field type")
             continue
         if kind == "select":
-            options = element.get("options")
+            options = field.get("options")
             values = options.get("values") if isinstance(options, dict) else None
             if not isinstance(values, list) or not values:
                 errors.append(f"{location}: expected a non-empty options.values list")
                 continue
-            if "default" in element and element["default"] not in values:
+            if "default" in field and field["default"] not in values:
                 errors.append(f"{location}: default must be one of {values!r}")
 
         entries = []
@@ -66,9 +67,6 @@ def check_fields(fields: Any, records: list[tuple[str, Any]], schema: str) -> li
                     errors.append(f"{key}: required field is empty")
                 continue
             if repeated:
-                # Older profiles store research interests in a single text field.
-                if location == LEGACY_TEXT_LIST and isinstance(value, str):
-                    value = [value]
                 if not isinstance(value, list):
                     errors.append(f"{key}: expected a list")
                     continue
@@ -77,7 +75,7 @@ def check_fields(fields: Any, records: list[tuple[str, Any]], schema: str) -> li
                 entries.append((key, value))
 
         if kind == "object":
-            errors.extend(check_fields(element.get("fields"), entries, location))
+            errors.extend(check_fields(field.get("fields"), entries, location))
             continue
         for key, value in entries:
             if isinstance(value, (dict, list)) or value is None:

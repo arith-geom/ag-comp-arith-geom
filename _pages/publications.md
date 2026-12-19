@@ -4,6 +4,7 @@ permalink: "/publications/"
 nav: true
 nav_order: 5
 show_title: false
+has_content_h1: true
 mathjax: true
 order: 100
 title: Publications
@@ -13,14 +14,19 @@ scripts:
   - /assets/js/publication-search.js
 ---
 
+{% if page.lang == 'de' %}
+  {% assign publication_search = "Publikationen durchsuchen" %}
+{% else %}
+  {% assign publication_search = "Search publications" %}
+{% endif %}
 <div class="publications-container">
   <header class="publication-page-heading">
-    <h1 id="publications-heading">Publications</h1>
-    <p>Browse articles, preprints, books, and software from the research group.</p>
+    <h1 id="publications-heading">{{ page.title | escape }}</h1>
+    <p>{% if page.lang == 'de' %}Hier finden Sie Artikel, Preprints, Bücher und Software der Forschungsgruppe.{% else %}Browse articles, preprints, books, and software from the research group.{% endif %}</p>
   </header>
-  <section class="publication-search-panel" aria-label="Filter publications">
-    <form class="publication-search" role="search" aria-label="Search publications" novalidate>
-      <label class="visually-hidden" for="publication-search-input">Search publications</label>
+  <section class="publication-search-panel" aria-label="{% if page.lang == 'de' %}Publikationen filtern{% else %}Filter publications{% endif %}">
+    <form class="publication-search" role="search" aria-label="{{ publication_search }}" novalidate>
+      <label class="visually-hidden" for="publication-search-input">{{ publication_search }}</label>
       <div class="publication-search-control">
         <i class="fas fa-search" aria-hidden="true"></i>
         <input
@@ -28,16 +34,16 @@ scripts:
           type="search"
           inputmode="search"
           autocomplete="off"
-          placeholder="Search publications"
+          placeholder="{{ publication_search }}"
           aria-controls="publication-grid"
           aria-describedby="publication-result-count"
         >
-        <button type="button" class="publication-search-clear" aria-label="Clear publication search" hidden>Clear</button>
+        <button type="button" class="publication-search-clear" aria-label="{% if page.lang == 'de' %}Suche zurücksetzen{% else %}Clear publication search{% endif %}" hidden>{% if page.lang == 'de' %}Löschen{% else %}Clear{% endif %}</button>
       </div>
     </form>
     <div class="search-results-header" aria-live="polite" aria-atomic="true">
       <i class="fas fa-list" aria-hidden="true"></i>
-      <span class="results-count" id="publication-result-count">{{ site.data.publications.publications.size }} publications</span>
+      <span class="results-count" id="publication-result-count">{{ site.data.publications.publications.size }} {% if page.lang == 'de' %}Publikationen{% else %}publications{% endif %}</span>
     </div>
   </section>
   <div class="publication-grid" id="publication-grid">
@@ -76,7 +82,7 @@ scripts:
         <div class="publication-sidebar">
           {% if pub.status %}
             <span class="publication-status text-decoration-none badge-custom badge-custom-{{ pub.status | slugify: 'latin' }}">
-              <i class="fas {% case pub.status %}{% when 'Journal Article' %}fa-newspaper{% when 'Book' %}fa-book{% when 'Submitted' %}fa-file-import{% when 'Preprint' %}fa-file-alt{% else %}fa-file{% endcase %}"></i> {{ pub.status | escape }}
+              <i class="fas {% case pub.status %}{% when 'Journal Article' %}fa-newspaper{% when 'Book' %}fa-book{% when 'Submitted' %}fa-file-import{% when 'Preprint' %}fa-file-alt{% else %}fa-file{% endcase %}"></i> {% include publication-label.html label=pub.status %}
             </span>
           {% endif %}
           {% if pub.mr_number and pub.mr_number != "" %}
@@ -86,18 +92,18 @@ scripts:
           {% endif %}
           {% if pub.type == "Article" %}
             <span class="badge-custom badge-custom-danger">
-              <i class="fas fa-file-pdf"></i> Article
+              <i class="fas fa-file-pdf"></i> {% include publication-label.html label=pub.type %}
             </span>
           {% endif %}
         </div>
       </div>
     {% endfor %}
   </div>
-  <p class="publication-search-empty" hidden>No publications match your search.</p>
+  <p class="publication-search-empty" hidden>{% if page.lang == 'de' %}Keine Publikationen gefunden.{% else %}No publications match your search.{% endif %}</p>
 
   {% if site.data.publications.software %}
   <div class="software-section mt-5">
-    <h2>Software Packages</h2>
+    <h2>{% if page.lang == 'de' %}Softwarepakete{% else %}Software Packages{% endif %}</h2>
     <div class="publication-grid">
       {% for software in site.data.publications.software %}
         {% assign safe_software_link = software.link | sanitize_url %}
@@ -115,18 +121,18 @@ scripts:
               {{ software.description | markdownify }}
             </div>
             <div class="publication-authors">
-              By {{ software.author | escape }}
+              {% if page.lang == 'de' %}Von{% else %}By{% endif %} {{ software.author | escape }}
             </div>
             {% if software.thesis and safe_thesis_link != "#" %}
             <div class="publication-links mt-2">
-               <a href="{{ safe_thesis_link | escape }}" target="_blank" rel="noopener noreferrer">Thesis</a>
+               <a href="{{ safe_thesis_link | escape }}" target="_blank" rel="noopener noreferrer">{% include publication-label.html label="Thesis" %}</a>
             </div>
             {% endif %}
           </div>
           <div class="publication-sidebar">
              {% if software.link and safe_software_link != "#" %}
              <a href="{{ safe_software_link | escape }}" target="_blank" rel="noopener noreferrer" class="btn-custom btn-custom-outline btn-custom-sm">
-                <i class="fas fa-code"></i> {{ software.link_text | escape }}
+                <i class="fas fa-code"></i> {% include publication-label.html label=software.link_text %}
              </a>
              {% endif %}
           </div>
@@ -148,11 +154,13 @@ scripts:
     "itemListElement": [
     {% for pub in ordered_pubs %}
     {% assign pub_slug = pub | publication_slug %}
+    {% assign pub_url = '/publications/' | append: pub_slug | append: '/' %}
+    {% if page.lang == 'de' %}{% assign pub_url = site.data.german_routes[pub_url] %}{% endif %}
     {
       "@type": "ListItem",
       "position": {{ forloop.index }},
       "name": {{ pub.title | jsonify }},
-      "url": {{ '/publications/' | append: pub_slug | append: '/' | absolute_url | jsonify }}
+      "url": {{ pub_url | absolute_url | jsonify }}
     }{% unless forloop.last %},{% endunless %}
     {% endfor %}
     ]

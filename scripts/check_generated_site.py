@@ -103,6 +103,56 @@ def check_citations(page: Path, linked: set[str]) -> list[str]:
     return errors
 
 
+def language_switch(soup: BeautifulSoup, url: str, errors: list[str]) -> str:
+    """Check the visible header link against the language advertised to search engines."""
+    language = "en" if soup.html.get("lang") == "de" else "de"
+    switches = soup.select(".header-main a.language-switch[href]")
+    if len(switches) != 1:
+        errors.append(f"{url}: expected one language switch, found {len(switches)}")
+        return ""
+    switch = switches[0]
+    alternate = soup.select_one(f'link[rel~="alternate"][hreflang="{language}"][href]')
+    try:
+        target = urljoin(url, switch["href"])
+        expected = urljoin(url, alternate["href"]) if alternate else None
+    except ValueError:
+        errors.append(f"{url}: invalid language switch URL")
+        return ""
+    if (switch.get("hreflang") != language or switch.get_text(strip=True).lower() != language
+            or target != expected):
+        errors.append(f"{url}: language switch does not match {language} alternate")
+    return target
+
+
+def check_translations(switches: dict[str, str], resources: dict[str, set[str]], root: str) -> list[str]:
+    errors = []
+    for url, target in switches.items():
+        if not target:
+            continue  # The missing or malformed switch was already reported.
+        if target == url or switches.get(target) != url:
+            errors.append(f"{url}: missing reciprocal language switch at {target!r}")
+            continue
+        route = url.removeprefix(root).strip("/").split("/")
+        if route[0] == "de":
+            continue
+        detail = len(route) > 1 and route[0] in {"members", "publications", "teaching", "research", "links"}
+        for page, other in ((url, target), (target, url)):
+            for missing in sorted(resources[other] - resources[page]):
+                # Overview pages may link to language-specific university pages.
+                if detail or is_download(missing, root):
+                    errors.append(f"{page}: missing translated resource from {other}: {missing}")
+    return errors
+
+
+def is_download(target: str, root: str) -> bool:
+    return (target.startswith(root + "assets/")
+            or unquote(urlsplit(target).path).lower().endswith((".pdf", ".bib", ".ris")))
+
+
+def is_resource(target: str, root: str, download: bool) -> bool:
+    return download or not target.startswith(root) or is_download(target, root)
+
+
 def main() -> int:
     if not SITE_DIR.is_dir():
         print("[ERROR] _site does not exist; build the site first.")
@@ -121,7 +171,10 @@ def main() -> int:
 
     pages = {}
     links = {}
+    switches = {}
+    resources = {}
     origin = config["url"].rstrip("/")
+    root = f"{origin}{baseurl}/"
     for path in sorted(SITE_DIR.rglob("*.html")):
         relative = path.relative_to(ROOT)
         soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
@@ -148,10 +201,15 @@ def main() -> int:
             if not str(frame.get("title", "")).strip():
                 errors.append(f"{relative}: iframe is missing a title")
 
-        source_url = f"{origin}{baseurl}/{source}"
+        source_url = root + source.removesuffix("index.html")
         directory = urljoin(source_url, ".")
+        robots = soup.select_one('meta[name="robots"]')
+        if not is_redirect and not (robots and "noindex" in robots.get("content", "").lower()):
+            switches[source_url] = language_switch(soup, source_url, errors)
+        resources[source_url] = set()
         downloads = set()
-        for tag, attribute in (("a", "href"), ("img", "src"), ("script", "src")):
+        for tag, attribute in (("a", "href"), ("img", "src"), ("script", "src"),
+                               ("object", "data"), ("embed", "src"), ("iframe", "src")):
             for element in soup.find_all(tag):
                 if not element.has_attr(attribute):
                     continue
@@ -169,11 +227,16 @@ def main() -> int:
                     if route != baseurl and not route.startswith(baseurl + "/"):
                         errors.append(f"{relative}: link {href!r} is missing project prefix {baseurl!r}")
                 links.setdefault(target, source)
+                if tag in {"a", "object", "embed", "iframe"} and is_resource(
+                    target, root, element.has_attr("download")
+                ):
+                    resources[source_url].add(target)
                 if tag == "a" and target.startswith(directory):
                     downloads.add(target.removeprefix(directory).split("?", 1)[0])
         if path.match("publications/*/index.html") and not is_redirect:
             errors.extend(check_citations(path, downloads))
 
+    errors.extend(check_translations(switches, resources, root))
     errors.extend(check_links(SITE_DIR, pages, links, baseurl, origin))
     search_index_path = SITE_DIR / "search-index.json"
     try:

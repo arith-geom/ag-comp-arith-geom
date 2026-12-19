@@ -17,7 +17,19 @@ excerpt_separator: ""
     {% assign section_slug = section.title | slugify: "latin" %}
     {% assign layout_class = section.layout | default: "medium" | prepend: "section-layout-" %}
     <div class="member-section member-section-{{ section_slug }} {{ layout_class }}">
-      <h2 class="section-title">{{ section.title | escape }}</h2>
+      <h2 class="section-title">
+        {% if page.lang == "de" %}
+          {% case section.title %}
+            {% when "Head" %}Leitung
+            {% when "Secretary" %}Sekretariat
+            {% when "Members" %}Mitglieder
+            {% when "Former Members" %}Ehemalige Mitglieder
+            {% else %}{{ section.title | escape }}
+          {% endcase %}
+        {% else %}
+          {{ section.title | escape }}
+        {% endif %}
+      </h2>
       <div class="content-grid {{ section_slug }}-grid">
 
 
@@ -28,7 +40,7 @@ excerpt_separator: ""
               {% if section.title != "Former Members" %}
               <div class="member-photo-container">
                 {% if member.photo %}
-                  <img src="{{ member.photo | relative_url | escape }}" alt="Photo of {{ member.name | escape }}"
+                  <img src="{{ member.photo | relative_url | escape }}" alt="{% if page.lang == 'de' %}Foto von{% else %}Photo of{% endif %} {{ member.name | escape }}"
                     class="member-photo" width="{{ photo_size }}" height="{{ photo_size }}"
                     loading="{{ photo_loading }}" decoding="async">
                   {% assign photo_loading = "lazy" %}
@@ -42,7 +54,7 @@ excerpt_separator: ""
                   {% assign member_slug = member | member_slug %}
                   <a href="{{ '/members/' | append: member_slug | append: '/' | relative_url }}" class="text-reset text-decoration-none stretched-link">{{ member.name | escape }}</a>
                 </h3>
-                <p class="member-role">{{ member.role | escape }}</p>
+                <p class="member-role">{% include member-role.html role=member.role %}</p>
               </div>
             </div>
             {% if member.description %}
@@ -70,11 +82,13 @@ excerpt_separator: ""
     "numberOfItems": {{ all_members.size }},
     "itemListElement": [
       {% for member in all_members %}
+        {% assign profile_url = member.url %}
+        {% if page.lang == "de" %}{% assign profile_url = site.data.german_routes[member.url] | default: member.url %}{% endif %}
         {
           "@type": "ListItem",
           "position": {{ forloop.index }},
           "name": {{ member.title | jsonify }},
-          "url": {{ member.url | absolute_url | jsonify }}
+          "url": {{ profile_url | absolute_url | jsonify }}
         }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     ]

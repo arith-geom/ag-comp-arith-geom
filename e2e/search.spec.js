@@ -106,5 +106,12 @@ test('German queries show the localized destination and result count', async ({ 
   const link = page.locator('#site-search-results a').first();
   await expect(link).toHaveAttribute('href', /\/de\/kontakt\/$/);
   await link.click();
+  await page.waitForURL('**/de/kontakt/', { waitUntil: 'load' });
   await expect(page.locator('html')).toHaveAttribute('lang', /^de/);
+  await page.keyboard.press('/');
+  await page.locator('#site-search-input').fill('10.48550/arXiv.2502.10799');
+  await expect(link).toHaveAttribute('href', /\/de\/publikationen\/on-the-image-of-automorphic-galois-representations\/$/);
+  await link.click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.locator('.publication-page')).toBeVisible();
 });

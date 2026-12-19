@@ -881,7 +881,7 @@ courses:
             course_type: Lecture
             language: de
             body: |-
-              # Algebra 2
+              ## Algebra 2
 
               ## Sommersemester 2020
 
@@ -1942,7 +1942,7 @@ courses:
             course_type: Lecture
             language: de
             body: >-
-              # **Algebra 2** im Sommersemester 2017
+              ## **Algebra 2** im Sommersemester 2017
 
 
               **Dozent: Dr. Malte Witte**

@@ -48,14 +48,12 @@ class CmsSchemaTest(unittest.TestCase):
         self.assertIn("expected an object", self.check_terms(["Summer"])[0])
         self.assertIn("expected a single", self.check_terms([{"season": []}])[0])
 
-    def test_legacy_text_only_allowed_for_member_interests(self):
-        fields = [{"name": "research_interests", "type": "list", "field": {"type": "string"}}]
-        schema = ".pages.yml.members.sections.members"
-        for value in ("Geometry", ["Geometry", "Number theory"]):
-            records = [("profile", {"research_interests": value})]
-            self.assertEqual(check_fields(fields, records, schema), [])
-        legacy = [("other", {"research_interests": "Geometry"})]
-        self.assertIn("expected a list", check_fields(fields, legacy, ".pages.yml.other")[0])
+    def test_reject_obsolete_cms_properties_even_without_records(self):
+        for options in ({"type": "list"}, {"field": {"type": "string"}}, {"hint": "Help"}):
+            field = {"name": "research_interests", "type": "text", **options}
+            self.assertIn("obsolete CMS syntax", check_fields([field], [], "members")[0])
+        field = {"name": "research_interests", "type": "text", "description": "Topics"}
+        self.assertEqual(check_fields([field], [("member", {"research_interests": "Geometry"})], "members"), [])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+{%- if page.lang == "de" -%}
+  {%- case include.role -%}
+    {%- when "Group Leader" -%}Gruppenleitung
+    {%- when "Assistant" -%}Assistenz
+    {%- when "PhD Student" -%}Promotion
+    {%- when "Former Member" -%}Ehemaliges Mitglied
+    {%- else -%}{{ include.role | escape }}
+  {%- endcase -%}
+{%- else -%}
+  {{- include.role | escape -}}
+{%- endif -%}

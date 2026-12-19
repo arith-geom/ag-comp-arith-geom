@@ -2,6 +2,21 @@
 layout: default
 ---
 
+{% assign teaching_url = '/teaching/' %}
+{% assign term = page.year | semester_title: page.semester %}
+{% assign course_type = page.course_type %}
+{% assign download_label = 'Download PDF' %}
+{% if page.lang == 'de' %}
+    {% assign teaching_url = site.data.german_routes[teaching_url] %}
+    {% assign term = term | replace: 'Winter Semester', 'Wintersemester' | replace: 'Summer Semester', 'Sommersemester' %}
+    {% case course_type %}
+        {% when 'Lecture' %}{% assign course_type = 'Vorlesung' %}
+        {% when 'Exercise' %}{% assign course_type = 'Übung' %}
+        {% when 'Other' %}{% assign course_type = 'Sonstiges' %}
+    {% endcase %}
+    {% assign download_label = 'PDF herunterladen' %}
+{% endif %}
+
 <div class="teaching-subpage mb-5 pb-5">
 
     <!-- Course Header -->
@@ -10,11 +25,9 @@ layout: default
             <div class="row align-items-center">
                 <div class="col-lg-8 offset-lg-2">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <span class="badge-custom badge-custom-primary">{{ page.year | semester_title: page.semester | escape }}</span>
-                        {% if page.course_type %}
-                        <span class="badge-custom badge-custom-light">{{
-                            page.course_type | escape
-                            }}</span>
+                        <span class="badge-custom badge-custom-primary">{{ term | escape }}</span>
+                        {% if course_type %}
+                        <span class="badge-custom badge-custom-light">{{ course_type | escape }}</span>
                         {% endif %}
                     </div>
                     <h1 class="h3 fw-bold text-dark mb-3">{{ page.course_title | default: page.title | escape }}</h1>
@@ -33,8 +46,9 @@ layout: default
 
                         {% if page.links %}
                         {% for link in page.links %}
-                        {% if link.url and link.url != empty %}
-                        <a href="{{ link.url | sanitize_url | escape }}" class="btn-custom btn-custom-outline"
+                        {% assign safe_url = link.url | sanitize_url %}
+                        {% if safe_url and safe_url != empty and safe_url != '#' %}
+                        <a href="{{ safe_url | escape }}" class="btn-custom btn-custom-outline"
                             target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-external-link-alt me-2 text-secondary"></i> {{ link.label | default:
                             "Link" | escape }}
@@ -61,19 +75,19 @@ layout: default
                 <div class="teaching-main-content">
 
                     <!-- Resources Grid (Moved above Body) -->
-                    {% if page.pdfs %}
+                    {% if page.pdfs.size > 0 %}
                     <div class="mb-5">
-                        <h2 class="h4 fw-bold mb-4 text-dark border-bottom pb-2">Course Materials</h2>
+                        <h2 class="h4 fw-bold mb-4 text-dark border-bottom pb-2">{% if page.lang == 'de' %}Kursmaterialien{% else %}Course Materials{% endif %}</h2>
                         <div class="d-flex flex-wrap gap-3">
                             {% for pdf in page.pdfs %}
                             {% if pdf.file and pdf.file != empty %}
                             <a href="{{ pdf.file | relative_url | escape }}" class="btn-custom btn-custom-danger"
                                 target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-file-pdf me-2"></i> {{ pdf.label | default: "Download PDF" | escape }}
+                                <i class="fas fa-file-pdf me-2"></i> {{ pdf.label | default: download_label | escape }}
                             </a>
                             {% else %}
                             <span class="btn-custom btn-custom-danger" aria-disabled="true">
-                                <i class="fas fa-file-pdf me-2"></i> {{ pdf.label | default: "Download PDF" | escape }}
+                                <i class="fas fa-file-pdf me-2"></i> {{ pdf.label | default: download_label | escape }}
                             </span>
                             {% endif %}
                             {% endfor %}
@@ -87,15 +101,15 @@ layout: default
                             {% if content and content != "" %}
                             {{ content | markdownify }}
                             {% else %}
-                            <p class="fst-italic text-muted mb-0">No course details available.</p>
+                            <p class="fst-italic text-muted mb-0">{% if page.lang == 'de' %}Zu dieser Veranstaltung sind keine weiteren Informationen verfügbar.{% else %}No course details available.{% endif %}</p>
                             {% endif %}
                         </div>
                     </div>
 
                     <div class="mt-5 pt-3 border-top">
-                        <a href="{{ '/teaching/' | relative_url }}"
+                        <a href="{{ teaching_url | relative_url }}"
                             class="btn-custom btn-custom-secondary border-0 ps-0">
-                            <i class="fas fa-arrow-left me-1"></i> Back to Teaching
+                            <i class="fas fa-arrow-left me-1"></i> {% if page.lang == 'de' %}Zurück zur Lehre{% else %}Back to Teaching{% endif %}
                         </a>
                     </div>
 

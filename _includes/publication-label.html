@@ -1,0 +1,19 @@
+{%- if page.lang == 'de' -%}
+  {%- case include.label -%}
+    {%- when 'Journal Article' -%}Zeitschriftenartikel
+    {%- when 'Submitted' -%}Eingereicht
+    {%- when 'Article' -%}Artikel
+    {%- when 'Book' -%}Buch
+    {%- when 'Chapter' -%}Buchkapitel
+    {%- when 'Thesis' -%}Abschlussarbeit
+    {%- when 'Slides' -%}Vortragsfolien
+    {%- when 'Other' -%}Sonstiges
+    {%- when 'Link to PDF' -%}Zum PDF
+    {%- when 'Download PDF' -%}PDF herunterladen
+    {%- when 'External Link' -%}Externer Link
+    {%- when 'View Package' -%}Paket ansehen
+    {%- else -%}{{ include.label | escape }}
+  {%- endcase -%}
+{%- else -%}
+  {{ include.label | escape }}
+{%- endif -%}

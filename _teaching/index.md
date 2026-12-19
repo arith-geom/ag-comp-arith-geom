@@ -3,6 +3,7 @@ layout: page
 permalink: "/teaching/"
 title: "Teaching"
 show_title: false
+has_content_h1: true
 mathjax: true
 description: "An overview of our courses, seminars, and lectures, organized by semester."
 ---
@@ -17,8 +18,18 @@ description: "An overview of our courses, seminars, and lectures, organized by s
   {% assign current_semester = "Summer" %}
 {% endif %}
 
+{% assign more_info = "More Info" %}
+{% if page.lang == 'de' %}
+  {% assign more_info = "Weitere Informationen" %}
+{% endif %}
+<h1 class="visually-hidden">{{ page.title | escape }}</h1>
+
 <div class="teaching-by-semester-container">
+  {% if page.lang == 'de' %}
+    <p>Aktuelle Lehrveranstaltungen und Hinweise zur Anmeldung finden Sie im <a href="https://www.uni-heidelberg.de/de/studium/vorlesungsverzeichnisse">Vorlesungsverzeichnis der Universität Heidelberg</a>. Das Archiv zeigt ausgewählte Veranstaltungen nach Semester.</p>
+  {% else %}
     <p>For current courses and registration, see <a href="https://www.uni-heidelberg.de/en/study/course-catalogues">Heidelberg University’s course catalogue</a>. The archive below lists selected courses by semester.</p>
+  {% endif %}
     {% assign sorted_years = site.data.teaching.courses | semester_archive %}
     {% assign previous_university = "" %}
 
@@ -39,6 +50,9 @@ description: "An overview of our courses, seminars, and lectures, organized by s
 
       {% for semester in year_data.semesters %}
         {% assign semester_title = year_data.year | semester_title: semester.semester %}
+        {% if page.lang == 'de' %}
+          {% assign semester_title = semester_title | replace: 'Winter Semester', 'Wintersemester' | replace: 'Summer Semester', 'Sommersemester' %}
+        {% endif %}
         {% assign semester_slug = year_data.year | semester_slug: semester.semester %}
 
         {% assign highlight_class = "" %}
@@ -52,7 +66,9 @@ description: "An overview of our courses, seminars, and lectures, organized by s
             <div class="course-card position-relative">
               <h3 class="course-title">
                 {% assign course_slug = course | course_slug %}
-                <a href="{{ '/teaching/' | append: year_data.year | append: '/' | append: semester_slug | append: '/' | append: course_slug | append: '/' | relative_url }}" class="text-decoration-none text-dark stretched-link">{{ course.title | escape }}</a>
+                {% assign course_url = '/teaching/' | append: year_data.year | append: '/' | append: semester_slug | append: '/' | append: course_slug | append: '/' %}
+                {% if page.lang == 'de' %}{% assign course_url = site.data.german_routes[course_url] %}{% endif %}
+                <a href="{{ course_url | relative_url }}" class="text-decoration-none text-dark stretched-link">{{ course.title | escape }}</a>
               </h3>
               {% if course.instructor %}
                 <p class="course-instructor"><i class="fas fa-user-tie"></i> {{ course.instructor | escape }}</p>
@@ -68,11 +84,11 @@ description: "An overview of our courses, seminars, and lectures, organized by s
                     {% assign safe_link_url = link.url | sanitize_url %}
                     {% if link.url and link.url != empty and safe_link_url != "#" %}
                     <a href="{{ safe_link_url | escape }}" class="btn btn-sm btn-outline-primary me-1 mb-1" target="_blank" rel="noopener">
-                      <i class="fas fa-external-link-alt"></i> {{ link.label | default: "More Info" | escape }}
+                      <i class="fas fa-external-link-alt"></i> {{ link.label | default: more_info | escape }}
                     </a>
                     {% else %}
                     <span class="btn btn-sm btn-outline-primary me-1 mb-1" aria-disabled="true">
-                      <i class="fas fa-external-link-alt"></i> {{ link.label | default: "More Info" | escape }}
+                      <i class="fas fa-external-link-alt"></i> {{ link.label | default: more_info | escape }}
                     </span>
                     {% endif %}
                   {% endfor %}

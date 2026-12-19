@@ -60,8 +60,7 @@ module Jekyll
 
     private
 
-    # Keep one result per item. German readers use the translated overview
-    # where available, while both languages share the academic detail pages.
+    # Keep one result per item with a destination in each language.
     def add_translations(entries, site)
       routes = site.data['german_routes'] || {}
       pages = site.pages.to_h { |page| [page.url, page] }
@@ -70,7 +69,7 @@ module Jekyll
         next unless page
 
         entry['de'] = { 'url' => page.url }
-        next unless entry['type'] == 'Page'
+        next unless entry['type'] == 'Page' || page.data['german_title']
 
         entry['de']['title'] = SiteSearchIndex.plain_text(page.data['title'])
         entry['de']['text'] = SiteSearchIndex.plain_text(page.data['description'])
@@ -85,6 +84,11 @@ module Jekyll
 
     def add_navigation(entries, site)
       pages_by_url = (site.pages + site.documents).to_h { |page| [page.url, page] }
+      gallery = pages_by_url['/docs/cms-gallery/']
+      if gallery
+        SiteSearchIndex.add(entries, title: gallery.data['title'], url: gallery.url,
+                            type: 'Page', text: gallery.data['description'])
+      end
       Array(site.data['navigation']).each do |item|
         page = pages_by_url[item['url']]
         SiteSearchIndex.add(
@@ -151,6 +155,10 @@ module Jekyll
     end
 
     def add_research(entries, site)
+      site.collections.fetch('research').docs.each do |doc|
+        SiteSearchIndex.add(entries, title: doc.data['title'], url: doc.url,
+                            type: 'Research', text: doc.data['description'])
+      end
       Array(site.data.dig('research', 'research_areas')).each do |area|
         SiteSearchIndex.add(
           entries,

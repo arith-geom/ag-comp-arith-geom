@@ -9,7 +9,7 @@ home:
       button: Zum Team
       icon: fas fa-university
     - title: Forschungsschwerpunkte
-      text: Wir untersuchen Galoisdarstellungen, Modulformen und elliptische Kurven sowie die Arithmetik von Funktionenkörpern.
+      text: Wir untersuchen Galoisdarstellungen, Modulformen, elliptische Kurven, Deformationstheorie und L-Funktionen sowie die Arithmetik von Funktionenkörpern.
       link: /research/
       button: Zur Forschung
       icon: fas fa-microscope
@@ -40,10 +40,10 @@ research:
       link: /research/drinfeld-modular-forms/
 members:
   title: Mitglieder
-  description: Hier finden Sie die aktuellen und ehemaligen Mitglieder unserer Arbeitsgruppe. Die englischsprachigen Profile enthalten Kontaktdaten und Forschungsgebiete.
+  description: Hier finden Sie die aktuellen und ehemaligen Mitglieder unserer Arbeitsgruppe mit Kontaktdaten und Forschungsgebieten.
 publications:
   title: Publikationen
-  description: Durchsuchen Sie die Arbeiten der Gruppe nach Titel, Namen oder Jahr. Die Titel stehen in der Originalsprache. Die Detailseiten sind auf Englisch.
+  description: Durchsuchen Sie die Arbeiten der Gruppe nach Titel, Namen oder Jahr. Die Titel stehen in der Originalsprache.
 teaching:
   title: Lehre
   description: Vorlesungen und Seminare der Arbeitsgruppe nach Semester. Die Kurstitel und Materialien stehen in ihrer jeweiligen Originalsprache.

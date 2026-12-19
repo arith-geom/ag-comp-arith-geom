@@ -50,11 +50,14 @@ for a formatted citation. The [citation generator](../../_plugins/citation_expor
 uses normalized publication data to build `citation.bib` and `citation.ris` under
 each publication URL. Check both exports against the original source.
 
-## German overview pages
+## English and German pages
 
 The [German page generator](../../_plugins/german_pages.rb) maps the seven English
 navigation paths to German paths. [German text](../../_data/german.yml) supplies
-titles and introductions. [German templates](../../_includes/german) reuse shared
-records. When changing navigation, check the route map, translations, CMS fields,
-language links and search results together. Keep links to academic detail pages
-in their original language.
+titles and introductions. Both versions use the same page layouts and records.
+Detail pages keep their slugs under the corresponding German section. The
+[link helper](../../_plugins/project_links.rb) maps internal links to their
+German counterparts while keeping the English switch and download paths intact.
+Original academic material is shared. The [research translations](../../_includes/german)
+use the same formulae as the English articles. Check both language switches,
+search results and download links after changing a template.

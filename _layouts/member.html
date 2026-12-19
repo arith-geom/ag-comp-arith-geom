@@ -24,7 +24,7 @@ layout: default
         <div class="col-md">
           <div class="text-center text-md-start">
             <h1 class="display-5 fw-bold text-dark mb-2">{{ page.title }}</h1>
-            <p class="h4 text-secondary mb-3">{{ page.role }}</p>
+            <p class="h4 text-secondary mb-3">{% include member-role.html role=page.role %}</p>
             {% if page.group and page.group != "Members" %}
             <span class="badge-custom badge-custom-primary">{{ page.group }}</span>
             {% endif %}
@@ -43,13 +43,13 @@ layout: default
 
           <!-- Biography -->
           <div class="mb-5">
-            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Biography</h2>
+            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">{% if page.lang == "de" %}Biografie{% else %}Biography{% endif %}</h2>
             <div class="abstract-card p-4 rounded-3 shadow-sm mb-4">
               <div class="member-bio text-dark lead fs-6">
                 {% if content and content != "" %}
                 {{ content | markdownify }}
                 {% else %}
-                <p class="fst-italic text-muted mb-0">No additional information available.</p>
+                <p class="fst-italic text-muted mb-0">{% if page.lang == "de" %}Keine weiteren Informationen verfügbar.{% else %}No additional information available.{% endif %}</p>
                 {% endif %}
               </div>
             </div>
@@ -58,7 +58,7 @@ layout: default
           <!-- Research Interests -->
           {% if page.research_interests %}
           <div class="mb-5">
-            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Research Interests</h2>
+            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">{% if page.lang == "de" %}Forschungsinteressen{% else %}Research Interests{% endif %}</h2>
             <div class="d-flex flex-wrap gap-2">
               {% for interest in page.research_interests %}
               <span class="badge-custom badge-custom-light shadow-sm text-break">{{ interest | escape }}</span>
@@ -71,24 +71,24 @@ layout: default
           {% assign matching_software = page.related.software %}
           {% if matching_software.size > 0 %}
           <div class="mb-5">
-            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Software Packages</h2>
+            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">{% if page.lang == "de" %}Softwarepakete{% else %}Software Packages{% endif %}</h2>
             <div class="list-group list-group-flush">
               {% for software in matching_software %}
               {% assign safe_software_link = software.link | sanitize_url %}
               {% assign safe_thesis_link = software.thesis | sanitize_url %}
               <div class="list-group-item px-0 py-4 publication-item">
-                <h5 class="h5 fw-bold mb-2">
+                <h3 class="h5 fw-bold mb-2">
                   {% if software.link and safe_software_link != "#" %}
                   <a href="{{ safe_software_link | escape }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">{{ software.title
                     }}</a>
                   {% else %}
                   {{ software.title }}
                   {% endif %}
-                </h5>
+                </h3>
                 <div class="text-secondary mb-2">{{ software.description | markdownify }}</div>
                 {% if software.thesis and safe_thesis_link != "#" %}
                 <a href="{{ safe_thesis_link | escape }}" class="btn-custom btn-custom-danger" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-file-pdf me-1"></i> Thesis
+                  <i class="fas fa-file-pdf me-1"></i> {% if page.lang == "de" %}Abschlussarbeit{% else %}Thesis{% endif %}
                 </a>
                 {% endif %}
               </div>
@@ -101,7 +101,7 @@ layout: default
           {% assign matching_pubs = page.related.publications %}
           {% if matching_pubs.size > 0 %}
           <div class="mb-5">
-            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Publications</h2>
+            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">{% if page.lang == "de" %}Publikationen{% else %}Publications{% endif %}</h2>
             <div class="list-group list-group-flush">
               {% assign matching_pubs_with_year = matching_pubs | where_exp: "item", "item.year != nil and item.year !=
               ''" %}
@@ -111,13 +111,13 @@ layout: default
 
               {% for pub in sorted_matching_pubs %}
               <div class="list-group-item px-0 py-4 publication-item">
-                <h5 class="h5 fw-bold mb-2">
+                <h3 class="h5 fw-bold mb-2">
                   <a href="{{ '/publications/' | relative_url }}{{ pub | publication_slug }}/"
                     class="text-decoration-none text-dark">{{ pub.title | escape }}</a>
                   {% if pub.year %}
                   <span class="text-muted ms-2 small">({{ pub.year }})</span>
                   {% endif %}
-                </h5>
+                </h3>
                 <div class="text-secondary mb-1">{{ pub.author_list | default: pub.authors | linkify_authors }}</div>
                 <div class="small text-muted"><em>{{ pub.journal_details }}</em></div>
               </div>
@@ -125,10 +125,10 @@ layout: default
 
               {% for pub in matching_pubs_without_year %}
               <div class="list-group-item px-0 py-4 publication-item">
-                <h5 class="h5 fw-bold mb-2">
+                <h3 class="h5 fw-bold mb-2">
                   <a href="{{ '/publications/' | relative_url }}{{ pub | publication_slug }}/"
                     class="text-decoration-none text-dark">{{ pub.title | escape }}</a>
-                </h5>
+                </h3>
                 <div class="text-secondary mb-1">{{ pub.author_list | default: pub.authors | linkify_authors }}</div>
                 <div class="small text-muted"><em>{{ pub.journal_details }}</em></div>
               </div>
@@ -140,17 +140,28 @@ layout: default
           <!-- Dynamic Teaching -->
           {% if page.related.courses.size > 0 %}
           <div class="mb-5">
-            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Teaching</h2>
+            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">{% if page.lang == "de" %}Lehre{% else %}Teaching{% endif %}</h2>
             <div class="list-group list-group-flush">
               {% for course in page.related.courses %}
               <div class="list-group-item px-0 py-4 publication-item">
-                <h5 class="h5 fw-bold mb-2">
+                <h3 class="h5 fw-bold mb-2">
                   {% assign term_slug = course.year | semester_slug: course.semester %}
                   <a href="{{ '/teaching/' | relative_url }}{{ course.year }}/{{ term_slug }}/{{ course | course_slug }}/"
                     class="text-decoration-none text-dark">{{ course.title | escape }}</a>
-                  <span class="text-muted ms-2 small">({{ course.semester }} {{ course.year }})</span>
-                </h5>
-                <div class="text-secondary mb-1">{{ course.course_type }}</div>
+                  <span class="text-muted ms-2 small">({% if page.lang == "de" %}{{ course.year | semester_title: course.semester | replace: "Summer Semester", "Sommersemester" | replace: "Winter Semester", "Wintersemester" }}{% else %}{{ course.semester }} {{ course.year }}{% endif %})</span>
+                </h3>
+                <div class="text-secondary mb-1">
+                  {% if page.lang == "de" %}
+                    {% case course.course_type %}
+                      {% when "Lecture" %}Vorlesung
+                      {% when "Exercise" %}Übung
+                      {% when "Other" %}Sonstiges
+                      {% else %}{{ course.course_type | escape }}
+                    {% endcase %}
+                  {% else %}
+                    {{ course.course_type | escape }}
+                  {% endif %}
+                </div>
                 {% if course.description %}
                 <div class="small text-muted"><em>{{ course.description | markdownify | strip_html | truncate: 150
                     }}</em></div>
@@ -163,18 +174,18 @@ layout: default
 
           {% if page.selected_publications %}
           <div class="mb-5">
-            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Selected Publications</h2>
+            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">{% if page.lang == "de" %}Ausgewählte Publikationen{% else %}Selected Publications{% endif %}</h2>
             <div class="list-group list-group-flush">
               {% for pub in page.selected_publications %}
               <div class="list-group-item px-0 py-4 publication-item">
-                <h5 class="h5 fw-bold mb-2">
+                <h3 class="h5 fw-bold mb-2">
                   {% if pub.link %}
                   <a href="{{ pub.link | sanitize_url | escape }}" target="_blank"
                     rel="noopener noreferrer" class="text-decoration-none text-dark">{{ pub.title | escape }}</a>
                   {% else %}
                   {{ pub.title | escape }}
                   {% endif %}
-                </h5>
+                </h3>
                 <div class="text-secondary mb-1">{{ pub.author_list | default: pub.authors | linkify_authors }}</div>
                 <div class="small text-muted"><em>{{ pub.journal }}</em></div>
               </div>
@@ -186,18 +197,18 @@ layout: default
           <!-- Theses -->
           {% if page.theses %}
           <div class="mb-5">
-            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Theses</h2>
+            <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">{% if page.lang == "de" %}Abschlussarbeiten{% else %}Theses{% endif %}</h2>
             <div class="list-group list-group-flush">
               {% for thesis in page.theses %}
               <div class="list-group-item px-0 py-4 publication-item">
-                <h5 class="h5 fw-bold mb-2">{{ thesis.title }}</h5>
+                <h3 class="h5 fw-bold mb-2">{{ thesis.title }}</h3>
                 <div class="text-secondary mb-1">{{ thesis.author }}</div>
                 <div class="small text-muted mb-2">
                   {{ thesis.type }}, {{ thesis.institution }} ({{ thesis.year }})
                 </div>
                 {% if thesis.file %}
                 <a href="{{ thesis.file | relative_url }}" class="btn-custom btn-custom-danger" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-file-pdf me-1"></i> Download Thesis
+                  <i class="fas fa-file-pdf me-1"></i> {% if page.lang == "de" %}Abschlussarbeit herunterladen{% else %}Download Thesis{% endif %}
                 </a>
                 {% endif %}
               </div>
@@ -216,7 +227,7 @@ layout: default
           <!-- Contact Card -->
           <div class="card border-0 shadow-sm mb-4 rounded-3 overflow-hidden">
             <div class="card-header bg-light border-bottom-0 py-3">
-              <h5 class="card-title h6 text-uppercase text-muted mb-0">Contact Details</h5>
+              <h2 class="card-title h6 text-uppercase text-muted mb-0">{% if page.lang == "de" %}Kontaktdaten{% else %}Contact Details{% endif %}</h2>
             </div>
             <div class="card-body">
               {% if page.email %}
@@ -262,7 +273,7 @@ layout: default
               <div class="mb-3">
                 <div class="d-flex align-items-center text-dark p-2">
                   <div class="icon-box me-3 text-primary"><i class="fas fa-door-open fa-lg"></i></div>
-                  <span>Room: {{ page.room }}</span>
+                  <span>{% if page.lang == "de" %}Raum{% else %}Room{% endif %}: {{ page.room }}</span>
                 </div>
               </div>
               {% endif %}
@@ -272,7 +283,7 @@ layout: default
                 <div class="d-flex align-items-center text-dark p-2">
                   <div class="icon-box me-3 text-primary"><i class="fas fa-clock fa-lg"></i></div>
                   <div>
-                    <small class="d-block text-muted text-uppercase" style="font-size: 0.7rem;">Office Hours</small>
+                    <small class="d-block text-muted text-uppercase" style="font-size: 0.7rem;">{% if page.lang == "de" %}Sprechzeiten{% else %}Office Hours{% endif %}</small>
                     <span>{{ page.office_hours }}</span>
                   </div>
                 </div>
@@ -285,7 +296,7 @@ layout: default
           {% if page.links or page.cv or page.files %}
           <div class="card border-0 shadow-sm mb-4 rounded-3">
             <div class="card-header bg-light border-bottom-0 py-3">
-              <h5 class="card-title h6 text-uppercase text-muted mb-0">Links & Resources</h5>
+              <h2 class="card-title h6 text-uppercase text-muted mb-0">{% if page.lang == "de" %}Links &amp; Materialien{% else %}Links &amp; Resources{% endif %}</h2>
             </div>
             <div class="card-body">
               {% if page.files %}
@@ -294,7 +305,7 @@ layout: default
                 {% if file.file %}
                 <a href="{{ file.file | relative_url }}"
                   class="btn-custom btn-custom-primary w-100 justify-content-center" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-file-pdf me-2"></i> {{ file.label }}
+                  <i class="fas fa-file-pdf me-2"></i> {% if page.lang == "de" and file.label == "CV" %}Lebenslauf{% else %}{{ file.label | escape }}{% endif %}
                 </a>
                 {% endif %}
                 {% endfor %}
@@ -302,7 +313,7 @@ layout: default
               {% elsif page.cv %}
               <a href="{{ page.cv | relative_url }}"
                 class="btn-custom btn-custom-primary w-100 mb-3 justify-content-center" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-file-pdf me-2"></i> Download CV
+                <i class="fas fa-file-pdf me-2"></i> {% if page.lang == "de" %}Lebenslauf herunterladen{% else %}Download CV{% endif %}
               </a>
               {% endif %}
 
@@ -340,7 +351,7 @@ layout: default
           {% if page.education %}
           <div class="card border-0 shadow-sm mb-4 rounded-3">
             <div class="card-header bg-light border-bottom-0 py-3">
-              <h5 class="card-title h6 text-uppercase text-muted mb-0">Education</h5>
+              <h2 class="card-title h6 text-uppercase text-muted mb-0">{% if page.lang == "de" %}Ausbildung{% else %}Education{% endif %}</h2>
             </div>
             <div class="card-body">
               <div class="education-timeline-sidebar">
