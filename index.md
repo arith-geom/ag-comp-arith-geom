@@ -6,14 +6,22 @@ permalink: /
 nav_order: 1
 ---
 
+{% assign default_image = '/assets/img/heidelberg-4963800_1920.jpg' %}
+{% assign hero_image = site.data.home.hero.image | strip | default: default_image %}
+{% assign hero_alt = site.data.home.hero.image_alt | strip %}
 <div class="hero-header">
   <picture>
+    {% if hero_image == default_image %}
+    {% assign hero_alt = hero_alt | default: 'Panoramic view of Heidelberg, home to the Computational Arithmetic Geometry research group at Heidelberg University.' %}
     <source
       type="image/webp"
       srcset="{{ '/assets/img/heidelberg-480.webp' | relative_url }} 480w, {{ '/assets/img/heidelberg-960.webp' | relative_url }} 960w, {{ '/assets/img/heidelberg-1440.webp' | relative_url }} 1440w"
-      sizes="(max-width: 768px) calc(100vw - 40px), calc(100vw - 40px)"
+      sizes="calc(100vw - 40px)"
     >
-    <img src="{{ site.data.home.hero.image | relative_url }}" alt="Panoramic view of Heidelberg, home to the Computational Arithmetic Geometry research group at Heidelberg University." class="hero-image" width="1920" height="1280" fetchpriority="high" decoding="async">
+    {% endif %}
+    <img src="{{ hero_image | relative_url | escape }}" alt="{{ hero_alt | escape }}" class="hero-image"
+         {% if hero_image == default_image %}width="1920" height="1280"{% endif %}
+         fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-overlay">
     <div class="hero-content">

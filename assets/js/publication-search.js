@@ -35,7 +35,9 @@
       if (matches) visible += 1;
     });
 
-    count.textContent = `${visible} ${visible === 1 ? 'publication' : 'publications'}`;
+    count.textContent = query
+      ? `${visible} of ${cards.length} publications`
+      : `${visible} ${visible === 1 ? 'publication' : 'publications'}`;
     clear.hidden = !query;
     empty.hidden = visible !== 0;
     updateUrl(query);

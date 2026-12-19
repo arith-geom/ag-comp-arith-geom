@@ -71,10 +71,24 @@ plugins:
   - jekyll-seo-tag
   - jekyll-scholar
   - jekyll-sitemap
+# The editor guides live on GitHub. Only the screenshot gallery is a site page.
+include:
+  - .htaccess
+  - docs/7-gallery.md
 exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - playwright-report/
+  - test-results/
+  - e2e/
+  - docs/
+  - SECURITY.md
+  # The legacy upload contains a university HTML page, not a PDF.
+  - assets/uploads/Boeckle.pdf
   - vendor/bundle/
   - vendor/cache/
   - vendor/gems/
@@ -100,7 +114,6 @@ exclude:
   - venv/
   - .venv/
   - requirements.txt
-  - scripts/
 
 # Performance and regeneration settings
 incremental: false

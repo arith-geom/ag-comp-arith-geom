@@ -7,7 +7,8 @@
   const openers = Array.from(document.querySelectorAll('[data-site-search-open]'));
   if (!dialog || !input || !results || !status || !close || !openers.length) return;
 
-  let documents;
+  let indexPromise;
+  let queryVersion = 0;
   let lastOpener;
   const typeIcons = {
     Page: 'fa-compass',
@@ -25,16 +26,23 @@
     .trim();
 
   const indexUrl = window.prefixBase ? window.prefixBase('/search-index.json') : '/search-index.json';
-  const loadIndex = async () => {
-    if (documents) return documents;
+  const fetchIndex = async () => {
     const response = await fetch(indexUrl, { credentials: 'same-origin' });
     if (!response.ok) throw new Error(`Search index returned ${response.status}`);
     const entries = await response.json();
-    documents = entries.map((entry) => ({
+    return entries.map((entry) => ({
       ...entry,
       searchable: normalize(`${entry.title} ${entry.type} ${entry.text}`),
     }));
-    return documents;
+  };
+
+  const loadIndex = () => {
+    // Share the request started on open, but let the next query retry a failure.
+    indexPromise ??= fetchIndex().catch((error) => {
+      indexPromise = undefined;
+      throw error;
+    });
+    return indexPromise;
   };
 
   const resultLink = (entry) => {
@@ -73,21 +81,24 @@
   const renderEmptyState = () => {
     const item = document.createElement('li');
     item.className = 'site-search-empty';
-    item.innerHTML = '<i class="fas fa-search" aria-hidden="true"></i><strong>No matching pages</strong><span>Try a person, topic, publication title, or course.</span>';
+    item.innerHTML = '<i class="fas fa-search" aria-hidden="true"></i><strong>No matching pages</strong><span>Try fewer words, a surname, or part of a course or publication title.</span>';
     results.append(item);
   };
 
   const search = async () => {
-    const query = input.value.trim();
+    const version = ++queryVersion;
+    const query = normalize(input.value);
     results.replaceChildren();
     if (!query) {
       status.textContent = 'Start typing to search the site.';
       return;
     }
 
-    const terms = normalize(query).split(' ').filter(Boolean);
+    const terms = query.split(' ');
+    status.textContent = 'Searching…';
     try {
       const entries = await loadIndex();
+      if (version !== queryVersion) return;
       const matches = entries
         .filter((entry) => terms.every((term) => entry.searchable.includes(term)))
         .slice(0, 12);
@@ -97,31 +108,41 @@
         ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
         : 'No results found.';
     } catch (_error) {
+      if (version !== queryVersion) return;
       status.textContent = 'Search is temporarily unavailable. Please try again.';
     }
   };
 
   const openSearch = (opener) => {
-    const sidebar = opener.closest('.sidebar-nav');
-    const navToggle = document.querySelector('.nav-toggle');
-    if (sidebar) {
-      sidebar.classList.remove('is-open');
-      sidebar.setAttribute('aria-hidden', 'true');
-      document.querySelector('.sidebar-overlay')?.classList.remove('is-active');
-      navToggle?.setAttribute('aria-expanded', 'false');
-      navToggle?.setAttribute('aria-label', 'Open navigation');
+    if (dialog.open) {
+      input.focus();
+      return;
     }
-    lastOpener = sidebar && navToggle ? navToggle : opener;
+    const sidebar = document.querySelector('.sidebar-nav.is-open');
+    sidebar?.dispatchEvent(new Event('close-navigation'));
+    lastOpener = sidebar ? document.querySelector('.nav-toggle') : opener;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
     input.focus();
-    loadIndex().catch(() => {});
+    if (input.value) search();
+    else loadIndex().catch(() => {});
   };
 
   openers.forEach((opener) => opener.addEventListener('click', () => openSearch(opener)));
   close.addEventListener('click', () => dialog.close());
   input.addEventListener('input', search);
-  input.addEventListener('search', search);
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+    const targets = [input, ...results.querySelectorAll('a')];
+    const current = targets.indexOf(event.target);
+    if (current < 0) return;
+    const next = targets[current + (event.key === 'ArrowDown' ? 1 : -1)];
+    if (next) {
+      event.preventDefault();
+      next.focus();
+    }
+  });
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
@@ -136,7 +157,7 @@
     }
     if ((event.key === '/' && !isTyping) || (event.key.toLocaleLowerCase() === 'k' && (event.ctrlKey || event.metaKey))) {
       event.preventDefault();
-      openSearch(openers[0]);
+      openSearch(document.activeElement);
     }
   });
 })();

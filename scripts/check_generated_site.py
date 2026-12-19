@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Catch generated-markup problems that generic link checks intentionally allow."""
+"""Check the deployment artifact and markup that generic link checks allow."""
 
 from __future__ import annotations
 
@@ -12,6 +12,11 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_DIR = ROOT / "_site"
+DEVELOPMENT_PATHS = (
+    "Gemfile", "Gemfile.lock", "Rakefile", "README.md", "SECURITY.md",
+    "node_modules", "package.json", "package-lock.json", "playwright.config.js",
+    "playwright-report", "test-results", "e2e", "requirements-dev.txt", "scripts",
+)
 
 
 def main() -> int:
@@ -20,6 +25,14 @@ def main() -> int:
         return 1
 
     errors: list[str] = []
+    for name in DEVELOPMENT_PATHS:
+        if (SITE_DIR / name).exists():
+            errors.append(f"_site/{name}: development files must be excluded from deployment")
+    for path in sorted((SITE_DIR / "docs").rglob("*.md")):
+        errors.append(f"{path.relative_to(ROOT)}: raw documentation must stay in the repository")
+    if not (SITE_DIR / "docs/cms-gallery/index.html").is_file():
+        errors.append("_site/docs/cms-gallery/index.html: missing public screenshot gallery")
+
     for path in sorted(SITE_DIR.rglob("*.html")):
         relative = path.relative_to(ROOT)
         soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")

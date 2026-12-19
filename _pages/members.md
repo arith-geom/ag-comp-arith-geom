@@ -10,7 +10,10 @@ excerpt_separator: ""
 ---
 
 <div class="members-page">
+  {% assign photo_loading = "eager" %}
   {% for section in site.data.members.sections %}
+    {% assign photo_size = 45 %}
+    {% if section.layout == "big" %}{% assign photo_size = 120 %}{% endif %}
     {% assign section_slug = section.title | slugify: "latin" %}
     {% assign layout_class = section.layout | default: "medium" | prepend: "section-layout-" %}
     <div class="member-section member-section-{{ section_slug }} {{ layout_class }}">
@@ -25,7 +28,10 @@ excerpt_separator: ""
               {% if section.title != "Former Members" %}
               <div class="member-photo-container">
                 {% if member.photo %}
-                  <img src="{{ member.photo | relative_url }}" alt="Photo of {{ member.name | escape }}" class="member-photo">
+                  <img src="{{ member.photo | relative_url | escape }}" alt="Photo of {{ member.name | escape }}"
+                    class="member-photo" width="{{ photo_size }}" height="{{ photo_size }}"
+                    loading="{{ photo_loading }}" decoding="async">
+                  {% assign photo_loading = "lazy" %}
                 {% else %}
                   <div class="member-photo-placeholder"><i class="fas fa-user"></i></div>
                 {% endif %}

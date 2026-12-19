@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   audit:
@@ -28,11 +27,19 @@ jobs:
           node-version: "22"
           cache: npm
       - name: Audit Ruby dependencies
+        id: ruby_audit
         run: bundle exec bundler-audit check --update
       - name: Audit JavaScript dependencies
+        if: success() || (failure() && steps.ruby_audit.outcome == 'failure')
         run: npm audit --audit-level=high
+  notify:
+    needs: audit
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
       - name: Open issue on failure
-        if: failure()
         uses: actions/github-script@v8
         with:
           script: |

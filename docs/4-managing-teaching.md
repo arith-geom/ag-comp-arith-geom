@@ -1,47 +1,34 @@
-# 4. Managing Teaching
+# 4. Managing teaching
 
-This section explains how to manage the Teaching page, including courses, seminars, and lecture notes.
+Open **Teaching → Courses by Year** in Pages CMS. Choose the year and semester before adding a course. For a new edition of an existing course, add it under the new semester so students can still find the older materials.
 
-## 🎓 Structure of Teaching Data
+## Choose the correct semester
 
-The teaching section is organized hierarchically:
-1.  **Year** (e.g., 2024)
-2.  **Semester** (e.g., Winter, Summer)
-3.  **Courses** (The actual classes)
+| Course dates | Year | Term |
+| --- | --- | --- |
+| Summer semester 2026 | 2026 | Summer |
+| Winter semester 2026/27 | 2026 | Winter |
 
-## ➕ Adding a New Course
+For winter, enter the **starting year**. The website adds the second year automatically.
 
-1.  In the CMS sidebar, click on **"Teaching"**.
-2.  You will see a list of **Courses by Year**.
+1. Expand the year. If it is missing, use **Add item** under **Courses by Year** and enter the four-digit year.
+2. Expand the matching semester. If it is missing, use **Add item** under **Semesters** and choose **Winter** or **Summer** for **Term**.
+3. Under **Courses**, open an existing entry or select **Add item**.
 
-### Step 1: Find or Create the Year
-*   If the year already exists, click on it to expand it.
-*   If not, click **"Add item"** to create a new year entry (e.g., "2025").
+## Fill in the course
 
-### Step 2: Find or Create the Semester
-*   Inside the Year, look for **"Semesters"**.
-*   Click **"Add item"** to add a semester.
-*   **Term**: Select `Winter` or `Summer`.
+- **Course Title** must distinguish this course from others in the same semester. If there are two groups, include their group names in the titles.
+- **Instructor** lists the people teaching the course. Use the spelling on their profiles so the site can match their names.
+- **Course Type** identifies a lecture, seminar, proseminar, exercise or other format on the course page.
+- **Description** appears on the teaching overview and the course page. Summarize the topic, audience or prerequisites in a few lines.
+- **Course Details** appears on the course page. Put the schedule, location, syllabus and registration instructions here.
 
-### Step 3: Add the Course
-*   Inside the Semester, look for **"Courses"**.
-*   Click **"Add item"** to add a new course.
+**Keep course links working.** The year, term and course title determine the address. To update a room or a reading list, edit the details in place. If a published course needs a new title or semester, give the old address to the site maintainer so they can help preserve existing links.
 
-### Course Fields Explained
-*   **Course Title**: The name of the lecture or seminar.
-*   **Instructor**: Who is teaching it.
-*   **Course Type**: Select `Lecture`, `Seminar`, `Proseminar`, `Exercise`, or `Other`.
-*   **Description**: A short description shown on the main list.
-*   **Course Details (Subpage Only)**: The full content for the course page. You can add tables, lists, and formatted text here.
+## Add materials and check the result
 
-### Links and Materials
-*   **Links**: Add links to external resources (e.g., Moodle, LSF).
-    *   `Label`: e.g., "Moodle".
-    *   `URL`: The link.
-*   **PDFs**: Upload lecture notes or exercise sheets.
-    *   `Label`: e.g., "Lecture Notes 1".
-    *   `File`: Upload the PDF file.
+1. Under **Links**, add a label such as “Moodle course” and the full address starting with `https://`. Use the course landing page. Keep enrolment keys and personal login links out of the public site.
+2. Under **PDFs**, add one item per public handout. Give each a useful label such as “Exercise sheet 3” and choose its file. See [Uploading and replacing files](uploading-files.md).
+3. Save. Once published, check the course under the correct semester on **Teaching**. Open the title, review the full details and try the links and downloads. Check that the previous semester's materials remain available.
 
----
-
-[Next: Managing Static Pages →](5-managing-pages.md)
+[Editor guide](README.md) · [Next · Managing pages](5-managing-pages.md)

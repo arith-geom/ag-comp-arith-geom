@@ -1,40 +1,52 @@
 document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.querySelector('.nav-toggle');
   const sidebarNav = document.querySelector('.sidebar-nav');
-  const sidebarOverlay = document.querySelector('.sidebar-overlay');
   const sidebarClose = document.querySelector('.sidebar-close');
+  const searchButton = sidebarNav?.querySelector('[data-site-search-open]');
 
-  if (!navToggle || !sidebarNav || !sidebarOverlay || !sidebarClose) {
+  if (!navToggle || !sidebarNav || !sidebarClose || !searchButton) {
     return;
   }
 
   function openSidebar() {
     sidebarNav.classList.add('is-open');
-    sidebarOverlay.classList.add('is-active');
     sidebarNav.setAttribute('aria-hidden', 'false');
     navToggle.setAttribute('aria-expanded', 'true');
     navToggle.setAttribute('aria-label', 'Close navigation');
-    sidebarClose.focus();
+    sidebarNav.showModal();
   }
 
   function closeSidebar() {
+    if (!sidebarNav.open) return;
+    sidebarNav.close();
     sidebarNav.classList.remove('is-open');
-    sidebarOverlay.classList.remove('is-active');
     sidebarNav.setAttribute('aria-hidden', 'true');
     navToggle.setAttribute('aria-expanded', 'false');
     navToggle.setAttribute('aria-label', 'Open navigation');
-    navToggle.focus();
+    const opener = navToggle.getClientRects().length ? navToggle : document.querySelector('.main-nav-desktop a');
+    opener?.focus({ preventScroll: true });
   }
 
-  navToggle.addEventListener('click', () => {
-    if (sidebarNav.classList.contains('is-open')) closeSidebar();
-    else openSidebar();
-  });
-  sidebarOverlay.addEventListener('click', closeSidebar);
+  navToggle.addEventListener('click', openSidebar);
   sidebarClose.addEventListener('click', closeSidebar);
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && sidebarNav.classList.contains('is-open')) {
-      closeSidebar();
+  sidebarNav.addEventListener('close-navigation', closeSidebar);
+  sidebarNav.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeSidebar();
+  });
+  sidebarNav.addEventListener('click', (event) => {
+    if (event.target === sidebarNav && event.clientX < sidebarNav.getBoundingClientRect().left) closeSidebar();
+  });
+  sidebarNav.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    // The close and search buttons bookend the navigation links.
+    if (event.shiftKey && event.target === sidebarClose) {
+      event.preventDefault();
+      searchButton.focus();
+    } else if (!event.shiftKey && event.target === searchButton) {
+      event.preventDefault();
+      sidebarClose.focus();
     }
   });
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', closeSidebar);
 });

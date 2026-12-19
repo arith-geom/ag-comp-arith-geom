@@ -90,6 +90,7 @@ test('publication search filters and clears without changing source content', as
   const filtered = await page.locator('#publication-grid > .publication-card:visible').count();
   expect(filtered).toBeGreaterThan(0);
   expect(filtered).toBeLessThan(total);
+  await expect(page.locator('#publication-result-count')).toHaveText(`${filtered} of ${total} publications`);
   await expect(page).toHaveURL(/\?q=arithmetic$/);
 
   await page.locator('.publication-search-clear').click();

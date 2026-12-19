@@ -3,59 +3,57 @@
 require 'uri'
 
 module Jekyll
-  class ShortlinkPage < Page
-    def initialize(site, base, dir, slug, target, title)
-      @site = site
-      @base = base
-      @dir  = dir
-      @name = 'index.html'
-
-      self.process(@name)
-      self.data = {}
-      
-      # Minimal layout just for the redirect
-      self.data['layout'] = 'redirect'
-      
-      # Pass data to layout
-      self.data['target'] = target
-      self.data['title']  = title || "Redirecting..."
-      self.data['sitemap'] = false # Do not include redirects in sitemap
+  class ShortlinkPage < PageWithoutAFile
+    def initialize(site, slug, target)
+      super(site, site.source, slug, 'index.html')
+      # The CMS title is an editor note. Keep it out of public page data.
+      self.data = { 'layout' => 'redirect', 'target' => target, 'sitemap' => false }
     end
   end
 
   class ShortlinkGenerator < Generator
     safe true
 
+    # Keep these top-level routes in sync with scripts/validate.py.
+    RESERVED = %w[
+      . .. assets docs contact home links members publications research teaching
+      index.html favicon.ico robots.txt feed.xml sitemap.xml search-index.json 404.html
+    ].freeze
+
     def generate(site)
-      if site.data['shortlinks'] && site.data['shortlinks']['shortlinks']
-        site.data['shortlinks']['shortlinks'].each do |link|
-          slug = link['slug']
-          target = link['target']
-          title = link['title']
-          
-          next unless slug && target
+      seen = {}
+      # Jekyll reads an empty CMS file as false.
+      data = site.data['shortlinks'] || {}
+      Array(data['shortlinks']).each_with_index do |link, index|
+        location = "_data/shortlinks.yml entry #{index + 1}"
+        slug = link['slug'].to_s.strip.gsub(%r{\A/+|/+\z}, '')
+        target = link['target'].to_s.strip
+        key = slug.downcase
 
-          slug = slug.sub(%r{^/}, '')
-          unless slug.match?(/\A[A-Za-z0-9._-]+\z/) && safe_target?(target)
-            Jekyll.logger.error 'ShortlinkGenerator:', "Skipped invalid shortlink #{slug.inspect}"
-            next
-          end
-
-          # Create page at /[slug]/index.html
-          site.pages << ShortlinkPage.new(site, site.source, slug, slug, target, title)
+        unless slug.match?(/\A[A-Za-z0-9._-]+\z/) && !RESERVED.include?(key)
+          raise Errors::FatalException, "#{location}: invalid or reserved slug #{slug.inspect}"
         end
+        if seen.key?(key)
+          raise Errors::FatalException, "#{location}: duplicate slug #{slug.inspect}"
+        end
+        unless safe_target?(target)
+          raise Errors::FatalException, "#{location}: expected a root-relative path or HTTP(S) URL"
+        end
+
+        seen[key] = true
+        site.pages << ShortlinkPage.new(site, slug, target)
       end
     end
 
     private
 
     def safe_target?(target)
-      value = target.to_s.strip
-      return true if value.start_with?('/') && !value.start_with?('//')
+      return false if target.match?(/[[:space:][:cntrl:]\\]/)
+      return !target.start_with?('//') if target.start_with?('/')
 
-      uri = URI.parse(value)
-      %w[http https].include?(uri.scheme) && !uri.host.to_s.empty?
-    rescue URI::InvalidURIError
+      uri = URI.parse(target)
+      uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && uri.port.between?(1, 65_535)
+    rescue URI::Error
       false
     end
   end

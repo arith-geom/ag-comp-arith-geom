@@ -1,5 +1,8 @@
 const { defineConfig, devices } = require('@playwright/test');
 
+const prebuilt = process.env.PREBUILT_SITE === '1';
+const baseURL = 'http://127.0.0.1:4000/ag-comp-arith-geom/';
+
 module.exports = defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -8,7 +11,7 @@ module.exports = defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4000/ag-comp-arith-geom/',
+    baseURL,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
@@ -27,9 +30,10 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: 'bundle exec jekyll serve --no-watch --host 127.0.0.1 --port 4000',
-    url: 'http://127.0.0.1:4000/ag-comp-arith-geom/',
-    reuseExistingServer: !process.env.CI,
+    command: 'bundle exec jekyll serve --no-watch --host 127.0.0.1 --port 4000'
+      + (prebuilt ? ' --skip-initial-build' : ''),
+    url: baseURL,
+    reuseExistingServer: !process.env.CI && !prebuilt,
     timeout: 120_000,
   },
 });

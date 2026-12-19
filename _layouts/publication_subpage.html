@@ -57,14 +57,14 @@ layout: default
                         </a>
                         {% endif %}
 
-                        {% if page.isbn %}
+                        {% if page.isbn and page.isbn != empty %}
                         <span class="badge-custom badge-custom-light font-monospace">ISBN:
                             {{
                             page.isbn | escape }}</span>
                         {% endif %}
 
                         {% if page.doi %}
-                        <a href="https://doi.org/{{ page.doi | escape }}" target="_blank"
+                        <a href="https://doi.org/{{ page.doi | replace: '#', '%23' | replace: '?', '%3F' | escape }}" target="_blank"
                             rel="noopener noreferrer" class="badge-custom badge-custom-warning text-decoration-none">
                             <i class="fas fa-link me-1"></i> DOI: {{ page.doi | escape }}
                         </a>
@@ -98,7 +98,7 @@ layout: default
                                 {% if page.pdfs %}
                                 {% for pdf in page.pdfs %}
                                 {% if pdf.file and pdf.file != empty %}
-                                <a href="{{ pdf.file | relative_url }}" class="btn-custom btn-custom-danger"
+                                <a href="{{ pdf.file | relative_url | escape }}" class="btn-custom btn-custom-danger"
                                     target="_blank" rel="noopener noreferrer">
                                     <i class="fas fa-file-pdf me-2"></i> {{ pdf.label | default: "Download PDF" | escape
                                     }}
@@ -187,14 +187,6 @@ layout: default
     "@type": "Periodical",
     "name": {{ page.journal_details | strip_html | jsonify }}
   },
-  {% if page.mr_number and page.mr_number != empty %}
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "MathSciNet",
-    "value": {{ page.mr_number | jsonify }}
-  }
-  {% else %}
-  "identifier": {{ page.isbn | jsonify }}
-  {% endif %}
+  "identifier": {{ page.publication_identifiers | jsonify }}
 }
 </script>

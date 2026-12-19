@@ -11,8 +11,8 @@ layout: default
         <div class="col-md-auto text-center text-md-start mb-3 mb-md-0">
           <div class="member-photo-wrapper">
             {% if page.photo %}
-            <img src="{{ page.photo | relative_url }}" alt="{{ page.title }}"
-              class="member-avatar-large shadow-lg rounded-circle" loading="lazy">
+            <img src="{{ page.photo | relative_url | escape }}" alt="{{ page.title | escape }}"
+              class="member-avatar-large shadow-lg rounded-circle" width="150" height="150" decoding="async">
             {% else %}
             <div
               class="member-avatar-placeholder-large shadow-lg d-flex align-items-center justify-content-center mx-auto mx-md-0">
@@ -61,7 +61,7 @@ layout: default
             <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Research Interests</h2>
             <div class="d-flex flex-wrap gap-2">
               {% for interest in page.research_interests %}
-              <span class="badge-custom badge-custom-light shadow-sm">{{ interest }}</span>
+              <span class="badge-custom badge-custom-light shadow-sm text-break">{{ interest | escape }}</span>
               {% endfor %}
             </div>
           </div>
@@ -81,7 +81,7 @@ layout: default
           <!-- 2. Add Aliases -->
           {% if page.aliases %}
           {% for alias in page.aliases %}
-          {% assign match_names = match_names | push: alias.name %}
+          {% assign match_names = match_names | push: alias %}
           {% endfor %}
           {% endif %}
 
@@ -322,11 +322,11 @@ layout: default
 
               {% if page.orcid %}
               <div class="mb-3">
-                <a href="https://orcid.org/{{ page.orcid }}" target="_blank"
+                <a href="https://orcid.org/{{ page.orcid | escape }}" target="_blank"
                   rel="noopener noreferrer"
                   class="d-flex align-items-center text-decoration-none text-dark p-2 rounded hover-bg-light">
                   <div class="icon-box me-3 text-success"><i class="fab fa-orcid fa-lg"></i></div>
-                  <span class="text-break">{{ page.orcid }}</span>
+                  <span class="text-break">{{ page.orcid | escape }}</span>
                 </a>
               </div>
               {% endif %}
@@ -391,7 +391,6 @@ layout: default
                 {% endfor %}
               </div>
               {% elsif page.cv %}
-              {# Backward compatibility #}
               <a href="{{ page.cv | relative_url }}"
                 class="btn-custom btn-custom-primary w-100 mb-3 justify-content-center" target="_blank" rel="noopener noreferrer">
                 <i class="fas fa-file-pdf me-2"></i> Download CV
@@ -416,10 +415,10 @@ layout: default
                 {% assign icon_class = "fas fa-link" %}
                 {% endif %}
                 {% endunless %}
-                <a href="{{ link.url | escape }}"
+                <a href="{{ link.url | sanitize_url | escape }}"
                   class="btn-custom btn-custom-outline w-100 justify-content-start border-0" target="_blank"
                   rel="noopener noreferrer">
-                  <i class="{{ icon_class }} me-2 text-secondary"></i> {{ link.text }}
+                  <i class="{{ icon_class | escape }} me-2 text-secondary"></i> {{ link.text | default: link.url | escape }}
                 </a>
                 {% endfor %}
               </div>

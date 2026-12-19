@@ -5,6 +5,10 @@
 @use 'variables' as v;
 
 :root {
+  /* Keep text metrics consistent on pages with and without MDB buttons. */
+  --bs-body-line-height: 1.6;
+  --bs-secondary-color: rgb(79 79 79 / 75%);
+
   /* Heidelberg University Brand Colors */
   --heidelberg-red: #c61826;
 

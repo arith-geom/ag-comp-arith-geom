@@ -1,52 +1,43 @@
-# 5. Managing Static Pages
+# 5. Managing the home, research, links and contact pages
 
-This section explains how to edit the content of the Home, Research, Links, and Contact pages.
+Select the page in the Pages CMS sidebar. Expand an existing item to edit it. When adding a card or link, check which list you have open before selecting **Add item**.
 
-## 🏠 Home Page
+## Home Page
 
-1.  In the CMS sidebar, click on **"Home Page"**.
-2.  **Hero Section**:
-    *   `Image`: The large background image at the top.
-    *   `Title`: The main title (e.g., "AG Computational Arithmetic Geometry").
-    *   `Subtitle`: The text below the title.
-    *   `Description`: The introductory text.
-3.  **Feature Cards**: These are the boxes highlighting key areas.
-    *   `Title`: Card title (e.g., "Research").
-    *   `Icon Class`: FontAwesome icon name (e.g., `fas fa-book`).
-    *   `Content`: Text inside the card.
-    *   `Link`: Where the card links to (e.g., `/research/`).
-    *   `Link Text`: Text for the button (e.g., "Read More").
-    *   `Link Icon`: Icon for the button.
+Open **Hero Section** to change the banner at the top of the page.
 
-## 🔬 Research Page
+1. Enter the main **Title**. Keep the **Subtitle** and **Description** short enough to read over the photo on a phone.
+2. Choose a wide **Image** with room for the text. See [Uploading and replacing files](uploading-files.md).
+3. Use **Image description** to describe meaningful details for visitors who cannot see the photo. For a decorative replacement photo, leave this field blank. The original Heidelberg image has a default description.
 
-1.  In the CMS sidebar, click on **"Research Page"**.
-2.  **Research Areas**: You can add or edit specific research topics.
-    *   `Title`: Name of the research area.
-    *   `Icon Class`: Icon for the section.
-    *   `Content`: Detailed description of the research.
+Under **Feature Cards**, add or edit a card. Give it a title, a short explanation and a destination. For example, to direct visitors to the team, enter `/members/` in **Link** and “Meet the team” in **Link Text**. The site adds its project path automatically.
 
-## 🔗 Links Page
+For icons, reuse a working example from another card. **Icon Class** controls the heading icon and **Link Icon** controls the icon beside the link. For example, `fas fa-users` depicts a group.
 
-1.  In the CMS sidebar, click on **"Links Page"**.
-2.  **Link Groups**: Links are organized into groups (e.g., "University", "Math Institutes").
-    *   `Group Title`: Name of the group.
-    *   `Icon Class`: Icon for the group.
-    *   **Links**: Add individual links inside the group.
-        *   `Title`: Text for the link.
-        *   `URL`: The website address.
+After saving, check the banner on both a phone and a larger screen. Make sure the new photo appears, the text is readable and each card leads to the intended page.
 
-## 📞 Contact Page
+## Research Page
 
-1.  In the CMS sidebar, click on **"Contact Page"**.
-2.  **Address**: Update the physical address and map link.
-    *   Fields: `Title`, `Institution`, `University`, `Street`, `City`, `Country`, `Description`, `Map URL`.
-3.  **Contact Details**: Update phone, fax, and general info.
-    *   Fields: `Phone`, `Phone Hours`, `Fax`, `Fax Note`, `General Info`.
-4.  **Email Section**: Update the email address and surrounding text.
-    *   Fields: `Intro Text`, `Email Address`, `Outro Text`.
+Open **Research Areas** and choose a topic or add one. Give it a clear title and explain the research in **Content**. Use the same icon style as the other topics, for example `fas fa-infinity`. Check mathematical formulas on the published page.
 
----
+## Links Page
 
-**Congratulations!** You now know how to manage the entire website.
-[Return to Main Menu](README.md)
+Expand a **Link Group** to add a resource to that group. Use **Add item** inside **Links** for an individual destination. For example, enter “Heidelberg University” as the title and `https://www.uni-heidelberg.de/` as the URL.
+
+To start a new category, add an item at the **Link Groups** level, enter a **Group Title** and choose an icon. Then add the individual links inside the new group. Open each published link to verify the destination.
+
+## Contact Page
+
+Edit the single existing entry in each of the three sections.
+
+| Section | What to check |
+| --- | --- |
+| Address | Update the institution, university, street, postal code and city, country and directions. Check the location on the map as well. |
+| Contact Details | Review the phone number, calling hours, fax number, fax note and general information together. |
+| Email Section | Enter the public mailbox in **Email Address**. Use the intro and outro to explain which enquiries to send there. |
+
+**Map URL** needs a public map address intended for embedding. If the map provider gives you an entire block of HTML, copy only the address between the quotation marks after `src=`. Leave out any access tokens or private links.
+
+After publication, check the address, map marker and mailbox. If the same details appear in the site footer or on a member profile, verify those separately. Ask the site maintainer to update any shared details outside the CMS.
+
+[Editor guide](README.md) · [Next · Troubleshooting](6-troubleshooting.md)

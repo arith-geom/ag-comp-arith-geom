@@ -10,22 +10,14 @@ description: "An overview of our courses, seminars, and lectures, organized by s
 {% assign current_year = site.time | date: "%Y" | plus: 0 %}
 {% assign current_month = site.time | date: "%m" | plus: 0 %}
 
-{% if current_month >= 4 and current_month <= 9 %}
-  {% assign current_semester_string = "Summer Term " | append: current_year %}
-{% else %}
-  {% if current_month >= 10 %}
-    {% assign next_year = current_year | plus: 1 %}
-    {% assign next_year_short = next_year | modulo: 100 %}
-    {% assign current_semester_string = "Winter Term " | append: current_year | append: "/" | append: next_year_short %}
-  {% else %}
-    {% assign prev_year = current_year | minus: 1 %}
-    {% assign current_year_short = current_year | modulo: 100 %}
-    {% assign current_semester_string = "Winter Term " | append: prev_year | append: "/" | append: current_year_short %}
-  {% endif %}
+{% assign current_semester = "Winter" %}
+{% if current_month < 4 %}
+  {% assign current_year = current_year | minus: 1 %}
+{% elsif current_month < 10 %}
+  {% assign current_semester = "Summer" %}
 {% endif %}
 
 <div class="teaching-by-semester-container">
-    {% assign previous_university = "" %}
     {% assign sorted_years = site.data.teaching.courses | sort: "year" | reverse %}
     {% assign previous_university = "" %}
 
@@ -71,7 +63,8 @@ description: "An overview of our courses, seminars, and lectures, organized by s
         {% endif %}
 
         {% assign highlight_class = "" %}
-        {% if semester_title == current_semester_string %}
+        {% assign semester_year = year_data.year | plus: 0 %}
+        {% if semester.semester == current_semester and semester_year == current_year %}
           {% assign highlight_class = "highlight-current" %}
         {% endif %}
         <div class="semester-section {{ highlight_class | strip }}">

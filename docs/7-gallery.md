@@ -1,48 +1,53 @@
 ---
 layout: page
-title: CMS Screenshots Gallery
+title: Pages CMS screenshot gallery
+description: Find the editing forms for the research group website and see where to look for failed build checks.
 permalink: /docs/cms-gallery/
+has_content_h1: true
 ---
 
-# Pages CMS Screenshots Gallery
+# Pages CMS screenshot gallery
 
-This gallery contains screenshots of the Pages CMS interface to help you navigate and understand the system.
+Use these examples to find your way around Pages CMS and GitHub Actions. Some labels may have changed since the screenshots were taken. For step-by-step instructions, open the [editor guide](https://github.com/arith-geom/ag-comp-arith-geom/blob/main/docs/README.md).
 
-## General Dashboard & Setup
-| Image | Description |
-|---|---|
-| ![Dashboard Collection + Sidebar](/assets/img/cms-screenshots/DashboardCollection+Sidebar.png) | Main Dashboard with Sidebar |
-| ![Collaborators Invite](/assets/img/cms-screenshots/CollaboratorsInvite.png) | Inviting collaborators |
+## Dashboard and access
 
-## Managing Members
-| Image | Description |
-|---|---|
-| ![Members Page](/assets/img/cms-screenshots/MembersPage.png) | Members Collection View |
-| ![Members Section Collapsed](/assets/img/cms-screenshots/MembersSectionCollapsed.png) | Collapsed Sections in Editor |
-| ![Members Profile Field](/assets/img/cms-screenshots/MembersProfileField.png) | Member Profile Fields |
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/DashboardCollection+Sidebar.png' | relative_url }}" width="1415" height="897" alt="Dashboard with the content sidebar">
 
-## Managing Publications
-| Image | Description |
-|---|---|
-| ![Publications Page](/assets/img/cms-screenshots/PublicationsPage.png) | Publications Collection View |
-| ![Publication List Field](/assets/img/cms-screenshots/PublicationListField.png) | Editing Publication Details |
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/CollaboratorsInvite.png' | relative_url }}" width="1424" height="898" alt="Collaborator invitation form" loading="lazy">
 
-## Managing Teaching
-| Image | Description |
-|---|---|
-| ![Teaching Field](/assets/img/cms-screenshots/TeachingField.png) | Teaching Collection Overview |
-| ![Teaching Fields](/assets/img/cms-screenshots/TeachingFields.png) | Editing Teaching Entries |
+## Members
 
-## Managing Other Pages
-| Image | Description |
-|---|---|
-| ![Research Page](/assets/img/cms-screenshots/ResearchPage.png) | Editing the Research Page |
-| ![Contact Page](/assets/img/cms-screenshots/ContactPage.png) | Editing the Contact Page |
-| ![Links Page](/assets/img/cms-screenshots/LinksPage.png) | Editing the Links Page |
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/MembersPage.png' | relative_url }}" width="1423" height="896" alt="Member sections in the editor" loading="lazy">
 
-## Error Detection & Builds
-| Image | Description |
-|---|---|
-| ![Error Detection Summary](/assets/img/cms-screenshots/ErrorDetectionSummary.png) | Error Detection Summary |
-| ![Error Detection Build Steps](/assets/img/cms-screenshots/ErrorDetectionBuildSteps.png) | Build Steps View |
-| ![Error Detection Build Steps 2](/assets/img/cms-screenshots/ErrorDetectionBuildSteps2.png) | Build Steps Detail |
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/MembersSectionCollapsed.png' | relative_url }}" width="1418" height="900" alt="Collapsed member lists inside sections" loading="lazy">
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/MembersProfileField.png' | relative_url }}" width="1411" height="899" alt="Profile fields for one member" loading="lazy">
+
+## Publications
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/PublicationsPage.png' | relative_url }}" width="1414" height="901" alt="List of publications" loading="lazy">
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/PublicationListField.png' | relative_url }}" width="1420" height="904" alt="Fields for a single publication" loading="lazy">
+
+## Teaching
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/TeachingField.png' | relative_url }}" width="1410" height="899" alt="Course lists organized by year and semester" loading="lazy">
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/TeachingFields.png' | relative_url }}" width="1412" height="896" alt="Fields for an individual course" loading="lazy">
+
+## Other pages
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/ResearchPage.png' | relative_url }}" width="1425" height="901" alt="Research page editor" loading="lazy">
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/ContactPage.png' | relative_url }}" width="1421" height="900" alt="Contact details form" loading="lazy">
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/LinksPage.png' | relative_url }}" width="1421" height="893" alt="Links page editor" loading="lazy">
+
+## Error detection and builds
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/ErrorDetectionSummary.png' | relative_url }}" width="1409" height="903" alt="GitHub Actions run summary" loading="lazy">
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/ErrorDetectionBuildSteps.png' | relative_url }}" width="1396" height="890" alt="List of build steps" loading="lazy">
+
+<img class="img-fluid mb-3" src="{{ '/assets/img/cms-screenshots/ErrorDetectionBuildSteps2.png' | relative_url }}" width="1397" height="887" alt="Expanded build step with diagnostic output" loading="lazy">

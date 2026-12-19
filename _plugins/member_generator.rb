@@ -22,9 +22,17 @@ module Jekyll
       self.data['role'] = member['role']
       self.data['photo'] = member['photo']
       self.data['email'] = member['email']
+      orcid = member['orcid'].to_s.strip.sub(%r{\Ahttps?://orcid\.org/}i, '').delete_suffix('/')
+      self.data['orcid'] = orcid.upcase if orcid.match?(/\A\d{4}-\d{4}-\d{4}-\d{3}[\dX]\z/i)
+
+      # Older profiles used strings. Blank matches would select every publication.
+      self.data['aliases'] = Array(member['aliases']).map do |entry|
+        (entry.is_a?(Hash) ? entry['name'] : entry).to_s.strip
+      end.reject(&:empty?).uniq
       self.data['cv'] = member['cv']
       self.data['files'] = member['files']
-      self.data['research_interests'] = member['research_interests']
+      interests = Array(member['research_interests']).map { |value| value.to_s.strip }.reject(&:empty?)
+      self.data['research_interests'] = interests unless interests.empty?
       self.data['education'] = member['education']
       self.data['links'] = member['links']
       self.data['group'] = member['group']

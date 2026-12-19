@@ -34,6 +34,18 @@ module Jekyll
       self.data['citation_count'] = publication['citation_count']
       self.data['publisher_details'] = publication['publisher_details']
       self.data['isbn'] = publication['isbn']
+      # Older CMS entries include the resolver URL instead of a bare identifier.
+      doi = publication['doi'].to_s.strip.sub(%r{\A(?:https?://(?:dx\.)?doi\.org/|doi:\s*)}i, '')
+      self.data['doi'] = doi unless doi.empty?
+      self.data['publication_identifiers'] = {
+        'DOI' => self.data['doi'],
+        'MathSciNet' => publication['mr_number'],
+        'ISBN' => publication['isbn']
+      }.filter_map do |name, value|
+        next if value.to_s.strip.empty?
+
+        { '@type' => 'PropertyValue', 'propertyID' => name, 'value' => value }
+      end
       self.data['appendix'] = publication['appendix']
       self.data['links'] = publication['links']
       self.data['pdfs'] = publication['pdfs']

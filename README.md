@@ -1,82 +1,59 @@
-# AG Computational Arithmetic Geometry - Official Website
+# AG Computational Arithmetic Geometry
 
-**This is the official website for the Computational Arithmetic Geometry research group at Heidelberg University.**
+[Visit the website](https://arith-geom.github.io/ag-comp-arith-geom/) of Prof. Dr. Gebhard Böckle’s
+research group at Heidelberg University’s Interdisciplinary Center for Scientific Computing (IWR).
+The group studies Galois representations, deformation theory, modular forms, L-functions,
+Drinfeld modular forms and computational methods in number theory and arithmetic geometry.
+Contact the group at [arithgeo@iwr.uni-heidelberg.de](mailto:arithgeo@iwr.uni-heidelberg.de).
 
-## 📚 Documentation
+## Edit the website
 
-**[👉 Read the User Guide (docs/)](docs/README.md)**
-Learn how to manage members, publications, teaching, and other content using the Pages CMS interface.
+Use the [Pages CMS editor guide](docs/README.md) to update members, publications,
+teaching and other content without installing development tools.
+If an edit is missing from the live site, start with [troubleshooting](docs/6-troubleshooting.md).
 
-**[🛡️ Troubleshooting & Errors](docs/6-troubleshooting.md)**
-Learn how to read error messages and fix common issues if your changes don't appear.
+## Local development
 
----
+These commands target Bash on x86-64 Linux, including Ubuntu under WSL on Windows.
+Use Ruby 3.3 with Bundler, Node.js 22 with npm and Python 3.12 with `venv` to match CI.
+Install Git, a C/C++ compiler, Make and Ruby development headers for native gems.
+The [Ruby lockfile](Gemfile.lock) targets `x86_64-linux-gnu`.
 
-## ℹ️ About This Website
+```bash
+git clone https://github.com/arith-geom/ag-comp-arith-geom.git
+cd ag-comp-arith-geom
+bundle install
+npm ci
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+npx playwright install --with-deps chromium
+```
 
-This website serves as the central hub for the **Arbeitsgruppe (AG) Computational Arithmetic Geometry** led by Prof. Dr. Gebhard Böckle at the Interdisciplinary Center for Scientific Computing (IWR), Heidelberg University.
+Playwright may request administrator access to install Linux system libraries.
+If those libraries are already available, use `npx playwright install chromium`.
 
-### Research Focus
-Our group focuses on:
-- Galois representations and their connections to modular forms and elliptic curves
-- Deformation theory of Galois representations
-- L-functions and Drinfeld modular forms in function field arithmetic
-- Computational methods in number theory and arithmetic geometry
+Run `bundle exec jekyll serve --watch` and open
+[the local site](http://127.0.0.1:4000/ag-comp-arith-geom/).
+Keep the project path in the URL. Restart the server after changing `_config.yml` or Ruby plugins.
 
-### Group Information
-- **Location**: Interdisciplinary Center for Scientific Computing (IWR), Heidelberg University
-- **Contact**: arithgeo@iwr.uni-heidelberg.de
-- **Led by**: Prof. Dr. Gebhard Böckle
+Stop the preview with Ctrl+C before running the production checks from the repository root.
 
----
+```bash
+JEKYLL_ENV=production bundle exec rake check
+PREBUILT_SITE=1 npm run test:e2e
+```
 
-## 🛠️ Technical Setup
+Run the second command only after the first succeeds. It tests the files just built in `_site/`.
 
-This website is built with **Jekyll** and hosted on **GitHub Pages**.
+## Developer guides
 
-### Prerequisites
-- **Ruby 3.3** (with Bundler; matches CI)
-- **Node.js 20+**
-- **Python 3** (for validation tooling)
-
-### Local Development
-
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd <repository-directory>
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   bundle install
-   npm ci
-   npx playwright install chromium
-   python3 -m venv .venv
-   .venv/bin/pip install -r requirements-dev.txt
-   ```
-
-3. **Start the local server:**
-   ```bash
-   bundle exec jekyll serve
-   ```
-   The site will be available at `http://localhost:4000`.
-
-4. **Run the same checks used in CI:**
-   ```bash
-   bundle exec rake check
-   npm run test:e2e
-   ```
-
-### Maintenance Scripts
-
-We have utility scripts in `scripts/` to maintain data quality. Their dependencies
-are pinned in `requirements-dev.txt`.
-
-- **Validation**: `python3 scripts/validate.py` - "The Guardian". Checks data integrity, filenames, and image sizes.
-- **Generated-site check**: `python3 scripts/check_generated_site.py` - Rejects empty asset and link attributes after a build.
-- **Asset inventory**: `bundle exec rake audit:assets` - Reports duplicate, oversized, unreferenced, and mislabeled assets without changing contributor files.
-- **Search visibility**: See [`docs/search-visibility.md`](docs/search-visibility.md) for the post-deployment Search Console and indexing checklist.
+| Task | Guide |
+| --- | --- |
+| Trace a CMS field through Jekyll to its published URL | [Architecture](docs/developers/architecture.md) |
+| Run a focused test or debug a browser failure | [Testing](docs/developers/testing.md) |
+| Follow a change from pull request to GitHub Pages | [Deployment](docs/developers/deployment.md) |
+| Resolve audit findings, inspect assets and review performance | [Maintenance](docs/developers/maintenance.md) |
+| Report a suspected vulnerability privately | [Security policy](SECURITY.md) |
 
 ## AI Assistance Disclosure
 

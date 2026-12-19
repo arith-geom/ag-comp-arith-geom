@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path, PurePosixPath
 from typing import Any
-from urllib.parse import parse_qsl, urlparse
+from urllib.parse import ParseResult, parse_qsl, urlparse
 
 import yaml
 
@@ -16,6 +16,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "_data"
 UPLOADS_DIR = ROOT / "assets" / "uploads"
 SAFE_FILENAME = re.compile(r"^[A-Za-z0-9._-]+$")
+# Keep in sync with ShortlinkGenerator::RESERVED.
+RESERVED_SHORTLINKS = {
+    ".", "..", "assets", "docs", "contact", "home", "links", "members",
+    "publications", "research", "teaching", "index.html", "favicon.ico",
+    "robots.txt", "feed.xml", "sitemap.xml", "search-index.json", "404.html",
+}
+INVALID_URL_CHAR = re.compile(r"[\s\x00-\x1f\x7f-\x9f\\]")
+EMAIL_ADDRESS = re.compile(r"[\w%+'-]+(?:\.[\w%+'-]+)*@[\w-]+(?:\.[\w-]+)+")
 SENSITIVE_QUERY_PARAMETER = re.compile(
     r"(?:^|[._-])(?:api[._-]?key|access[._-]?token|key|token|secret)(?:$|[._-])",
     re.IGNORECASE,
@@ -41,6 +49,19 @@ def resolve_repo_file(value: str) -> Path | None:
     except ValueError:
         return None
     return candidate
+
+
+def parse_web_url(value: str) -> ParseResult | None:
+    if INVALID_URL_CHAR.search(value):
+        return None
+    try:
+        parsed = urlparse(value)
+        if parsed.scheme in {"http", "https"} and parsed.hostname and parsed.port != 0:
+            return parsed
+    except ValueError:
+        # Malformed IPv6 addresses and ports should produce field-level errors.
+        pass
+    return None
 
 
 def is_sensitive_query_parameter(name: str) -> bool:
@@ -93,6 +114,14 @@ class Validator:
     def require_text(self, value: Any, location: str) -> None:
         if not isinstance(value, str) or not value.strip():
             self.error(f"{location}: expected non-empty text")
+
+    def require_year(self, value: Any, location: str) -> None:
+        if not re.fullmatch(r"[1-9][0-9]{3}", str(value)):
+            self.error(f"{location}: expected a four-digit year, e.g. 2025")
+
+    def require_email(self, value: Any, location: str) -> None:
+        if not isinstance(value, str) or not EMAIL_ADDRESS.fullmatch(value):
+            self.error(f"{location}: expected an email address, e.g. name@uni.example")
 
     def validate_uploads(self) -> None:
         if not UPLOADS_DIR.is_dir():
@@ -229,6 +258,8 @@ class Validator:
                     continue
                 name = member.get("name")
                 self.require_text(name, f"{member_location}.name")
+                if member.get("email") not in (None, ""):
+                    self.require_email(member["email"], f"{member_location}.email")
                 if isinstance(name, str) and name.strip():
                     normalized = name.casefold().strip()
                     if normalized in names:
@@ -253,8 +284,7 @@ class Validator:
                 continue
             title = publication.get("title")
             self.require_text(title, f"{location}.title")
-            if "year" not in publication:
-                self.error(f"{location}.year: field is required")
+            self.require_year(publication.get("year"), f"{location}.year")
             if isinstance(title, str) and title.strip():
                 normalized = title.casefold().strip()
                 if normalized in titles:
@@ -274,8 +304,7 @@ class Validator:
             year = self.require_mapping(raw_year, year_location)
             if year is None:
                 continue
-            if "year" not in year:
-                self.error(f"{year_location}.year: field is required")
+            self.require_year(year.get("year"), f"{year_location}.year")
             semesters = self.require_list(year.get("semesters", []), f"{year_location}.semesters")
             if semesters is None:
                 continue
@@ -284,7 +313,8 @@ class Validator:
                 semester = self.require_mapping(raw_semester, semester_location)
                 if semester is None:
                     continue
-                self.require_text(semester.get("semester"), f"{semester_location}.semester")
+                if semester.get("semester") not in ("Winter", "Summer"):
+                    self.error(f"{semester_location}.semester: expected Winter or Summer")
                 courses = self.require_list(
                     semester.get("courses", []), f"{semester_location}.courses"
                 )
@@ -330,18 +360,22 @@ class Validator:
             target = link.get("target")
             self.require_text(target, f"{location}.target")
             if isinstance(slug, str) and slug.strip():
-                normalized = slug.strip("/").casefold()
-                if not normalized or "/" in normalized or not SAFE_FILENAME.fullmatch(normalized):
+                segment = slug.strip().strip("/")
+                normalized = segment.lower()
+                if not SAFE_FILENAME.fullmatch(segment):
                     self.error(f"{location}.slug: expected one URL-safe path segment")
-                if normalized in slugs:
+                elif normalized in RESERVED_SHORTLINKS:
+                    self.error(f"{location}.slug: {slug!r} is reserved by the site")
+                elif normalized in slugs:
                     self.error(f"{location}.slug: duplicate shortlink slug {slug!r}")
                 slugs.add(normalized)
             if isinstance(target, str) and target.strip():
                 value = target.strip()
-                parsed = urlparse(value)
-                is_internal = value.startswith("/") and not value.startswith("//")
-                is_web_url = parsed.scheme in {"http", "https"} and bool(parsed.netloc)
-                if not is_internal and not is_web_url:
+                is_internal = (
+                    value.startswith("/") and not value.startswith("//")
+                    and not INVALID_URL_CHAR.search(value)
+                )
+                if not is_internal and parse_web_url(value) is None:
                     self.error(
                         f"{location}.target: expected a root-relative path or HTTP(S) URL"
                     )
@@ -350,6 +384,12 @@ class Validator:
         data = self.require_mapping(self.load_yaml("contact.yml"), "_data/contact.yml")
         if data is None:
             return
+        emails = self.require_list(data.get("email", []), "_data/contact.yml.email")
+        for index, raw_email in enumerate(emails or [], start=1):
+            location = f"_data/contact.yml.email[{index}]"
+            email = self.require_mapping(raw_email, location)
+            if email is not None:
+                self.require_email(email.get("address"), f"{location}.address")
         addresses = self.require_list(data.get("address"), "_data/contact.yml.address")
         if addresses is None:
             return
@@ -362,9 +402,10 @@ class Validator:
             self.require_text(map_url, f"{location}.map_url")
             if not isinstance(map_url, str) or not map_url.strip():
                 continue
-            parsed = urlparse(map_url.strip())
-            if parsed.scheme != "https" or not parsed.netloc:
+            parsed = parse_web_url(map_url.strip())
+            if parsed is None or parsed.scheme != "https":
                 self.error(f"{location}.map_url: expected an HTTPS URL")
+                continue
             sensitive_parameters = {
                 name
                 for name, _value in parse_qsl(parsed.query, keep_blank_values=True)
