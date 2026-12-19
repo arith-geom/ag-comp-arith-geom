@@ -429,9 +429,16 @@ publications:
     pdfs:
       - label: PDF
         file: https://jtnb.centre-mersenne.org/article/JTNB_2019__31_3_727_0.pdf
-  - title: published version (2)
-    year: "2020"
-    authors: Gebhard Böckle
+  - title: "A control theorem for p-adic automorphic forms and Teitelbaum’s L-invariant"
+    slug: published-version-2
+    year: "2019"
+    author_list:
+      - name: "Peter Mathias Gräf"
+        member_id: dr-peter-graf
+    authors: "Peter Mathias Gräf"
+    journal_details: "The Ramanujan Journal 50 (2019), no. 1, 13–43"
+    doi: "10.1007/s11139-019-00160-1"
+    journal_name: "The Ramanujan Journal"
     status: Journal Article
     type: Article
   - title: "Boundary Distributions for GL3 over a Local Field and Symmetric Power Coefficients"

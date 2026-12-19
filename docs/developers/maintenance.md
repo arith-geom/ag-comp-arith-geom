@@ -57,6 +57,21 @@ and `npm ci` against the updated files, repeat both audits and run the
 [site checks](testing.md). Close the weekly issue after confirming a passing workflow
 on the corrected revision. Use the [security policy](../../SECURITY.md) for private reports.
 
+## Before a long maintenance break
+
+Assign a maintainer who can access GitHub Actions, Pages CMS and Search Console.
+After deploying, open the live homepage, a course, a publication download and the
+German overview. Verify the sitemap in Search Console and check a CMS edit on a
+non-production branch before publishing new material.
+
+GitHub can [disable scheduled workflows after 60 days of inactivity](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)
+in public repositories. A disabled audit cannot create a failure issue. Use a
+monitor outside Actions to check the homepage, robots.txt and sitemap daily.
+Check the latest weekly audit and monthly reports as well. If a workflow is
+disabled, open Actions, select the workflow, enable it and run it manually when
+available. Check the default branch and the run logs before closing alerts.
+Review Dependabot updates and runtime support dates at least quarterly.
+
 ## Review uploads and archived files
 
 Run `bundle exec rake audit:assets` for a summary. To inspect the full inventory,

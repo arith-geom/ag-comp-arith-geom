@@ -1,4 +1,5 @@
 <div class="teaching-by-semester-container">
+  <p>Aktuelle Lehrveranstaltungen und Hinweise zur Anmeldung finden Sie im <a href="https://www.uni-heidelberg.de/de/studium/vorlesungsverzeichnisse">Vorlesungsverzeichnis der Universität Heidelberg</a>. Das Archiv zeigt ausgewählte Veranstaltungen nach Semester.</p>
   {% assign years = site.data.teaching.courses | semester_archive %}
   {% for year in years %}
     {% for term in year.semesters %}

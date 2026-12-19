@@ -17,7 +17,7 @@ If an edit is missing from the live site, start with [troubleshooting](docs/6-tr
 ## Local development
 
 These commands target Bash on x86-64 Linux, including Ubuntu under WSL on Windows.
-Use Ruby 3.3 with Bundler, Node.js 22 with npm and Python 3.12 with `venv` to match CI.
+Use Ruby 3.4 with Bundler, Node.js 24 with npm and Python 3.12 with `venv` to match CI.
 Install Git, a C/C++ compiler, Make and Ruby development headers for native gems.
 The [Ruby lockfile](Gemfile.lock) targets `x86_64-linux-gnu`.
 

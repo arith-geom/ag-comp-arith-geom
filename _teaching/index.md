@@ -18,6 +18,7 @@ description: "An overview of our courses, seminars, and lectures, organized by s
 {% endif %}
 
 <div class="teaching-by-semester-container">
+    <p>For current courses and registration, see <a href="https://www.uni-heidelberg.de/en/study/course-catalogues">Heidelberg University’s course catalogue</a>. The archive below lists selected courses by semester.</p>
     {% assign sorted_years = site.data.teaching.courses | semester_archive %}
     {% assign previous_university = "" %}
 
