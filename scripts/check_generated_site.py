@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 import yaml
 from bs4 import BeautifulSoup
@@ -19,6 +19,88 @@ DEVELOPMENT_PATHS = (
     "node_modules", "package.json", "package-lock.json", "playwright.config.js",
     "playwright-report", "test-results", "e2e", "requirements-dev.txt", "scripts",
 )
+
+
+def check_search(entries: object, pages: dict[str, set[str]], navigation: list[str]) -> list[str]:
+    """Search URLs are relative to the project, before the browser adds its prefix."""
+    index = "_site/search-index.json"
+    if not isinstance(entries, list) or not entries:
+        return [f"{index}: expected a non-empty list"]
+    routes = {"/" + page.removesuffix("index.html") for page in pages}
+    required = set(navigation)
+    for route in routes:
+        if route.startswith("/de/") or any(
+            route.startswith(prefix) and route != prefix
+            for prefix in ("/members/", "/teaching/", "/publications/")
+        ):
+            required.add(route)
+
+    errors = []
+    for i, entry in enumerate(entries, 1):
+        label = f"{index}[{i}]"
+        if not isinstance(entry, dict):
+            errors.append(f"{label}: expected an object")
+            continue
+        for key in ("title", "type", "text"):
+            value = entry.get(key)
+            if not isinstance(value, str) or (key != "text" and not value.strip()):
+                errors.append(f"{label}.{key}: expected {'text' if key == 'text' else 'nonblank text'}")
+        for suffix, record in (("", entry), (".de", entry.get("de"))):
+            if suffix and record is None:
+                continue
+            url = record.get("url") if isinstance(record, dict) else None
+            if not isinstance(url, str) or url not in routes:
+                errors.append(f"{label}{suffix}.url: no published page at {url!r}")
+            else:
+                required.discard(url)
+            if suffix and isinstance(record, dict) and "title" in record:
+                if not isinstance(record["title"], str) or not record["title"].strip():
+                    errors.append(f"{label}{suffix}.title: expected nonblank text")
+    errors.extend(f"{index}: missing page {route}" for route in sorted(required))
+    return errors
+
+
+def check_links(site: Path, pages: dict[str, set[str]], links: dict[str, str],
+                baseurl: str, origin: str) -> list[str]:
+    """Check each resolved link once, after all IDs and legacy named anchors are known."""
+    errors = []
+    host = urlsplit(origin).netloc
+    for href, source in links.items():
+        url = urlsplit(href)
+        if url.scheme not in ("http", "https") or url.netloc != host:
+            continue
+        if url.path != baseurl and not url.path.startswith(baseurl + "/"):
+            continue  # An absolute URL can point to another project on the same host.
+        relative = unquote(url.path.removeprefix(baseurl)).lstrip("/")
+        file = site / relative
+        if "\x00" in relative or ".." in Path(relative).parts or "\\" in relative or not file.resolve().is_relative_to(site):
+            errors.append(f"{source}: invalid internal path {href!r}")
+            continue
+        if file.is_dir():
+            file /= "index.html"
+        if not file.is_file() or not file.stat().st_size:
+            errors.append(f"{source}: missing or empty destination {href!r}")
+            continue
+        if file.suffix.lower() == ".pdf":
+            with file.open("rb") as stream:
+                if stream.read(5) != b"%PDF-":
+                    errors.append(f"{source}: invalid PDF {href!r}")
+        fragment = unquote(url.fragment.split(":~:", 1)[0])
+        if fragment and fragment.lower() != "top" and file.suffix == ".html":
+            if fragment not in pages.get(file.relative_to(site).as_posix(), set()):
+                errors.append(f"{source}: missing anchor in {href!r}")
+    return errors
+
+
+def check_citations(page: Path, linked: set[str]) -> list[str]:
+    errors = []
+    for name, marker in (("citation.bib", b"@"), ("citation.ris", b"TY  - ")):
+        file = page.parent / name
+        if name not in linked:
+            errors.append(f"{page}: missing download link for {name}")
+        if not file.is_file() or not file.read_bytes().startswith(marker):
+            errors.append(f"{file}: missing or invalid citation export")
+    return errors
 
 
 def main() -> int:
@@ -37,6 +119,9 @@ def main() -> int:
     if not (SITE_DIR / "docs/cms-gallery/index.html").is_file():
         errors.append("_site/docs/cms-gallery/index.html: missing public screenshot gallery")
 
+    pages = {}
+    links = {}
+    origin = config["url"].rstrip("/")
     for path in sorted(SITE_DIR.rglob("*.html")):
         relative = path.relative_to(ROOT)
         soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
@@ -49,6 +134,8 @@ def main() -> int:
             errors.append(f"{relative}: main content is missing an h1")
 
         ids = [str(element["id"]) for element in soup.select("[id]")]
+        source = path.relative_to(SITE_DIR).as_posix()
+        pages[source] = set(ids) | {a["name"] for a in soup.select("a[name]")}
         duplicate_ids = sorted({value for value in ids if ids.count(value) > 1})
         for duplicate_id in duplicate_ids:
             errors.append(f"{relative}: duplicate id {duplicate_id!r}")
@@ -61,37 +148,41 @@ def main() -> int:
             if not str(frame.get("title", "")).strip():
                 errors.append(f"{relative}: iframe is missing a title")
 
+        source_url = f"{origin}{baseurl}/{source}"
+        directory = urljoin(source_url, ".")
+        downloads = set()
         for tag, attribute in (("a", "href"), ("img", "src"), ("script", "src")):
             for element in soup.find_all(tag):
-                if element.has_attr(attribute) and not str(element[attribute]).strip():
+                if not element.has_attr(attribute):
+                    continue
+                href = str(element[attribute]).strip()
+                if not href:
                     errors.append(f"{relative}: empty {tag}[{attribute}]")
-                if tag == "a" and baseurl:
-                    href = str(element.get("href", "")).strip()
-                    if href.startswith("/") and not href.startswith("//"):
-                        route = urlsplit(href).path
-                        if route != baseurl and not route.startswith(baseurl + "/"):
-                            errors.append(f"{relative}: link {href!r} is missing project prefix {baseurl!r}")
+                    continue
+                try:
+                    target = urljoin(source_url, href)
+                    route = urlsplit(target).path
+                except ValueError:
+                    errors.append(f"{relative}: invalid URL {href!r}")
+                    continue
+                if href.startswith("/") and not href.startswith("//"):
+                    if route != baseurl and not route.startswith(baseurl + "/"):
+                        errors.append(f"{relative}: link {href!r} is missing project prefix {baseurl!r}")
+                links.setdefault(target, source)
+                if tag == "a" and target.startswith(directory):
+                    downloads.add(target.removeprefix(directory).split("?", 1)[0])
+        if path.match("publications/*/index.html") and not is_redirect:
+            errors.extend(check_citations(path, downloads))
 
+    errors.extend(check_links(SITE_DIR, pages, links, baseurl, origin))
     search_index_path = SITE_DIR / "search-index.json"
     try:
         search_entries = json.loads(search_index_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         errors.append(f"_site/search-index.json: cannot be read: {error}")
         search_entries = []
-    if not isinstance(search_entries, list) or not search_entries:
-        errors.append("_site/search-index.json: expected a non-empty list")
-    else:
-        for index, entry in enumerate(search_entries, start=1):
-            location = f"_site/search-index.json[{index}]"
-            if not isinstance(entry, dict):
-                errors.append(f"{location}: expected an object")
-                continue
-            for field in ("title", "url", "type", "text"):
-                if not isinstance(entry.get(field), str):
-                    errors.append(f"{location}.{field}: expected text")
-            url = entry.get("url")
-            if isinstance(url, str) and (not url.startswith("/") or url.startswith("//")):
-                errors.append(f"{location}.url: expected a root-relative URL")
+    navigation = yaml.safe_load((ROOT / "_data/navigation.yml").read_text(encoding="utf-8"))
+    errors.extend(check_search(search_entries, pages, [item["url"] for item in navigation]))
 
     for error in errors:
         print(f"[ERROR] {error}")

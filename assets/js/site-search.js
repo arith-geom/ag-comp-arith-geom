@@ -10,6 +10,11 @@
   let indexPromise;
   let queryVersion = 0;
   let lastOpener;
+  const german = document.documentElement.lang.startsWith('de');
+  const germanTypes = {
+    Page: 'Seite', Member: 'Mitglied', Publication: 'Publikation',
+    Teaching: 'Lehre', Research: 'Forschung', Links: 'Links',
+  };
   const typeIcons = {
     Page: 'fa-compass',
     Member: 'fa-user',
@@ -19,21 +24,45 @@
     Links: 'fa-link',
   };
   const normalize = (value) => String(value || '')
+    .toLowerCase().replaceAll('ß', 'ss')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
-    .toLocaleLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
+  const variants = (value) => {
+    const germanSpelling = value.toLowerCase().replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue');
+    return normalize(`${value} ${germanSpelling}`);
+  };
+  const identifier = (value) => normalize(value)
+    .replace(/^(?:https?:\/\/(?:dx\.)?(?:doi|orcid)\.org\/|(?:doi|orcid):\s*)/, '')
+    .replace(/\/$/, '');
+
+  const prepare = (entry) => {
+    const local = german ? { ...entry, ...entry.de } : entry;
+    const titles = [entry.title, entry.de?.title].filter(Boolean);
+    const names = variants([...titles, entry.aliases].join(' '));
+    const ids = (entry.identifiers || []).map(identifier);
+    return {
+      ...local, names, ids, titles: titles.map(normalize),
+      searchable: [names, ...ids, variants([entry.type, germanTypes[entry.type], entry.text, entry.de?.text].join(' '))].join(' '),
+    };
+  };
+
+  // Preserve the original order within a tier, including semester order.
+  const rank = (entry, query, terms) => {
+    if (entry.ids.includes(query) || entry.titles.includes(query)) return 0;
+    if (entry.titles.some((title) => title.startsWith(query))) return 1;
+    if (entry.names.includes(query)) return 2;
+    if (terms.every((term) => entry.names.includes(term))) return 3;
+    return 4;
+  };
 
   const indexUrl = window.prefixBase ? window.prefixBase('/search-index.json') : '/search-index.json';
   const fetchIndex = async () => {
     const response = await fetch(indexUrl, { credentials: 'same-origin' });
     if (!response.ok) throw new Error(`Search index returned ${response.status}`);
     const entries = await response.json();
-    return entries.map((entry) => ({
-      ...entry,
-      searchable: normalize(`${entry.title} ${entry.type} ${entry.text}`),
-    }));
+    return entries.map(prepare);
   };
 
   const loadIndex = () => {
@@ -67,7 +96,7 @@
     heading.className = 'site-search-result-title';
     heading.textContent = entry.title;
     type.className = 'site-search-result-type';
-    type.textContent = entry.type;
+    type.textContent = german ? germanTypes[entry.type] || entry.type : entry.type;
     excerpt.className = 'site-search-result-excerpt';
     excerpt.textContent = entry.text.length > 150 ? `${entry.text.slice(0, 147)}…` : entry.text;
     headingRow.append(heading, type);
@@ -81,35 +110,63 @@
   const renderEmptyState = () => {
     const item = document.createElement('li');
     item.className = 'site-search-empty';
-    item.innerHTML = '<i class="fas fa-search" aria-hidden="true"></i><strong>No matching pages</strong><span>Try fewer words, a surname, or part of a course or publication title.</span>';
+    item.innerHTML = german
+      ? '<i class="fas fa-search" aria-hidden="true"></i><strong>Keine Treffer</strong><span>Versuchen Sie es mit weniger Wörtern, einem Nachnamen oder einem Teil des Titels.</span>'
+      : '<i class="fas fa-search" aria-hidden="true"></i><strong>No matching pages</strong><span>Try fewer words, a surname, or part of a course or publication title.</span>';
     results.append(item);
+  };
+
+  const appendPage = (matches, offset = 0) => {
+    const batch = matches.slice(offset, offset + 12).map(resultLink);
+    results.append(...batch);
+    const shown = offset + batch.length;
+    const total = matches.length;
+    const count = german ? `${total} Treffer` : `${total} ${total === 1 ? 'result' : 'results'}`;
+    status.textContent = count;
+    if (shown < total) {
+      status.textContent = german ? `${shown} von ${total} Treffern` : `${shown} of ${count}`;
+      const item = document.createElement('li');
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'btn-custom btn-custom-outline';
+      more.textContent = german ? 'Weitere Treffer anzeigen' : 'Show more results';
+      more.addEventListener('click', () => {
+        item.remove();
+        appendPage(matches, shown);
+      });
+      item.append(more);
+      results.append(item);
+    }
+    if (offset) batch[0].querySelector('a').focus();
   };
 
   const search = async () => {
     const version = ++queryVersion;
-    const query = normalize(input.value);
+    const query = identifier(input.value);
     results.replaceChildren();
     if (!query) {
-      status.textContent = 'Start typing to search the site.';
+      status.textContent = german ? 'Geben Sie einen Suchbegriff ein.' : 'Start typing to search the site.';
       return;
     }
 
     const terms = query.split(' ');
-    status.textContent = 'Searching…';
+    status.textContent = german ? 'Suche läuft…' : 'Searching…';
     try {
       const entries = await loadIndex();
       if (version !== queryVersion) return;
       const matches = entries
         .filter((entry) => terms.every((term) => entry.searchable.includes(term)))
-        .slice(0, 12);
-      matches.forEach((entry) => results.append(resultLink(entry)));
-      if (!matches.length) renderEmptyState();
-      status.textContent = matches.length
-        ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
-        : 'No results found.';
+        .map((entry) => ({ entry, score: rank(entry, query, terms) }))
+        .sort((a, b) => a.score - b.score)
+        .map(({ entry }) => entry);
+      if (matches.length) appendPage(matches);
+      else {
+        renderEmptyState();
+        status.textContent = german ? 'Keine Treffer gefunden.' : 'No results found.';
+      }
     } catch (_error) {
       if (version !== queryVersion) return;
-      status.textContent = 'Search is temporarily unavailable. Please try again.';
+      status.textContent = german ? 'Suche derzeit nicht verfügbar. Bitte versuchen Sie es erneut.' : 'Search is temporarily unavailable. Please try again.';
     }
   };
 
@@ -134,7 +191,7 @@
   dialog.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
-    const targets = [input, ...results.querySelectorAll('a')];
+    const targets = [input, ...results.querySelectorAll('a, button')];
     const current = targets.indexOf(event.target);
     if (current < 0) return;
     const next = targets[current + (event.key === 'ArrowDown' ? 1 : -1)];

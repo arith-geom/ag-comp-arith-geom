@@ -90,15 +90,33 @@ content:
             summary: "{fields.title}"
             collapsed: true
         fields:
-          - { name: "title", label: "Title", type: "string", required: true, hint: "Use a distinct title. Changing it can break links to the publication page." }
+          - { name: "title", label: "Title", type: "string", required: true, hint: "Before changing a published title, preserve the existing page address in URL slug." }
+          - name: "slug"
+            label: "URL slug"
+            type: "string"
+            hint: "Leave blank for a new title, or enter the last part of the published page address without slashes. Keep existing slugs unchanged."
+            pattern: '^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$'
+            options: { maxlength: 255 }
           - { name: "year", label: "Year", type: "string", required: true, hint: "Enter four digits, for example 2025. The list is sorted by year." }
           - { name: "mr_number", label: "MR Number", type: "string", hint: "Enter the MathSciNet identifier, for example MR1234567." }
-          - { name: "authors", label: "Authors", type: "string", hint: "Separate authors with commas and keep the published order." }
+          - name: "author_list"
+            label: "Author list"
+            type: "object"
+            hint: "Enter one author per row in published order. This list takes precedence over the legacy credit and supplies citation exports."
+            list:
+              collapsible:
+                summary: "{fields.name}"
+                collapsed: true
+            fields:
+              - { name: "name", label: "Author name", type: "string", required: true, hint: "Use the name as published. Keep journal and page details separate." }
+              - { name: "member_id", label: "Member ID", type: "string", hint: "For group members, copy the last part of their profile address without slashes, for example prof-dr-gebhard-bockle. Otherwise leave blank." }
+          - { name: "authors", label: "Authors (legacy credit)", type: "string", hint: "Shown when Author list is empty. Keep existing credits until the full list has been verified." }
+          - { name: "journal_name", label: "Journal name", type: "string", hint: "Enter only the journal name for citations. Put volume, issue and pages in Journal / Publisher Details." }
           - { name: "journal_details", label: "Journal / Publisher Details", type: "string" }
           - { name: "status", label: "Status", type: "select", options: { values: ["Preprint", "Journal Article", "Book", "Submitted", "Other"] } }
           - { name: "doi", label: "DOI (Subpage Only)", type: "string", hint: "Enter just the identifier, for example 10.1007/s00222-014-0544-x. The site adds https://doi.org/." }
 
-          - { name: "type", label: "Type", type: "select", options: { values: ["Article", "Book", "Other"] } }
+          - { name: "type", label: "Type", type: "select", options: { values: ["Article", "Book", "Chapter", "Thesis", "Slides", "Poster", "Software", "Other"] } }
           - { name: "publisher_details", label: "Publisher Details (Books Only)", type: "string" }
           - { name: "isbn", label: "ISBN (Books Only)", type: "string" }
           - { name: "appendix", label: "Appendix (Subpage Only)", type: "string" }
@@ -175,7 +193,14 @@ content:
                     summary: "{fields.title}"
                     collapsed: true
                 fields:
-                  - { name: "title", label: "Course Title", type: "string", required: true, hint: "Use a unique title within this semester. Changing the year, term or title can break course links." }
+                  - { name: "title", label: "Course Title", type: "string", required: true, hint: "Use a unique title within this semester. Changing the year or term changes the page address." }
+                  - name: "slug"
+                    label: "URL slug"
+                    type: "string"
+                    hint: "Leave blank for a new course. Before renaming a course, copy the last part of its existing page address here without slashes."
+                    pattern: '^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$'
+                    options: { maxlength: 255 }
+                  - { name: "language", label: "Course details language", type: "select", options: { values: ["en", "de"] }, hint: "Choose en for English or de for German according to the language of the course text." }
                   - { name: "instructor", label: "Instructor", type: "string" }
                   - { name: "course_type", label: "Course Type (Subpage Only)", type: "select", options: { values: ["Lecture", "Seminar", "Proseminar", "Exercise", "Other"] } }
                   - { name: "description", label: "Description", type: "rich-text", hint: "Write a short overview. Put the full syllabus in Course Details." }
@@ -229,8 +254,18 @@ content:
                 summary: "{fields.name}"
                 collapsed: true
             fields:
-              - { name: "name", label: "Name", type: "string", required: true, hint: "Use the full display name. Renaming a member can break profile links. Add alternative spellings under Aliases." }
+              - { name: "name", label: "Name", type: "string", required: true, hint: "Use the full display name. Add alternative spellings under Aliases." }
+              - name: "slug"
+                label: "URL slug and member ID"
+                type: "string"
+                hint: "Leave blank to derive the profile address from the name. Before renaming a member, copy the last part of the current profile address here without slashes."
+                pattern: '^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$'
+                options: { maxlength: 255 }
               - { name: "role", label: "Role", type: "string", hint: "For example, Doctoral Researcher." }
+              - { name: "membership_status", label: "Membership status", type: "select", options: { values: ["Current", "Former", "Visitor", "Collaborator"] }, hint: "Leave blank to infer status from the section and role. Keep this consistent when moving a member." }
+              - { name: "affiliation", label: "Affiliation", type: "string", hint: "Enter a verified institution name, especially for a visitor or collaborator." }
+              - { name: "membership_start", label: "Membership start", type: "string", hint: "Use a year or full date, for example 2024 or 2024-01-01." }
+              - { name: "membership_end", label: "Membership end", type: "string", hint: "Use a year or full date. Leave blank for ongoing membership." }
               - { name: "group", label: "Group (Both)", type: "select", options: { values: ["Head", "Secretary", "Members", "Former Members"] }, default: "Members", hidden: true }
               - { name: "photo", label: "Photo", type: "image", hint: "Choose a square portrait up to 5 MB. Use a filename such as ada-lovelace.jpg." }
               - { name: "description", label: "Short Description (Member Card Only)", type: "rich-text" }
@@ -356,6 +391,7 @@ content:
     fields:
       - name: "address"
         label: "Address"
+        hint: "The first address also supplies the site footer."
         type: "object"
         list:
           min: 1
@@ -367,6 +403,7 @@ content:
           - { name: "title", label: "Title", type: "string" }
           - { name: "institution", label: "Institution", type: "string" }
           - { name: "university", label: "University", type: "string" }
+          - { name: "building", label: "Building", type: "string", hint: "For example, Mathematikon." }
           - { name: "street", label: "Street", type: "string" }
           - { name: "city", label: "Postal Code and City", type: "string", hint: "For example, 69120 Heidelberg." }
           - { name: "country", label: "Country", type: "string" }
@@ -374,6 +411,7 @@ content:
           - { name: "map_url", label: "Map URL", type: "string", required: true, hint: "Paste the public HTTPS map embed URL. Omit iframe markup, API keys and access tokens." }
       - name: "contact_details"
         label: "Contact Details"
+        hint: "The first entry also supplies the footer and the organization's search metadata."
         type: "object"
         list:
           min: 1
@@ -382,7 +420,9 @@ content:
             summary: "{fields.phone}"
             collapsed: true
         fields:
-          - { name: "phone", label: "Phone", type: "string" }
+          - { name: "phone", label: "Group leader phone", type: "string" }
+          - { name: "assistant_phone", label: "Assistant phone", type: "string" }
+          - { name: "group_email", label: "Group email", type: "string", hint: "Use the public group mailbox for the footer and search metadata." }
           - { name: "phone_hours", label: "Phone Hours", type: "string" }
           - { name: "fax", label: "Fax", type: "string" }
           - { name: "fax_note", label: "Fax Note", type: "string" }
@@ -398,8 +438,94 @@ content:
             collapsed: true
         fields:
           - { name: "intro", label: "Intro Text", type: "rich-text" }
-          - { name: "address", label: "Email Address", type: "string", required: true, hint: "This address is public. Enter a mailbox such as office@example.org." }
+          - { name: "address", label: "Secretariat email", type: "string", required: true, hint: "This address is public. Enter a mailbox such as office@example.org." }
           - { name: "outro", label: "Outro Text", type: "rich-text" }
+
+  - name: "german"
+    label: "German Pages"
+    path: "_data/german.yml"
+    type: "file"
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: "home"
+        label: "Home"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+          - { name: "image_alt", label: "Bildbeschreibung", type: "string", hint: "Beschreiben Sie das Titelbild für Personen, die es nicht sehen können." }
+          - name: "cards"
+            label: "Karten"
+            type: "object"
+            required: true
+            list:
+              collapsible:
+                summary: "{fields.title}"
+                collapsed: true
+            fields:
+              - { name: "title", label: "Titel", type: "string", required: true }
+              - { name: "text", label: "Beschreibung", type: "text", required: true }
+              - { name: "link", label: "Zielseite", type: "string", required: true, hint: "Geben Sie den englischen Pfad an, zum Beispiel /members/. Die Karte verlinkt automatisch auf die deutsche Übersichtsseite." }
+              - { name: "button", label: "Linktext", type: "string", required: true }
+              - { name: "icon", label: "Symbol", type: "string", hint: "Verwenden Sie die passenden Font-Awesome-Klassen, zum Beispiel fas fa-users." }
+      - name: "research"
+        label: "Research"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+          - name: "areas"
+            label: "Forschungsgebiete"
+            type: "object"
+            required: true
+            list:
+              collapsible:
+                summary: "{fields.title}"
+                collapsed: true
+            fields:
+              - { name: "title", label: "Titel", type: "string", required: true }
+              - { name: "text", label: "Beschreibung", type: "text", required: true }
+              - { name: "link", label: "Zielseite", type: "string", required: true, hint: "Verwenden Sie den Pfad der englischen Detailseite, zum Beispiel /research/galois-representations/." }
+      - name: "publications"
+        label: "Publications"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+      - name: "teaching"
+        label: "Teaching"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+      - name: "members"
+        label: "Members"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+      - name: "links"
+        label: "Links"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+      - name: "contact"
+        label: "Contact"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
 
   - name: "shortlinks"
     label: "Shortlinks"

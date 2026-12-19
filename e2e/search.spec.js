@@ -54,3 +54,57 @@ test('search retries after failure and arrow keys move between the input and res
   await page.keyboard.press('Escape');
   await expect(opener).toBeFocused();
 });
+
+test('titles outrank body hits and keyboard users can reach the complete list', async ({ page }) => {
+  const entries = Array.from({ length: 13 }, (_, i) => ({
+    title: `Notes ${i}`, text: 'Geometry', type: 'Teaching', url: `/teaching/${i}/`,
+  }));
+  entries.push({ title: 'Geometry', text: '', type: 'Publication', url: '/publications/geometry/' });
+  await page.route('**/search-index.json', (route) => route.fulfill({ json: entries }));
+  await page.goto('./');
+  await page.keyboard.press('/');
+  await page.locator('#site-search-input').fill('geometry');
+  const links = page.locator('#site-search-results a');
+  const status = page.locator('#site-search-status');
+  await expect(status).toHaveText('12 of 14 results');
+  await expect(links).toHaveCount(12);
+  await expect(links.first()).toHaveAttribute('href', /\/publications\/geometry\/$/);
+  await links.last().press('ArrowDown');
+  const more = page.getByRole('button', { name: 'Show more results' });
+  await expect(more).toBeFocused();
+  await more.press('Enter');
+  await expect(links.nth(12)).toBeFocused();
+  await expect(status).toHaveText('14 results');
+  await expect(more).toHaveCount(0);
+});
+
+test('German spellings and researcher and publication identifiers resolve to real pages', async ({ page }) => {
+  await page.goto('./');
+  await page.keyboard.press('/');
+  const input = page.locator('#site-search-input');
+  const first = page.locator('#site-search-results a').first();
+  for (const term of ['Boeckle', 'Böckle', 'https://orcid.org/0000-0003-1758-1537']) {
+    await input.fill(term);
+    await expect(first).toHaveAttribute('href', /\/members\/prof-dr-gebhard-bockle\/$/);
+  }
+  const doi = '10.48550/arXiv.2502.10799';
+  await input.fill(`https://doi.org/${doi}`);
+  await expect(first).toHaveAttribute('href', /\/publications\/on-the-image-of-automorphic-galois-representations\/$/);
+  await first.click();
+  await expect(page.locator('h1').first()).toContainText('Automorphic Galois Representations');
+
+  await page.goto('publications/');
+  await page.locator('#publication-search-input').fill(doi);
+  await expect(page.locator('#publication-grid > .publication-card:visible')).toHaveCount(1);
+});
+
+test('German queries show the localized destination and result count', async ({ page }) => {
+  await page.goto('de/');
+  await page.keyboard.press('/');
+  await page.locator('#site-search-input').fill('Kontakt');
+  await expect(page.locator('#site-search-status')).toContainText('Treffer');
+  const link = page.locator('#site-search-results a').first();
+  await expect(link).toHaveAttribute('href', /\/de\/kontakt\/$/);
+  await link.click();
+  await expect(page.locator('html')).toHaveAttribute('lang', /^de/);
+});

@@ -12,7 +12,7 @@
 
 1. Reopen the section in Pages CMS to load its latest contents. If someone else is editing the same section, coordinate with them before saving.
 2. If you know the correct value, change only the affected field. To recover older wording, find the change in [GitHub's history for main](https://github.com/arith-geom/ag-comp-arith-geom/commits/main/). Open the change and look for the removed lines marked with a minus sign. If you cannot access the history, ask a maintainer to retrieve the text.
-3. Copy the missing **content** into the current CMS form. Leave out the minus signs, field names and indentation shown by GitHub. For a deleted item, add it back in the original section and restore its title or name exactly so the generated address stays the same.
+3. Copy the missing **content** into the current CMS form. Leave out the minus signs, field names and indentation shown by GitHub. For a deleted item, restore the original section, name or title and any [saved slug](README.md#rename-a-published-entry). For a paper, restore the complete author list with its member IDs.
 4. Check that other entries and recent edits are still present. Save once. If the editor reports a conflict, keep your correction separately, reopen the latest version and reapply just that correction.
 5. Check the new deployment, then open the original public address and test any affected links or downloads.
 
@@ -24,4 +24,4 @@ Ask for help if several items disappeared, a file was deleted, the CMS cannot op
 
 The maintainer can compare the last good version with the current one, restore only the affected lines or file in a new change, and review the difference before publishing. For a replacement download, see [Uploading and replacing files](uploading-files.md).
 
-[Editor guide](README.md)
+[Editor guide](README.md) · [Repository backups for maintainers](developers/maintenance.md#back-up-and-recover-source-files)

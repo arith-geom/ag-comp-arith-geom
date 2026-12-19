@@ -1,4 +1,10 @@
 <!-- _includes/layout/footer.liquid -->
+{% assign office = site.data.contact.contact_details.first %}
+{% assign address = site.data.contact.address.first %}
+{% assign group_email = office.group_email | default: site.data.contact.email.first.address %}
+{% assign office_phone = office.assistant_phone | default: office.phone %}
+{% assign footer_navigation = site.data.navigation %}
+{% if page.lang == 'de' %}{% assign footer_navigation = site.german_navigation %}{% endif %}
 <footer class="footer">
   <div class="container">
     <div class="row gy-4">
@@ -7,40 +13,56 @@
       <div class="col-lg-4 col-md-12 text-lg-start">
         <div class="footer-logo-section">
           <a href="https://www.uni-heidelberg.de" target="_blank" rel="noopener">
-            <img src="{{ '/assets/img/IWR_Uni_Logo.svg' | relative_url }}" alt="Heidelberg University" class="footer-logo-img" loading="lazy" decoding="async" width="1312" height="473">
+            <img src="{{ '/assets/img/IWR_Uni_Logo.svg' | relative_url }}" alt="{% if page.lang == 'de' %}Universität Heidelberg{% else %}Heidelberg University{% endif %}" class="footer-logo-img" loading="lazy" decoding="async" width="1312" height="473">
           </a>
         </div>
         <p class="mt-3" style="font-size: 0.8rem;">
+          {% if page.lang == 'de' %}
+          Teil des <a href="https://www.iwr.uni-heidelberg.de" target="_blank" rel="noopener">Interdisziplinären Zentrums für Wissenschaftliches Rechnen (IWR)</a>
+          {% else %}
           Part of the <a href="https://www.iwr.uni-heidelberg.de" target="_blank" rel="noopener">Interdisciplinary Center for Scientific Computing (IWR)</a>
+          {% endif %}
         </p>
       </div>
 
       <!-- 2. Contact Information -->
       <div class="col-lg-4 col-md-6">
-        <h5 class="footer-heading">Contact Us</h5>
+        <h2 class="footer-heading">{% if page.lang == 'de' %}Kontakt{% else %}Contact Us{% endif %}</h2>
         <div class="contact-details d-flex flex-column gap-2">
-          {% if site.contact.address %}
+          {% if address %}
           <div class="contact-item">
             <i class="fas fa-map-marker-alt fa-fw contact-icon" aria-hidden="true"></i>
-            <span>{{ site.contact.address | escape | replace: ", ", "<br>" }}</span>
+            <span>
+              {% if address.building and address.building != empty %}{{ address.building | escape }}<br>{% endif %}
+              {{ address.street | escape }}<br>
+              {{ address.city | escape }}<br>
+              {% if page.lang == 'de' and address.country == 'Germany' %}Deutschland{% else %}{{ address.country | escape }}{% endif %}
+            </span>
           </div>
           {% endif %}
-          {% if site.contact.phone %}
+          {% if office_phone and office_phone != empty %}
           <div class="contact-item">
             <i class="fas fa-phone fa-fw contact-icon" aria-hidden="true"></i>
-            <span>{{ site.contact.phone | escape }}</span>
+            <a class="footer-link" href="tel:{{ office_phone | remove: ' ' | escape }}">
+              {% if office.assistant_phone and office.assistant_phone != empty %}
+                {% if page.lang == 'de' %}Assistenz{% else %}Assistant{% endif %}
+              {% else %}
+                {% if page.lang == 'de' %}Gruppenleitung{% else %}Group leader{% endif %}
+              {% endif %}
+              {{ office_phone | escape }}
+            </a>
           </div>
           {% endif %}
-          {% if site.contact.fax %}
+          {% if office.fax and office.fax != empty %}
           <div class="contact-item">
             <i class="fas fa-fax fa-fw contact-icon" aria-hidden="true"></i>
-            <span>{{ site.contact.fax | escape }}</span>
+            <span>Fax {{ office.fax | escape }}</span>
           </div>
           {% endif %}
-          {% if site.contact.email %}
+          {% if group_email and group_email != empty %}
           <div class="contact-item">
             <i class="fas fa-envelope fa-fw contact-icon" aria-hidden="true"></i>
-            <a href="mailto:{{ site.contact.email | escape }}" class="footer-link">{{ site.contact.email | escape }}</a>
+            <a href="mailto:{{ group_email | escape }}" class="footer-link">{{ group_email | escape }}</a>
           </div>
           {% endif %}
         </div>
@@ -48,24 +70,25 @@
 
       <!-- 3. Quick Links -->
       <div class="col-lg-4 col-md-6">
-        <h5 class="footer-heading">Quick Links</h5>
+        <h2 class="footer-heading">{% if page.lang == 'de' %}Direktlinks{% else %}Quick Links{% endif %}</h2>
         <ul class="list-unstyled d-flex flex-column gap-2">
-          {% for item in site.data.navigation %}
-            {% if item.title == 'Home' or item.title == 'Contact' %}{% continue %}{% endif %}
+          {% for item in footer_navigation %}
+            {% assign destination = item.english_url | default: item.url %}
+            {% if destination == '/' or destination == '/contact/' %}{% continue %}{% endif %}
             <li>
               <a href="{{ item.url | relative_url }}" class="footer-link">
-                {% if item.icon %}<i class="{{ item.icon }} fa-fw me-2" aria-hidden="true"></i>{% endif %}{{ item.title | escape }}
+                {% if item.icon %}<i class="{{ item.icon | escape }} fa-fw me-2" aria-hidden="true"></i>{% endif %}{{ item.title | escape }}
               </a>
             </li>
           {% endfor %}
            <li>
             <a href="https://www.uni-heidelberg.de/de/impressum" target="_blank" rel="noopener" class="footer-link">
-              <i class="fas fa-gavel fa-fw me-2"></i>Impressum
+              <i class="fas fa-gavel fa-fw me-2" aria-hidden="true"></i>Impressum
             </a>
           </li>
           <li>
             <a href="https://www.uni-heidelberg.de/de/datenschutzerklaerung" target="_blank" rel="noopener" class="footer-link">
-              <i class="fas fa-shield-alt fa-fw me-2"></i>Data Privacy
+              <i class="fas fa-shield-alt fa-fw me-2" aria-hidden="true"></i>{% if page.lang == 'de' %}Datenschutz{% else %}Data Privacy{% endif %}
             </a>
           </li>
         </ul>
@@ -83,7 +106,7 @@
         <div class="col-md-4 text-md-center">
           <div class="website-credits">
             <p class="mb-0">
-              Website by
+              {% if page.lang == 'de' %}Website von{% else %}Website by{% endif %}
               <a href="{{ site.creator.github_url }}" target="_blank" rel="noopener" class="footer-link">
                 {{ site.creator.name | escape }}
               </a>
@@ -91,7 +114,7 @@
           </div>
         </div>
         <div class="col-md-4 text-md-end">
-           <p class="mb-0">Last updated: {{ site.time | date: "%B %d, %Y" }}</p>
+           <p class="mb-0">{% if page.lang == 'de' %}Zuletzt aktualisiert am {{ site.time | date: "%d.%m.%Y" }}{% else %}Last updated: {{ site.time | date: "%B %d, %Y" }}{% endif %}</p>
         </div>
       </div>
     </div>
@@ -100,8 +123,8 @@
 </footer>
 
 <!-- Back to Top button -->
-<button id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
-  <i class="fas fa-arrow-up"></i>
+<button id="back-to-top" class="back-to-top-btn" aria-label="{% if page.lang == 'de' %}Nach oben{% else %}Back to top{% endif %}">
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
 </button>
 
-<script defer src="{{ '/assets/js/footer.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/footer.js' | relative_url | bust_file_cache }}"></script>

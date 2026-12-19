@@ -10,12 +10,14 @@ Open **Members → Member Sections** in Pages CMS. Each section contains its own
 4. Fill in the profile details below. Only include information the person wants to make public.
 5. Save. Once published, find their card on the Members page and select their name. Check the portrait, contact details and links on the profile.
 
-**Keep profile links working.** The site builds the profile address from **Name**. Updating a role or moving the person to a different section keeps that address intact. Before renaming a published profile, copy its current address and ask the site maintainer to arrange a redirect if needed.
+The final part of the profile address is also the **Member ID** used in publication records. [Preserve it before changing a name](README.md#rename-a-published-entry). Updating a role or moving someone between sections keeps the same address.
 
 ## Complete the profile
 
 | To show | What to enter |
 | --- | --- |
+| Membership | Choose **Current**, **Former**, **Visitor** or **Collaborator** under **Membership status**. If blank, the site uses the section and role. Enter a verified **Affiliation** where applicable. |
+| Dates | **Membership start** and **Membership end** accept a year or a full date such as `2025-04-01`. Leave the end blank for an ongoing membership. |
 | Contact information | A public email address such as `name@example.org`, phone, fax, room and office hours as applicable. |
 | Researcher identifier | The ORCID iD in the form `0000-0002-1825-0097`. Leave out the website address. |
 | CV or other documents | Under **Files / CVs**, add one item per file with a clear label such as “CV, February 2026”. |
@@ -25,12 +27,12 @@ Open **Members → Member Sections** in Pages CMS. Each section contains its own
 
 ## Check which work appears automatically
 
-The site looks for the last word of the member's name in author and instructor fields. Check how their name appears on a missing paper or course. Under **Content Matching Names & Aliases**, add each alternative spelling as a separate **Alias**. For example, a person listed as “Anna Müller” might also publish as “A. Mueller”.
+For papers, enter the profile's **Member ID** in the [publication's author list](3-managing-publications.md#check-authors-and-citations). This distinguishes people who share a surname. For older credits and instructor names, add alternative spellings under **Content Matching Names & Aliases**. For example, “Anna Müller” might publish as “A. Mueller”.
 
 Check the profile after publishing, especially if two people share a surname. Report incorrect matches to the site maintainer.
 
 ## Move someone to Former Members
 
-Keep the original profile address and any information that should remain public. Copy the details into **Former Members → Members**, remove the original item and save both changes together. A duplicate name will fail validation. Check that the original profile link still works. If information was lost, see [Recovering changes](recovering-changes.md).
+Copy the details into **Former Members → Members**, keeping the same name and slug. Set **Membership status** to **Former**, review the role and public contact information, and record the end date if known. Remove the original item and save both changes together. Check the original link and publication list after deployment. If information was lost, see [Recovering changes](recovering-changes.md).
 
 [Editor guide](README.md) · [Next · Managing publications](3-managing-publications.md)

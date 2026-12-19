@@ -23,17 +23,11 @@ creator:
   role: "Student and Developer"
   year: "2024"
 
-# Contact Information
+# Structured postal metadata. The contact page supplies the street and contact details.
 contact:
-  address: "Mathematikon, INF 205, 69120 Heidelberg, Germany"
-  street_address: "Im Neuenheimer Feld 205"
   address_locality: "Heidelberg"
   postal_code: "69120"
   address_country: "DE"
-  phone: "+49-6221-54-14734"
-  fax: "+49-6221-54-14737"
-  email: "arithgeo@iwr.uni-heidelberg.de"
-# Bilingual support removed - keeping English only
 markdown: kramdown
 highlighter: rouge
 permalink: pretty

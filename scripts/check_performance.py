@@ -71,6 +71,9 @@ def main() -> int:
 
     # Uncompressed baseline: 61 KB of compiled styles and 12 KB of site scripts.
     size_limits = {
+        "assets/vendor/site.css": 155_000,
+        "assets/vendor/icons.woff2": 15_000,
+        "assets/vendor/inter-latin-wght-normal.woff2": 55_000,
         "assets/css/main.css": 75_000,
         "assets/img/heidelberg-480.webp": 50_000,
         "assets/img/heidelberg-960.webp": 160_000,

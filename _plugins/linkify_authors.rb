@@ -1,147 +1,116 @@
 # frozen_string_literal: true
 
 require 'cgi'
+require_relative 'content_routes'
+
 module Jekyll
+  # Index the member dataset once per build. A Jekyll rebuild replaces site.data,
+  # so a local preview also sees changes to names and aliases.
+  class AuthorDirectory
+    SEPARATOR = /([,;]|\s*&\s*|\b(?:joint with|and|und|mit)\b)/i
+    TITLES = /\A(?:(?:Prof|Dr)\.\s*)+/i
+
+    def self.for(site)
+      members = site.data['members']
+      directory = site.instance_variable_get(:@author_directory)
+      return directory if directory && directory.source.equal?(members)
+
+      site.instance_variable_set(:@author_directory, new(members))
+    end
+
+    attr_reader :source
+
+    def initialize(members)
+      @source = members
+      @names = {}
+      @slugs = {}
+      records = case members
+                when Hash
+                  members['sections']&.flat_map { |section| Array(section['members']) } || members.values
+                else Array(members)
+                end
+      records.each do |member|
+        next unless member.is_a?(Hash) && !member['name'].to_s.strip.empty?
+
+        slug = ContentRoutes.member_slug(member)
+        @slugs[slug] = slug
+        full = member['name'].sub(TITLES, '')
+        parts = full.split
+        names = [full, member['publication_name'], member['content_match_name']]
+        if parts.length > 1
+          names.concat([parts.last, "#{parts.first} #{parts.last}", "#{parts.first[0]}. #{parts.last}"])
+        end
+        names.concat(Array(member['aliases']).map { |a| a.is_a?(Hash) ? a['name'] : a })
+        names.compact.each do |name|
+          next if name.strip.length < 3
+
+          keys(name).each do |key|
+            # Never let another member silently take ownership of a shared name.
+            @names[key] = @names.key?(key) && @names[key] != slug ? nil : slug
+          end
+        end
+      end
+    end
+
+    def publication_slugs(publication)
+      authors = publication['author_list']
+      slugs_for(authors.is_a?(Array) && !authors.empty? ? authors : publication['authors'])
+    end
+
+    def slugs_for(input)
+      parts(input).filter_map { |_, slug| slug }.uniq
+    end
+
+    def linkify(input)
+      parts(input).map do |text, slug|
+        label = CGI.escapeHTML(text)
+        next label unless slug
+
+        label.sub(/\A(\s*)(.*?)(\s*)\z/m) do
+          %(#{$1}<a href="/members/#{CGI.escapeHTML(slug)}/">#{$2}</a>#{$3})
+        end
+      end.join(input.is_a?(Array) ? ', ' : '')
+    end
+
+    private
+
+    # Match complete byline components, not arbitrary surname substrings in prose.
+    def parts(input)
+      if input.is_a?(Array)
+        input.map do |author|
+          next [author.to_s, lookup(author.to_s)] unless author.is_a?(Hash)
+
+          name = author['name'].to_s
+          id = author['member_id'].to_s.strip
+          [name, id.empty? ? lookup(name) : @slugs[id]]
+        end
+      else
+        input.to_s.split(SEPARATOR, -1).map.with_index do |text, i|
+          [text, i.even? ? lookup(text) : nil]
+        end
+      end
+    end
+
+    def lookup(name)
+      matches = keys(name).select { |key| @names.key?(key) }.map { |key| @names[key] }.uniq
+      matches.first if matches.size == 1
+    end
+
+    def keys(name)
+      plain = name.strip.sub(TITLES, '').unicode_normalize(:nfc).downcase.gsub(/\s+/, ' ')
+      # P. M. Gräf and A.-K. Juschka use multiple initials in some bylines.
+      plain = plain.sub(/\A(\p{L}\.)(?:[\s-]*\p{L}\.)*\s*/, '\1 ')
+      plain = plain.tr('ı', 'i').gsub('ß', 'ss')
+      german = plain.gsub('ä', 'ae').gsub('ö', 'oe').gsub('ü', 'ue')
+      [plain, german].map { |key| key.unicode_normalize(:nfd).gsub(/\p{Mn}/, '') }.uniq
+    end
+  end
+
   module LinkifyAuthorsFilter
     def linkify_authors(input)
       return input if input.nil? || input.empty?
 
-
-
-
-      site = @context.registers[:site]
-      members_data = site.data['members']
-      
-      # Build a mapping of name -> url
-      # We want to match:
-      # 1. Full Name (e.g. "Prof. Dr. Gebhard Böckle")
-      # 2. Publication Name (e.g. "Böckle")
-      # 3. Variations?
-      
-      name_map = {}
-      
-      # Helper to add to map
-      add_to_map = ->(name, url) {
-        return if name.nil? || name.empty?
-        # Avoid very short names that might be common words (though surnames usually aren't)
-        return if name.length < 3 
-        name_map[name] = url
-      }
-
-      process_member = ->(member) {
-        return unless member['name']
-        
-        # Generate URL
-        # Assuming slug is generated from name or we need to find the slug.
-        # The members.yml doesn't have the slug directly, but the file structure does?
-        # Wait, the members.yml is used to GENERATE the pages.
-        # The slug is usually slugified name.
-        # Let's look at how the member pages are generated.
-        # If I don't have the slug, I might need to slugify the name myself.
-        # "Prof. Dr. Gebhard Böckle" -> "prof-dr-gebhard-böckle"
-        
-        slug = Utils.slugify(member['name'], mode: 'latin')[0..100]
-        url = "/members/#{slug}/"
-        
-        add_to_map.call(member['name'], url)
-        
-        surname = member['publication_name']
-        if surname.nil? || surname.empty?
-            # Infer surname from name (last word)
-            # Remove titles like "Dr.", "Prof." first?
-            # Or just take the last part.
-            parts = member['name'].split
-            surname = parts.last if parts.length > 1
-        end
-        
-        if surname
-             add_to_map.call(surname, url)
-             add_to_map.call("Dr. #{surname}", url)
-             add_to_map.call("Prof. #{surname}", url)
-             add_to_map.call("Prof. Dr. #{surname}", url)
-             # Also "G. Surname"?
-        end
-        
-        # Add aliases
-        if member['aliases']
-            member['aliases'].each do |a|
-                alias_name = a.is_a?(Hash) ? a['name'] : a
-                add_to_map.call(alias_name, url)
-            end
-        end
-      }
-
-      if members_data.is_a?(Hash) && members_data['sections']
-        members_data['sections'].each do |section|
-          next unless section['members']
-          section['members'].each do |member|
-            process_member.call(member)
-          end
-        end
-      elsif members_data.is_a?(Array)
-         members_data.each do |member|
-            process_member.call(member)
-         end
-      elsif members_data.is_a?(Hash)
-         # Fallback if it's a dict of slugs (old format?)
-         members_data.each do |slug, member|
-             # If member is a hash
-             if member.is_a?(Hash)
-                 process_member.call(member)
-             end
-         end
-      end
-
-      # Sort keys by length descending to match longest first
-      sorted_names = name_map.keys.sort_by { |k| -k.length }
-
-      # Use placeholders to avoid nested links
-      # We replace matches with a token, then restore them at the end.
-      
-      # Escape the entire input first to prevent XSS in non-matching parts
-      result = CGI.escapeHTML(input.dup)
-      replacements = {}
-      token_id = 0
-      
-      sorted_names.each do |name|
-        url = name_map[name]
-        # We must match against the escaped version of the name
-        escaped_name_html = CGI.escapeHTML(name)
-        escaped_name_regex = Regexp.escape(escaped_name_html)
-        
-        # Match whole words if possible, but be careful with punctuation.
-        # \b matches word boundary.
-        # We want to match "Name" but not "NameX".
-        # And we want to avoid matching inside existing tags (though we assume input is text, 
-        # but if we have multiple names, we might have issues if we didn't use placeholders).
-        # Since we use placeholders, we just need to match the text.
-        
-        # We still need to be careful about "Böckle" matching "Böckler".
-        # So lookahead/lookbehind for non-word char.
-        
-        regex = /(?<!\w)#{escaped_name_regex}(?!\w)/
-        
-        result.gsub!(regex) do |match|
-          token = "@@LINK_#{token_id}@@"
-          # match is already escaped because we are matching against an escaped string
-          replacements[token] = "<a href=\"#{url}\">#{match}</a>"
-          token_id += 1
-          token
-        end
-      end
-      
-      # Restore replacements
-      # We need to do this recursively? No, because we replaced the whole string with a token.
-      # But we need to be careful if a token contains another token?
-      # No, we replaced the original text with a token. The token doesn't contain the name.
-      # So "Prof. Dr. Böckle" -> "@@LINK_0@@".
-      # "Böckle" is gone.
-      
-      replacements.each do |token, replacement|
-        result.gsub!(token, replacement)
-      end
-
-      result
+      AuthorDirectory.for(@context.registers[:site]).linkify(input)
     end
   end
 end

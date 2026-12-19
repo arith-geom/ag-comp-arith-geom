@@ -31,6 +31,7 @@
 
   .brand {
     text-decoration: none;
+    margin-right: auto;
     flex-shrink: 1;
     min-width: 0;
     overflow: hidden;
@@ -77,6 +78,7 @@
 
   .main-nav-desktop {
     display: none;
+    flex-shrink: 0;
 
     @media (min-width: 1200px) {
       display: block;
@@ -94,8 +96,8 @@
             margin: 0 0 0 0.5rem;
           }
 
-          @media (max-width: 1200px) {
-            margin: 0 0 0 0.75rem;
+          @media (max-width: 1340px) {
+            margin-left: 0;
           }
 
           a {
@@ -116,6 +118,22 @@
       }
 
 
+    }
+  }
+
+  .language-switch {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
     }
   }
 

@@ -9,7 +9,9 @@ Contact the group at [arithgeo@iwr.uni-heidelberg.de](mailto:arithgeo@iwr.uni-he
 ## Edit the website
 
 Use the [Pages CMS editor guide](docs/README.md) to update members, publications,
-teaching and other content without installing development tools.
+teaching and the [German overview pages](docs/5-managing-pages.md#german-pages).
+See [publication credits and citation downloads](docs/3-managing-publications.md#check-authors-and-citations)
+for BibTeX and RIS exports.
 If an edit is missing from the live site, start with [troubleshooting](docs/6-troubleshooting.md).
 
 ## Local development
@@ -52,7 +54,7 @@ Run the second command only after the first succeeds. It tests the files just bu
 | Trace a CMS field through Jekyll to its published URL | [Architecture](docs/developers/architecture.md) |
 | Run a focused test or debug a browser failure | [Testing](docs/developers/testing.md) |
 | Follow a change from pull request to GitHub Pages | [Deployment](docs/developers/deployment.md) |
-| Resolve audit findings, inspect assets and review performance | [Maintenance](docs/developers/maintenance.md) |
+| Review editorial findings, back up sources, inspect assets or resolve audits | [Maintenance](docs/developers/maintenance.md) |
 | Report a suspected vulnerability privately | [Security policy](SECURITY.md) |
 
 ## AI Assistance Disclosure

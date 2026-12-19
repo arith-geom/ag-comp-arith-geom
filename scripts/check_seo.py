@@ -10,12 +10,46 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlparse
 
+import yaml
 from bs4 import BeautifulSoup
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_DIR = ROOT / "_site"
+# Independent of Jekyll's configuration so a wrong host or project prefix fails
+# even when the canonical URLs, Open Graph and the sitemap all agree.
+PUBLIC_ROOT = "https://arith-geom.github.io/ag-comp-arith-geom/"
 SITEMAP_NAMESPACE = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+
+def public_url(output: Path) -> str:
+    path = output.relative_to(SITE_DIR)
+    if path.name == "index.html":
+        return PUBLIC_ROOT + path.as_posix().removesuffix("index.html")
+    return PUBLIC_ROOT + path.as_posix()
+
+
+def validate_alternates(
+    pages: dict[str, dict[str, str]], navigation: set[str], errors: list[str]
+) -> None:
+    for url in navigation - pages.keys():
+        errors.append(f"{url}: missing indexable navigation page")
+    for url, links in pages.items():
+        german = url.startswith(PUBLIC_ROOT + "de/")
+        language = "de" if german else "en"
+        if links.get(language) != url:
+            errors.append(f"{url}: missing self-referencing {language} alternate")
+        if not links.get("en") or links.get("x-default") != links.get("en"):
+            errors.append(f"{url}: x-default must point to the English version")
+        if url in navigation and "de" not in links:
+            errors.append(f"{url}: missing German navigation alternate")
+        for code, target in links.items():
+            if code not in {"en", "de", "x-default"}:
+                errors.append(f"{url}: unexpected hreflang {code!r}")
+            elif code != "x-default":
+                expected = "de" if target.startswith(PUBLIC_ROOT + "de/") else "en"
+                if code != expected or pages.get(target) != links:
+                    errors.append(f"{url}: invalid or non-reciprocal {code} alternate {target}")
 
 
 def nonempty_attribute(element, attribute: str) -> bool:
@@ -107,6 +141,7 @@ def validate_favicons(errors: list[str]) -> None:
 def main() -> int:
     errors: list[str] = []
     canonical_urls: dict[str, Path] = {}
+    alternates: dict[str, dict[str, str]] = {}
 
     for path in sorted(SITE_DIR.rglob("*.html")):
         relative = path.relative_to(ROOT)
@@ -126,14 +161,24 @@ def main() -> int:
         if not nonempty_attribute(description, "content"):
             errors.append(f"{relative}: missing meta description")
 
-        canonical = soup.select_one('link[rel="canonical"]')
+        expected_url = public_url(path)
+        expected_lang = "de" if expected_url.startswith(PUBLIC_ROOT + "de/") else "en"
+        if soup.html.get("lang") != expected_lang:
+            errors.append(f"{relative}: expected html lang={expected_lang}")
+        links = alternates[expected_url] = {}
+        for tag in soup.select('link[rel~="alternate"][hreflang]'):
+            language = str(tag["hreflang"]).lower()
+            if language in links:
+                errors.append(f"{relative}: duplicate hreflang {language}")
+            links[language] = str(tag.get("href", "")).strip()
+
+        canonical = soup.select_one('link[rel~="canonical"]')
         if not nonempty_attribute(canonical, "href"):
             errors.append(f"{relative}: missing canonical URL")
         else:
             url = canonical["href"].strip()
-            parsed = urlparse(url)
-            if parsed.scheme != "https" or not parsed.netloc:
-                errors.append(f"{relative}: canonical URL must be absolute HTTPS: {url}")
+            if len(soup.select('link[rel~="canonical"]')) != 1 or url != expected_url:
+                errors.append(f"{relative}: expected one canonical URL {expected_url}, got {url}")
             if url in canonical_urls:
                 errors.append(
                     f"{relative}: duplicate canonical URL also used by {canonical_urls[url]}: {url}"
@@ -149,11 +194,26 @@ def main() -> int:
             if not nonempty_attribute(soup.select_one(selector), attribute):
                 errors.append(f"{relative}: missing {label}")
 
-        for script in soup.select('script[type="application/ld+json"]'):
+        graph_url = soup.select_one('meta[property="og:url"]')
+        if graph_url and graph_url.get("content") != expected_url:
+            errors.append(f"{relative}: expected Open Graph URL {expected_url}")
+
+        scripts = soup.select('script[type="application/ld+json"]')
+        if not scripts:
+            errors.append(f"{relative}: missing JSON-LD")
+        for script in scripts:
             try:
-                json.loads(script.get_text())
+                data = json.loads(script.get_text())
             except json.JSONDecodeError as error:
                 errors.append(f"{relative}: invalid JSON-LD: {error}")
+            else:
+                if not isinstance(data, (dict, list)) or not data:
+                    errors.append(f"{relative}: expected JSON-LD object or array")
+
+    navigation = yaml.safe_load((ROOT / "_data/navigation.yml").read_text(encoding="utf-8"))
+    validate_alternates(
+        alternates, {PUBLIC_ROOT + entry["url"].lstrip("/") for entry in navigation}, errors
+    )
 
     sitemap_path = SITE_DIR / "sitemap.xml"
     try:
@@ -162,19 +222,23 @@ def main() -> int:
         errors.append(f"_site/sitemap.xml: cannot parse sitemap: {error}")
         sitemap_urls: list[str] = []
     else:
-        sitemap_urls = [
-            node.text.strip()
-            for node in sitemap.findall("sm:url/sm:loc", SITEMAP_NAMESPACE)
-            if node.text and node.text.strip()
-        ]
+        sitemap_urls = []
+        if sitemap.getroot().tag != "{" + SITEMAP_NAMESPACE["sm"] + "}urlset":
+            errors.append("_site/sitemap.xml: expected a sitemap urlset")
+        for entry in sitemap.findall("sm:url", SITEMAP_NAMESPACE):
+            locations = entry.findall("sm:loc", SITEMAP_NAMESPACE)
+            if len(locations) != 1 or not (locations[0].text or "").strip():
+                errors.append("_site/sitemap.xml: expected one non-empty loc per URL")
+                continue
+            sitemap_urls.append(locations[0].text.strip())
         if len(sitemap_urls) != len(set(sitemap_urls)):
             errors.append("_site/sitemap.xml: contains duplicate URLs")
 
-    missing_from_sitemap = sorted(set(canonical_urls) - set(sitemap_urls))
+    missing_from_sitemap = sorted(set(alternates) - set(sitemap_urls))
     for url in missing_from_sitemap:
         errors.append(f"_site/sitemap.xml: missing canonical URL {url}")
 
-    unexpected_sitemap_urls = sorted(set(sitemap_urls) - set(canonical_urls))
+    unexpected_sitemap_urls = sorted(set(sitemap_urls) - set(alternates))
     for url in unexpected_sitemap_urls:
         errors.append(f"_site/sitemap.xml: non-canonical URL should be excluded: {url}")
 

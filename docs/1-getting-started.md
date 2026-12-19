@@ -18,6 +18,7 @@ Each sidebar item opens a form for an entire section of the site. To add a paper
 
 - [Members](2-managing-members.md), [Publications](3-managing-publications.md) and [Teaching](4-managing-teaching.md) contain lists of entries.
 - [Home Page, Research Page, Links Page and Contact Page](5-managing-pages.md) control individual pages.
+- [German Pages](5-managing-pages.md#german-pages) holds the German headings and introductions. Edit shared records such as papers only once.
 - [Shortlinks](8-shortlinks.md) contains the list of redirects.
 
 Before adding an attachment, check the [file requirements](uploading-files.md). Only upload material cleared for public release.

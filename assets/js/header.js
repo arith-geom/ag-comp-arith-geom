@@ -8,11 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
+  const openLabel = navToggle.getAttribute('aria-label');
+  const closeLabel = sidebarClose.getAttribute('aria-label');
+
   function openSidebar() {
     sidebarNav.classList.add('is-open');
     sidebarNav.setAttribute('aria-hidden', 'false');
     navToggle.setAttribute('aria-expanded', 'true');
-    navToggle.setAttribute('aria-label', 'Close navigation');
+    navToggle.setAttribute('aria-label', closeLabel);
     sidebarNav.showModal();
   }
 
@@ -22,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sidebarNav.classList.remove('is-open');
     sidebarNav.setAttribute('aria-hidden', 'true');
     navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Open navigation');
+    navToggle.setAttribute('aria-label', openLabel);
     const opener = navToggle.getClientRects().length ? navToggle : document.querySelector('.main-nav-desktop a');
     opener?.focus({ preventScroll: true });
   }

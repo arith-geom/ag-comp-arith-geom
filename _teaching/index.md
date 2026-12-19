@@ -18,7 +18,7 @@ description: "An overview of our courses, seminars, and lectures, organized by s
 {% endif %}
 
 <div class="teaching-by-semester-container">
-    {% assign sorted_years = site.data.teaching.courses | sort: "year" | reverse %}
+    {% assign sorted_years = site.data.teaching.courses | semester_archive %}
     {% assign previous_university = "" %}
 
     {% for year_data in sorted_years %}
@@ -36,31 +36,9 @@ description: "An overview of our courses, seminars, and lectures, organized by s
       {% endif %}
 
 
-      {% comment %} Sort semesters: Winter should come before Summer {% endcomment %}
-      {% assign empty_array = "" | split: "" %}
-      {% if year_data.semesters %}
-        {% assign winter_semesters = year_data.semesters | where: "semester", "Winter" | default: empty_array %}
-        {% assign summer_semesters = year_data.semesters | where: "semester", "Summer" | default: empty_array %}
-        {% assign other_semesters = year_data.semesters | where_exp: "item", "item.semester != 'Winter' and item.semester != 'Summer'" | default: empty_array %}
-      {% else %}
-        {% assign winter_semesters = empty_array %}
-        {% assign summer_semesters = empty_array %}
-        {% assign other_semesters = empty_array %}
-      {% endif %}
-
-      {% assign sorted_semesters = winter_semesters | concat: summer_semesters | concat: other_semesters %}
-
-      {% for semester in sorted_semesters %}
-        {% assign semester_title = semester.semester %}
-        {% if semester.semester == "Winter" %}
-           {% assign next_year_short = year_data.year | plus: 1 | modulo: 100 %}
-           {% if next_year_short < 10 %}
-             {% assign next_year_short = "0" | append: next_year_short %}
-           {% endif %}
-           {% assign semester_title = "Winter Semester " | append: year_data.year | append: "/" | append: next_year_short %}
-        {% elsif semester.semester == "Summer" %}
-           {% assign semester_title = "Summer Semester " | append: year_data.year %}
-        {% endif %}
+      {% for semester in year_data.semesters %}
+        {% assign semester_title = year_data.year | semester_title: semester.semester %}
+        {% assign semester_slug = year_data.year | semester_slug: semester.semester %}
 
         {% assign highlight_class = "" %}
         {% assign semester_year = year_data.year | plus: 0 %}
@@ -72,8 +50,7 @@ description: "An overview of our courses, seminars, and lectures, organized by s
           {% for course in semester.courses %}
             <div class="course-card position-relative">
               <h3 class="course-title">
-                {% assign course_slug = course.title | slugify: "latin" %}
-                {% assign semester_slug = semester_title | slugify: "latin" %}
+                {% assign course_slug = course | course_slug %}
                 <a href="{{ '/teaching/' | append: year_data.year | append: '/' | append: semester_slug | append: '/' | append: course_slug | append: '/' | relative_url }}" class="text-decoration-none text-dark stretched-link">{{ course.title | escape }}</a>
               </h3>
               {% if course.instructor %}

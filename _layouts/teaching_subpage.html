@@ -10,21 +10,16 @@ layout: default
             <div class="row align-items-center">
                 <div class="col-lg-8 offset-lg-2">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        {% if page.semester == "Winter" %}
-                        <span class="badge-custom badge-custom-primary">Winter Semester {{ page.year }}/{{ page.year |
-                            plus: 1 | modulo: 100 }}</span>
-                        {% else %}
-                        <span class="badge-custom badge-custom-primary">Summer Semester {{ page.year }}</span>
-                        {% endif %}
+                        <span class="badge-custom badge-custom-primary">{{ page.year | semester_title: page.semester | escape }}</span>
                         {% if page.course_type %}
                         <span class="badge-custom badge-custom-light">{{
                             page.course_type | escape
                             }}</span>
                         {% endif %}
                     </div>
-                    <h1 class="h3 fw-bold text-dark mb-3">{{ page.title | escape }}</h1>
-                    {% if page.description %}
-                    <div class="lead text-secondary mb-4">{{ page.description | strip_html | markdownify }}</div>
+                    <h1 class="h3 fw-bold text-dark mb-3">{{ page.course_title | default: page.title | escape }}</h1>
+                    {% if page.course_description %}
+                    <div class="lead text-secondary mb-4">{{ page.course_description | strip_html | markdownify }}</div>
                     {% endif %}
 
                     <!-- Metadata Row -->
@@ -68,11 +63,11 @@ layout: default
                     <!-- Resources Grid (Moved above Body) -->
                     {% if page.pdfs %}
                     <div class="mb-5">
-                        <h3 class="h4 fw-bold mb-4 text-dark border-bottom pb-2">Course Materials</h3>
+                        <h2 class="h4 fw-bold mb-4 text-dark border-bottom pb-2">Course Materials</h2>
                         <div class="d-flex flex-wrap gap-3">
                             {% for pdf in page.pdfs %}
                             {% if pdf.file and pdf.file != empty %}
-                            <a href="{{ pdf.file | relative_url }}" class="btn-custom btn-custom-danger"
+                            <a href="{{ pdf.file | relative_url | escape }}" class="btn-custom btn-custom-danger"
                                 target="_blank" rel="noopener noreferrer">
                                 <i class="fas fa-file-pdf me-2"></i> {{ pdf.label | default: "Download PDF" | escape }}
                             </a>
@@ -88,7 +83,7 @@ layout: default
 
                     <!-- Body Content -->
                     <div class="abstract-card p-4 rounded-3 shadow-sm mb-5">
-                        <div class="teaching-body text-dark lead fs-6">
+                        <div class="teaching-body text-dark lead fs-6"{% if page.language and content != "" %} lang="{{ page.language | escape }}"{% endif %}>
                             {% if content and content != "" %}
                             {{ content | markdownify }}
                             {% else %}

@@ -384,6 +384,12 @@ class Validator:
         data = self.require_mapping(self.load_yaml("contact.yml"), "_data/contact.yml")
         if data is None:
             return
+        details = self.require_list(data.get("contact_details", []), "_data/contact.yml.contact_details")
+        for index, record in enumerate(details or [], start=1):
+            location = f"_data/contact.yml.contact_details[{index}]"
+            detail = self.require_mapping(record, location)
+            if detail is not None and detail.get("group_email"):
+                self.require_email(detail["group_email"], f"{location}.group_email")
         emails = self.require_list(data.get("email", []), "_data/contact.yml.email")
         for index, raw_email in enumerate(emails or [], start=1):
             location = f"_data/contact.yml.email[{index}]"

@@ -1,5 +1,41 @@
 # Maintaining the site
 
+## Review editorial findings
+
+The [editorial workflow](../../.github/workflows/editorial-report.yml) runs on
+pull requests, monthly and on manual dispatch. Download the `editorial-report`
+artifact and open `editorial-report.txt`. To review locally after [setup](../../README.md),
+run `.venv/bin/python scripts/editorial_report.py`.
+
+The default report runs offline. For an optional metadata comparison, select
+`verify_dois` on a manual run or add `--verify-dois` locally. This sends DOI
+identifiers to Crossref or DataCite. Compare discrepancies with the document
+and publisher record. A preprint and journal article may have different years.
+The report leaves the source files unchanged.
+
+## Back up and recover source files
+
+Before a bulk edit, back up the committed branch from a complete clone. From the
+repository root, run the following in Bash and keep the verified bundle outside
+the working copy in access-controlled storage.
+
+```bash
+backup="../ag-site-$(git rev-parse --short HEAD).bundle"
+git bundle create "$backup" HEAD
+git bundle verify "$backup"
+git bundle list-heads "$backup"
+```
+
+Compare the listed commit with `git rev-parse HEAD`. A bundle includes committed
+uploads and history. Unsaved CMS drafts, uncommitted files, GitHub settings and
+credentials need separate recovery arrangements.
+
+To inspect a backup, use `git clone "$backup" ../ag-site-review` in a shell where
+`backup` points to the bundle. Compare the recovered data with the latest branch.
+Restore only the affected entries in a new change, preserve IDs and later edits,
+and [test the result](testing.md). The [editor recovery guide](../recovering-changes.md)
+also covers individual records.
+
 ## Resolve a dependency alert
 
 The [dependency workflow](../../.github/workflows/dependency-audit.yml) runs on

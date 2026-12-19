@@ -10,6 +10,7 @@ Open **Teaching → Courses by Year** in Pages CMS. Choose the year and semester
 | Winter semester 2026/27 | 2026 | Winter |
 
 For winter, enter the **starting year**. The website adds the second year automatically.
+Older semesters remain in the archive automatically. Keep past courses in their original terms.
 
 1. Expand the year. If it is missing, use **Add item** under **Courses by Year** and enter the four-digit year.
 2. Expand the matching semester. If it is missing, use **Add item** under **Semesters** and choose **Winter** or **Summer** for **Term**.
@@ -22,8 +23,9 @@ For winter, enter the **starting year**. The website adds the second year automa
 - **Course Type** identifies a lecture, seminar, proseminar, exercise or other format on the course page.
 - **Description** appears on the teaching overview and the course page. Summarize the topic, audience or prerequisites in a few lines.
 - **Course Details** appears on the course page. Put the schedule, location, syllabus and registration instructions here.
+- **Course details language** identifies the language of the text. Choose `de` for German or `en` for English. This setting does not translate the text.
 
-**Keep course links working.** The year, term and course title determine the address. To update a room or a reading list, edit the details in place. If a published course needs a new title or semester, give the old address to the site maintainer so they can help preserve existing links.
+To update a room or reading list, edit the details in place. [Preserve the existing URL slug](README.md#rename-a-published-entry) before correcting a course title. Ask a maintainer before changing a published course's year or semester.
 
 ## Add materials and check the result
 

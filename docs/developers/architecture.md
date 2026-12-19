@@ -30,12 +30,31 @@ Use Liquid’s `relative_url` filter for site links and assets, for example
 `{{ '/members/' | relative_url }}`. Use `absolute_url` when metadata requires a full URL.
 Avoid adding the project prefix twice.
 
-Member names and publication titles determine their page URLs. A teaching URL also
-contains the year and semester. Punctuation and accents can disappear during conversion
-to URL segments, so distinct titles can produce the same path. Before renaming a
-record, compare the old and new paths, update internal links and check existing public
-references. The [shortlink generator](../../_plugins/shortlink_generator.rb) handles
+Use the [route helpers](../../_plugins/content_routes.rb) in generators and Liquid.
+Member names and titles supply default slugs. Set an explicit `slug` to preserve
+the final URL segment before renaming a record. Teaching paths also include the
+year and semester. Compare built paths with the [published detail URLs](../../scripts/detail_urls.txt)
+and add new paths to that baseline as they ship. Investigate a missing URL before
+retiring it. The [shortlink generator](../../_plugins/shortlink_generator.rb) handles
 single path segments. A nested old URL needs its own migration plan.
 
 After a routing change, check the overview, detail page and `_site/search-index.json`
 for the same destination. Follow the [testing guide](testing.md) before deploying.
+
+## Publication data and downloads
+
+Each `author_list` row has a published `name` and an optional `member_id` equal
+to the member's profile slug. Preserve legacy `authors` prose until the full
+credit is verified. Use `journal_name` for the journal alone and `journal_details`
+for a formatted citation. The [citation generator](../../_plugins/citation_exports.rb)
+uses normalized publication data to build `citation.bib` and `citation.ris` under
+each publication URL. Check both exports against the original source.
+
+## German overview pages
+
+The [German page generator](../../_plugins/german_pages.rb) maps the seven English
+navigation paths to German paths. [German text](../../_data/german.yml) supplies
+titles and introductions. [German templates](../../_includes/german) reuse shared
+records. When changing navigation, check the route map, translations, CMS fields,
+language links and search results together. Keep links to academic detail pages
+in their original language.

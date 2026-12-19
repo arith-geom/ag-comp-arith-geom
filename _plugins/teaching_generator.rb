@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'cgi'
+require_relative 'content_routes'
 require_relative 'generated_content_helpers'
 
 module Jekyll
@@ -21,11 +22,17 @@ module Jekyll
       self.data['title'] = course['title']
       self.data['instructor'] = course['instructor']
       self.data['course_type'] = course['course_type']
-      self.data['description'] = course['description']
+      term = ContentRoutes.semester_title(year, semester)
+      self.data['course_title'] = course['title']
+      self.data['title'] = "#{course['title']} — #{term}"
+      self.data['course_description'] = course['description']
+      self.data['description'] = [course['title'], term, course['instructor'], course['description']]
+                                 .compact.map(&:strip).reject(&:empty?).join(' · ')
       self.data['links'] = course['links']
       self.data['pdfs'] = course['pdfs']
       self.data['year'] = year
       self.data['semester'] = semester
+      self.data['language'] = course['language']
       
       # Set default SEO values if missing (matching .pages.yml defaults)
       seo = course['seo'] || {}
@@ -50,6 +57,7 @@ module Jekyll
           if year_data['semesters']
             year_data['semesters'].each do |semester_data|
               semester = semester_data['semester']
+              semester_slug = ContentRoutes.semester_slug(year, semester)
               if semester_data['courses']
                 semester_data['courses'].each do |source_course|
                   course = GeneratedContentHelpers.normalized_copy(
@@ -57,8 +65,7 @@ module Jekyll
                     collection_keys: %w[pdfs links]
                   )
 
-                  # Create slug from title
-                  slug = Utils.slugify(course['title'], mode: 'latin')
+                  slug = ContentRoutes.course_slug(course)
 
                   if course['body']
                     # Proactively fix member links with non-ASCII characters or encoding
@@ -78,21 +85,6 @@ module Jekyll
                     end
                   end
 
-                  # Generate full semester title for slug to match Liquid template
-                  semester_title = semester
-                  if semester == "Winter"
-                    next_year = year.to_i + 1
-                    next_year_short = next_year % 100
-                    if next_year_short < 10
-                      next_year_short = "0#{next_year_short}"
-                    end
-                    semester_title = "Winter Semester #{year}/#{next_year_short}"
-                  elsif semester == "Summer"
-                    semester_title = "Summer Semester #{year}"
-                  end
-                  
-                  semester_slug = Utils.slugify(semester_title, mode: 'latin')
-                  
                   # Create page at /teaching/:year/:semester/:slug/ to ensure uniqueness
                   page = TeachingPage.new(site, site.source, File.join('teaching', year.to_s, semester_slug, slug), course, year, semester)
                   site.pages << page

@@ -1,0 +1,43 @@
+name: Editorial report
+
+on:
+  pull_request:
+  schedule:
+    - cron: "10 6 1 * *"
+  workflow_dispatch:
+    inputs:
+      verify_dois:
+        description: Compare publication titles and years with Crossref and DataCite
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Generate advisory report
+        env:
+          VERIFY_DOIS: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_dois }}
+        run: |
+          args=()
+          if [[ "$VERIFY_DOIS" == "true" ]]; then
+            args+=(--verify-dois)
+          fi
+          python scripts/editorial_report.py --output editorial-report.txt "${args[@]}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: editorial-report
+          path: editorial-report.txt
+          if-no-files-found: error
+          retention-days: 30

@@ -43,7 +43,7 @@ nav_order: 1
       <div class="card-icon">
         <i class="{{ card.icon }}" aria-hidden="true"></i>
       </div>
-      <h3>{{ card.title | escape }}</h3>
+      <h2>{{ card.title | escape }}</h2>
     </div>
     <div class="card-body">
       <div>{{ card.content | strip_html | markdownify }}</div>

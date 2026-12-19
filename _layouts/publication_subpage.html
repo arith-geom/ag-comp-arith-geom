@@ -11,9 +11,13 @@ layout: default
                 <div class="col-lg-8 offset-lg-2">
                     <h1 class="h3 fw-bold text-dark mb-3">{{ page.title | escape }}</h1>
 
-                    {% if page.authors %}
+                    {% if page.authors and page.authors != empty %}
                     <div class="mb-3 lead text-dark">
+                        {% if page.author_list != empty %}
+                        {{ page.author_list | linkify_authors }}
+                        {% else %}
                         {{ page.authors | linkify_authors }}
+                        {% endif %}
                     </div>
                     {% endif %}
 
@@ -90,11 +94,15 @@ layout: default
                 <div class="publication-main-content">
 
                     <!-- Resources Section (Moved above Abstract) -->
-                    {% if page.links or page.pdfs %}
+                    {% if page.links or page.pdfs or page.bibtex_url %}
                     <div class="mb-5">
                         <h2 class="h4 fw-bold mb-3 text-dark border-bottom pb-2">Resources</h2>
                         <div class="d-flex flex-wrap gap-3">
                             <div class="d-flex flex-wrap gap-3">
+                                {% if page.bibtex_url %}
+                                <a href="{{ page.bibtex_url | relative_url | escape }}" download class="btn-custom btn-custom-outline">BibTeX</a>
+                                <a href="{{ page.ris_url | relative_url | escape }}" download class="btn-custom btn-custom-outline">RIS</a>
+                                {% endif %}
                                 {% if page.pdfs %}
                                 {% for pdf in page.pdfs %}
                                 {% if pdf.file and pdf.file != empty %}
@@ -169,24 +177,40 @@ layout: default
     </div>
 </div>
 
-<script type="application/ld+json">
+{% capture publication_json %}
 {
   "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
+  "@type": {{ page.schema_type | jsonify }},
+  "name": {{ page.title | jsonify }},
   "headline": {{ page.title | jsonify }},
   "url": {{ page.url | absolute_url | jsonify }},
   "description": {{ page.description | strip_html | strip_newlines | jsonify }},
-  "datePublished": {{ page.year | jsonify }},
+  {% if page.author_list != empty %}
   "author": [
-    {% assign publication_authors = page.authors | split: ',' %}
-    {% for author in publication_authors %}
-    { "@type": "Person", "name": {{ author | strip | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {% for author in page.author_list %}
+    {
+      "@type": "Person",
+      {% if author.member_id and author.member_id != empty %}
+      "@id": {{ '/members/' | append: author.member_id | append: '/#person' | absolute_url | jsonify }},
+      {% endif %}
+      "name": {{ author.name | strip | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ],
+  {% endif %}
+  {% if page.type == "Article" and page.journal_name %}
   "isPartOf": {
     "@type": "Periodical",
-    "name": {{ page.journal_details | strip_html | jsonify }}
+    "name": {{ page.journal_name | jsonify }}
   },
-  "identifier": {{ page.publication_identifiers | jsonify }}
+  {% endif %}
+  {% if page.type == "Book" and page.isbn and page.isbn != empty %}
+  "isbn": {{ page.isbn | jsonify }},
+  {% endif %}
+  {% if page.publication_identifiers != empty %}
+  "identifier": {{ page.publication_identifiers | jsonify }},
+  {% endif %}
+  "datePublished": {{ page.year | jsonify }}
 }
-</script>
+{% endcapture %}
+<script type="application/ld+json">{{ publication_json | replace: '<', '\u003c' }}</script>

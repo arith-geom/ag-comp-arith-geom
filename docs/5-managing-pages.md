@@ -26,18 +26,28 @@ Expand a **Link Group** to add a resource to that group. Use **Add item** inside
 
 To start a new category, add an item at the **Link Groups** level, enter a **Group Title** and choose an icon. Then add the individual links inside the new group. Open each published link to verify the destination.
 
+## German Pages
+
+Open **German Pages** and choose the section that matches the English page. Edit **Titel** and **Beschreibung** for its German title and introduction. Keep the title short because it also labels the navigation link.
+
+- In **Home**, edit **Bildbeschreibung** for the shared homepage image and **Karten** for the cards. Enter a destination such as `/members/` under **Zielseite**. The German homepage links to `/de/mitglieder/` automatically.
+- In **Research**, edit **Forschungsgebiete**. Use the existing research detail page addresses.
+- Update people, publications, courses, links and contact information in their usual forms once. Both languages use these records. Detail pages and documents may still be in their original language.
+
+After saving, open the [German homepage](https://arith-geom.github.io/ag-comp-arith-geom/de/). Switch between German and English on the changed overview page. Confirm the headings, links and shared records in both versions.
+
 ## Contact Page
 
 Edit the single existing entry in each of the three sections.
 
 | Section | What to check |
 | --- | --- |
-| Address | Update the institution, university, street, postal code and city, country and directions. Check the location on the map as well. |
-| Contact Details | Review the phone number, calling hours, fax number, fax note and general information together. |
-| Email Section | Enter the public mailbox in **Email Address**. Use the intro and outro to explain which enquiries to send there. |
+| Address | Update the institution, university, building, street, postal code and city, country and directions. Check the location on the map as well. |
+| Contact Details | Check **Group leader phone** and **Assistant phone** separately. Use **Group email** for the general mailbox. Review the calling hours, fax number and notes. |
+| Email Section | Enter the office mailbox in **Secretariat email**. Use the intro and outro to explain which enquiries to send there. |
 
 **Map URL** needs a public map address intended for embedding. If the map provider gives you an entire block of HTML, copy only the address between the quotation marks after `src=`. Leave out any access tokens or private links.
 
-After publication, check the address, map marker and mailbox. If the same details appear in the site footer or on a member profile, verify those separately. Ask the site maintainer to update any shared details outside the CMS.
+After publication, check the map marker, phone numbers and mailbox links on the contact page and in the footer. Update individual member profiles separately if their personal contact information has also changed.
 
 [Editor guide](README.md) · [Next · Troubleshooting](6-troubleshooting.md)

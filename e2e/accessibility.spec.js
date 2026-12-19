@@ -3,11 +3,12 @@ const { AxeBuilder } = require('@axe-core/playwright');
 
 // Check accessible names, landmarks and interactive states in the rendered DOM.
 async function checkAccessibility(page, { modal = false } = {}) {
+  await page.evaluate(() => document.fonts.ready);
   const { violations } = await new AxeBuilder({ page })
     .withRules([
       'aria-allowed-attr', 'aria-dialog-name', 'aria-hidden-focus', 'aria-valid-attr-value',
       'button-name', 'document-title', 'duplicate-id-aria', 'html-has-lang', 'image-alt',
-      'label', 'link-name', 'nested-interactive', 'tabindex',
+      'color-contrast', 'heading-order', 'label', 'link-name', 'nested-interactive', 'tabindex',
       // Opening a modal makes the document's main landmark inert.
       ...(modal ? [] : ['landmark-one-main']),
     ])
@@ -43,5 +44,11 @@ test('homepage and open search dialog expose their controls to assistive technol
 test('publication search and generated result links have accessible names', async ({ page }) => {
   await page.goto('publications/');
   await expect(page.getByRole('searchbox', { name: 'Search publications' })).toBeVisible();
+  await checkAccessibility(page);
+});
+
+test('teaching resources meet contrast and heading requirements', async ({ page }) => {
+  await page.goto('teaching/');
+  await expect(page.locator('.course-resources a').first()).toBeVisible();
   await checkAccessibility(page);
 });

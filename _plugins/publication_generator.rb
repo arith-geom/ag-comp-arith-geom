@@ -1,9 +1,20 @@
 # frozen_string_literal: true
 
 require_relative 'generated_content_helpers'
+require_relative 'content_routes'
 
 module Jekyll
   class PublicationPage < Page
+    SCHEMA_TYPES = {
+      'Article' => 'ScholarlyArticle',
+      'Book' => 'Book',
+      'Chapter' => 'Chapter',
+      'Thesis' => 'Thesis',
+      'Slides' => 'PresentationDigitalDocument',
+      'Poster' => 'Poster',
+      'Software' => 'SoftwareSourceCode'
+    }.freeze
+
     def initialize(site, base, dir, publication)
       @site = site
       @base = base
@@ -18,17 +29,27 @@ module Jekyll
       
       # Set page data from publication object
       self.data['title'] = publication['title']
-      self.data['authors'] = publication['authors']
-      self.data['journal_details'] = publication['journal_details']
+      # Free-text credits can include collaborators, venues and page ranges.
+      # Only structured names can be exported as separate people.
+      authors = Array(publication['author_list']).reject { |author| author['name'].to_s.strip.empty? }
+      names = authors.map { |author| author['name'].strip }
+      self.data['author_list'] = authors
+      self.data['author_names'] = names
+      self.data['authors'] = names.empty? ? publication['authors'] : names.join(', ')
+      journal = publication['journal_name'].to_s.strip
+      self.data['journal_name'] = journal unless journal.empty?
+      details = publication['journal_details'].to_s.strip
+      self.data['journal_details'] = details.empty? ? self.data['journal_name'] : details
       self.data['status'] = publication['status']
       self.data['type'] = publication['type']
+      self.data['schema_type'] = SCHEMA_TYPES.fetch(publication['type'], 'CreativeWork')
       self.data['mr_number'] = publication['mr_number']
       self.data['year'] = publication['year']
-      description_parts = [publication['authors'], publication['journal_details']]
+      description_parts = [self.data['authors'], self.data['journal_details']]
                           .compact
                           .map { |part| part.to_s.gsub(%r{<[^>]*>}, ' ').gsub(/\s+/, ' ').strip }
                           .reject(&:empty?)
-      self.data['description'] = description_parts.join('. ')
+      self.data['description'] = description_parts.empty? ? publication['title'] : description_parts.join('. ')
 
       self.data['reviewer'] = publication['reviewer']
       self.data['citation_count'] = publication['citation_count']
@@ -68,8 +89,7 @@ module Jekyll
             collection_keys: %w[pdfs links]
           )
 
-          # Create slug from title using Jekyll's utility to match Liquid filter
-          slug = Utils.slugify(publication['title'], mode: 'latin')
+          slug = ContentRoutes.publication_slug(publication)
 
           # Create page at /publications/:slug/
           page = PublicationPage.new(site, site.source, File.join('publications', slug), publication)

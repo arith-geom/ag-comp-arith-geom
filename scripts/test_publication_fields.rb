@@ -1,12 +1,56 @@
 # frozen_string_literal: true
 
 require 'minitest/autorun'
+require 'json'
 require 'jekyll'
 require_relative '../_plugins/publication_generator'
 
 class PublicationFieldsTest < Minitest::Test
   def publication(fields)
     Jekyll::PublicationPage.new(nil, '.', 'publications/test', fields).data
+  end
+
+  def metadata(fields)
+    source = File.read(File.expand_path('../_layouts/publication_subpage.html', __dir__))
+    template = Liquid::Template.parse(source[source.index('{% capture publication_json %}')..])
+    site = Struct.new(:config, :filter_cache).new({ 'url' => 'https://example.org', 'baseurl' => '/group' }, {})
+    page = publication({ 'year' => '2020', 'title' => 'Sample' }.merge(fields))
+    html = template.render!({ 'page' => page.merge('url' => '/publications/test/') },
+                            filters: [Jekyll::Filters], registers: { site: site })
+    JSON.parse(html[/<script type="application\/ld\+json">(.*?)<\/script>/m, 1])
+  end
+
+  def test_free_text_credits_are_displayed_but_not_parsed_as_names
+    credit = 'Joint with A. Author, Journal, 2021, published version'
+    fields = { 'authors' => credit, 'type' => 'Article', 'journal_details' => 'Preprint, 183 pages' }
+    assert_equal credit, publication(fields)['authors']
+    assert_empty publication(fields)['author_names']
+    record = metadata(fields)
+    refute record.key?('author')
+    refute record.key?('isPartOf')
+  end
+
+  def test_structured_authors_keep_order_and_member_identity
+    fields = { 'type' => 'Article', 'authors' => 'Old credit', 'journal_name' => 'Example Journal',
+               'author_list' => [{ 'name' => 'First Author', 'member_id' => 'first-author' },
+                                 { 'name' => 'Last, First' }] }
+    assert_equal ['First Author', 'Last, First'], publication(fields)['author_names']
+    record = metadata(fields)
+    assert_equal 'ScholarlyArticle', record['@type']
+    assert_equal 'Example Journal', record.dig('isPartOf', 'name')
+    assert_equal 'https://example.org/group/members/first-author/#person', record.dig('author', 0, '@id')
+    assert_equal 'Last, First', record.dig('author', 1, 'name')
+    refute record['author'].last.key?('@id')
+  end
+
+  def test_non_articles_do_not_claim_journal_publication
+    { 'Book' => 'Book', 'Chapter' => 'Chapter', 'Thesis' => 'Thesis', 'Slides' => 'PresentationDigitalDocument',
+      'Poster' => 'Poster', 'Software' => 'SoftwareSourceCode', 'Other' => 'CreativeWork' }.each do |type, schema|
+      record = metadata('type' => type, 'journal_name' => 'Legacy venue', 'title' => 'Example </script>')
+      assert_equal schema, record['@type']
+      assert_equal 'Example </script>', record['name']
+      refute record.key?('isPartOf')
+    end
   end
 
   def test_doi_handles_bare_identifiers_and_legacy_resolver_urls

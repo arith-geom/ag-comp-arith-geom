@@ -1,0 +1,55 @@
+home:
+  title: Startseite
+  description: Arbeitsgruppe für algorithmische arithmetische Geometrie an der Universität Heidelberg
+  image_alt: ""
+  cards:
+    - title: Unsere Arbeitsgruppe
+      text: Am Interdisziplinären Zentrum für Wissenschaftliches Rechnen (IWR) erforschen wir Fragen der algebraischen Zahlentheorie und der arithmetischen Geometrie.
+      link: /members/
+      button: Zum Team
+      icon: fas fa-university
+    - title: Forschungsschwerpunkte
+      text: Wir untersuchen Galoisdarstellungen, Modulformen und elliptische Kurven sowie die Arithmetik von Funktionenkörpern.
+      link: /research/
+      button: Zur Forschung
+      icon: fas fa-microscope
+    - title: Unsere Methoden
+      text: Wir verbinden theoretische Ansätze mit Experimenten am Computer. Dazu entwickeln wir Algorithmen und berechnen Beispiele mit Computeralgebra.
+      link: /publications/
+      button: Zu den Publikationen
+      icon: fas fa-cogs
+research:
+  title: Forschung
+  description: Unsere Arbeitsgruppe untersucht Zusammenhänge zwischen Zahlentheorie, Geometrie und Darstellungstheorie.
+  areas:
+    - title: Galoisdarstellungen und Modulformen
+      text: >-
+        Wie lassen sich die Symmetrien algebraischer Zahlen beschreiben?
+        Wir untersuchen die absolute Galoisgruppe $G_{\mathbb{Q}}$ der rationalen Zahlen mithilfe von Darstellungen durch Matrizen.
+        Besonders wichtig sind dabei komplexe und $p$-adische Darstellungen.
+        Das Langlands-Programm sagt tiefe Zusammenhänge zwischen diesen Darstellungen und Modulformen voraus.
+        Ein bekanntes Beispiel ist der Zusammenhang zwischen elliptischen Kurven und Modulformen, der beim Beweis des letzten Satzes von Fermat eine zentrale Rolle spielte.
+      link: /research/galois-representations/
+    - title: Drinfeldsche Modulvarietäten und Modulformen
+      text: >-
+        Viele Fragen über Zahlkörper haben Entsprechungen über globalen Funktionenkörpern.
+        An die Stelle der ganzen Zahlen tritt etwa der Polynomring $\mathbb{F}_p[t]$ über einem endlichen Körper.
+        Mit Methoden der algebraischen Geometrie lassen sich dort neue Zugänge zu zahlentheoretischen Problemen finden.
+        Ein Beispiel sind die von Drinfeld eingeführten Modulvarietäten.
+        Ihre Kohomologie liefert Galoisdarstellungen und verbindet so Geometrie und Arithmetik.
+      link: /research/drinfeld-modular-forms/
+members:
+  title: Mitglieder
+  description: Hier finden Sie die aktuellen und ehemaligen Mitglieder unserer Arbeitsgruppe. Die englischsprachigen Profile enthalten Kontaktdaten und Forschungsgebiete.
+publications:
+  title: Publikationen
+  description: Durchsuchen Sie die Arbeiten der Gruppe nach Titel, Namen oder Jahr. Die Titel stehen in der Originalsprache. Die Detailseiten sind auf Englisch.
+teaching:
+  title: Lehre
+  description: Vorlesungen und Seminare der Arbeitsgruppe nach Semester. Die Kurstitel und Materialien stehen in ihrer jeweiligen Originalsprache.
+links:
+  title: Links
+  description: Einrichtungen der Universität Heidelberg, gemeinsame Forschungsprojekte und weitere Ressourcen zur Zahlentheorie.
+contact:
+  title: Kontakt
+  description: So erreichen Sie die Arbeitsgruppe am Interdisziplinären Zentrum für Wissenschaftliches Rechnen der Universität Heidelberg.

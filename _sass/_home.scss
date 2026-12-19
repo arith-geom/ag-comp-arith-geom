@@ -167,8 +167,11 @@
   flex-shrink: 0;
 }
 
+.card-header h2,
 .card-header h3 {
   margin: 0;
+  padding-bottom: 0;
+  border-bottom: none;
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.2;

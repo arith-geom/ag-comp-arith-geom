@@ -6,11 +6,18 @@ Open **Publications** in Pages CMS. Choose **Publications List** for papers and 
 
 1. Check whether the paper is already listed. If a preprint has appeared in a journal, update the existing record.
 2. Under **Publications List**, select **Add item**. Enter the full **Title** and the four-digit **Year**. The overview shows the newest years first.
-3. Enter **Authors** in published order, separated by commas. Keep the original spelling and accents. Add the journal or publisher details, including the volume and page range if available.
+3. Fill in the **Author list** as described below. Enter the journal alone in **Journal name**. Put the full citation, including volume and pages, in **Journal / Publisher Details**.
 4. Choose **Type** for the kind of work and **Status** for its publication stage. For example, a paper on arXiv can have type **Article** and status **Preprint**. When it appears in a journal, change its status to **Journal Article** and update the citation and year.
 5. Complete the detail page using the fields below. Save, then search for the title on the published Publications page. Open the result and check each link and download.
 
-**Keep the title stable.** The site uses it to create the page address. Two titles that differ only by punctuation can lead to the same address. If you must change a published title, record its old address and ask the site maintainer about preserving links from other websites.
+[Keep the existing address](README.md#rename-a-published-entry) when correcting a title. The address also determines the citation download links.
+
+## Check authors and citations
+
+1. Compare the title, year, work type and credits with the publisher's record or the document's title page. A speaker giving a talk about joint work may have different credits from the paper.
+2. Under **Author list**, add one **Author name** per person, in published order, including accents. For a group member, copy the final segment of their profile URL into **Member ID**. For example, `/members/prof-dr-gebhard-bockle/` gives `prof-dr-gebhard-bockle`. Leave it blank for authors without a group profile.
+3. Complete the entire list before saving. It takes precedence over **Authors (legacy credit)**. If an old entry says “Joint with…” and you cannot verify the complete list, keep the original credit and leave the list empty.
+4. After publishing, open the work and download **BibTeX** and **RIS**. Check names, year, title and identifiers in a text editor or reference manager. Older records can have incomplete exports. Correct confirmed errors in Pages CMS and download again.
 
 ## Add identifiers and supporting material
 
