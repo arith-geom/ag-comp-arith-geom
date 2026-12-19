@@ -9,13 +9,19 @@
   if (!form || !input || !grid || !count || !clear || !empty) return;
 
   const cards = Array.from(grid.querySelectorAll(':scope > .publication-card'));
+  const german = document.documentElement.lang.startsWith('de');
   const normalize = (value) => value
+    .toLowerCase().replaceAll('ß', 'ss')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
-    .toLocaleLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
-  const searchable = new Map(cards.map((card) => [card, normalize(card.textContent || '')]));
+  const searchable = new Map(cards.map((card) => {
+    const { doi, isbn, mr } = card.dataset;
+    const text = card.textContent || '';
+    const spelling = text.toLowerCase().replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue');
+    return [card, normalize([text, spelling, doi, isbn, mr].join(' '))];
+  }));
 
   const updateUrl = (query) => {
     const url = new URL(window.location.href);
@@ -26,7 +32,7 @@
 
   const filter = () => {
     const query = input.value.trim();
-    const terms = normalize(query).split(' ').filter(Boolean);
+    const terms = normalize(query).replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/, '').split(' ').filter(Boolean);
     let visible = 0;
 
     cards.forEach((card) => {
@@ -35,7 +41,15 @@
       if (matches) visible += 1;
     });
 
-    count.textContent = `${visible} ${visible === 1 ? 'publication' : 'publications'}`;
+    if (german) {
+      count.textContent = query
+        ? `${visible} von ${cards.length} Publikationen`
+        : `${visible} ${visible === 1 ? 'Publikation' : 'Publikationen'}`;
+    } else {
+      count.textContent = query
+        ? `${visible} of ${cards.length} publications`
+        : `${visible} ${visible === 1 ? 'publication' : 'publications'}`;
+    }
     clear.hidden = !query;
     empty.hidden = visible !== 0;
     updateUrl(query);

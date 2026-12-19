@@ -1,0 +1,31 @@
+name: External links
+
+on:
+  schedule:
+    - cron: "35 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      - name: Check public HTTP links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --scheme http --scheme https --exclude-all-private
+            --max-retries 2 --max-concurrency 6 --timeout 15
+            './_site/**/*.html' './docs/**/*.md' README.md
+          fail: true

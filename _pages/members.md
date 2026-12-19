@@ -10,7 +10,10 @@ excerpt_separator: ""
 ---
 
 <div class="members-page">
+  {% assign photo_loading = "eager" %}
   {% for section in site.data.members.sections %}
+    {% assign photo_size = 45 %}
+    {% if section.layout == "big" %}{% assign photo_size = 120 %}{% endif %}
     {% assign section_slug = section.title | slugify: "latin" %}
     {% assign layout_class = section.layout | default: "medium" | prepend: "section-layout-" %}
     <div class="member-section member-section-{{ section_slug }} {{ layout_class }}">
@@ -25,7 +28,10 @@ excerpt_separator: ""
               {% if section.title != "Former Members" %}
               <div class="member-photo-container">
                 {% if member.photo %}
-                  <img src="{{ member.photo | relative_url }}" alt="Photo of {{ member.name | escape }}" class="member-photo">
+                  <img src="{{ member.photo | relative_url | escape }}" alt="Photo of {{ member.name | escape }}"
+                    class="member-photo" width="{{ photo_size }}" height="{{ photo_size }}"
+                    loading="{{ photo_loading }}" decoding="async">
+                  {% assign photo_loading = "lazy" %}
                 {% else %}
                   <div class="member-photo-placeholder"><i class="fas fa-user"></i></div>
                 {% endif %}
@@ -33,7 +39,7 @@ excerpt_separator: ""
               {% endif %}
               <div class="member-header-info">
                 <h3 class="member-name {% if member.name.size > 25 %}long-name{% endif %}">
-                  {% assign member_slug = member.name | slugify: "latin" %}
+                  {% assign member_slug = member | member_slug %}
                   <a href="{{ '/members/' | append: member_slug | append: '/' | relative_url }}" class="text-reset text-decoration-none stretched-link">{{ member.name | escape }}</a>
                 </h3>
                 <p class="member-role">{{ member.role | escape }}</p>
@@ -60,22 +66,15 @@ excerpt_separator: ""
   "url": {{ page.url | absolute_url | jsonify }},
   "mainEntity": {
     "@type": "ItemList",
-    {% assign all_members = "" | split: "" %}
-    {% for section in site.data.members.sections %}
-      {% if section.title != "Former Members" %}
-        {% assign all_members = all_members | concat: section.members %}
-      {% endif %}
-    {% endfor %}
-
+    {% assign all_members = site.generated_members | where: "membership_status", "Current" %}
     "numberOfItems": {{ all_members.size }},
     "itemListElement": [
       {% for member in all_members %}
-        {% assign member_slug = member.name | slugify: "latin" %}
         {
           "@type": "ListItem",
           "position": {{ forloop.index }},
-          "name": {{ member.name | jsonify }},
-          "url": {{ '/members/' | append: member_slug | append: '/' | absolute_url | jsonify }}
+          "name": {{ member.title | jsonify }},
+          "url": {{ member.url | absolute_url | jsonify }}
         }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     ]

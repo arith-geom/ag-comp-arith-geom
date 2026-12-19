@@ -2,7 +2,14 @@ publications:
   - title: $U$-Operators Acting on Harmonic Cocycles for $\mathrm{GL}_3$ and Their
       Slopes
     year: "2025"
-    authors: Joint with G. Böckle, P. M. Gräf, T. Kaiser
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Peter Mathias Gräf"
+        member_id: dr-peter-graf
+      - name: "Theresa Kaiser"
+        member_id: theresa-kaiser
+    authors: "Gebhard Böckle, Peter Mathias Gräf, Theresa Kaiser"
     journal_details: arXiv preprint arXiv:2503.00141
     status: Preprint
     doi: 10.48550/arXiv.2503.00141
@@ -13,6 +20,9 @@ publications:
   - title: On the Endomorphism Algebra of Abelian Varieties Associated with Hilbert
       Modular Forms
     year: "2024"
+    author_list:
+      - name: "Alireza Shavali"
+        member_id: alireza-shavali
     authors: Alireza Shavali
     journal_details: arXiv preprint arXiv:2410.20223
     status: Preprint
@@ -23,6 +33,9 @@ publications:
         url: https://arxiv.org/abs/2410.20223
   - title: On the Image of Automorphic Galois Representations
     year: "2025"
+    author_list:
+      - name: "Alireza Shavali"
+        member_id: alireza-shavali
     authors: Alireza Shavali
     journal_details: arXiv preprint arXiv:2502.10799
     status: Submitted
@@ -33,7 +46,11 @@ publications:
         url: https://arxiv.org/abs/2502.10799
   - title: Bogomolov property for Galois representations with big local image
     year: "2025"
-    authors: Joint with A. Conti, L. Terracini
+    author_list:
+      - name: "Andrea Conti"
+        member_id: dr-andrea-conti
+      - name: "Lea Terracini"
+    authors: "Andrea Conti, Lea Terracini"
     journal_details: arXiv preprint arXiv:2503.14052
     status: Preprint
     doi: 10.48550/arXiv.2503.14052
@@ -41,33 +58,47 @@ publications:
     links:
       - label: arXiv
         url: https://arxiv.org/abs/2503.14052
-  - title: A duality result about special functions in Drinfeld modules of arbitrary
-      rank
+  - title: "A duality result about special functions for Drinfeld modules of arbitrary rank"
+    slug: a-duality-result-about-special-functions-in-drinfeld-modules-of-arbitrary-rank
     year: "2025"
-    authors: Giacomo Ferraro
+    author_list:
+      - name: "Giacomo Hermes Ferraro"
+        member_id: dr-giacomo-hermes-ferraro
+    authors: "Giacomo Hermes Ferraro"
     journal_details: Res. Math. Sci.
+    journal_name: "Research in the Mathematical Sciences"
     status: Journal Article
     doi: 10.1007/s40687-025-00506-w
     type: Article
   - title: On nearly holomorphic Drinfeld modular forms for admissible coefficient
       rings
     year: "2025"
-    authors: Oğuz Gezmis, Sriram Chinthalagiri Venkata
+    author_list:
+      - name: "Oğuz Gezmiş"
+        member_id: dr-oguz-gezmis
+      - name: "Sriram Chinthalagiri Venkata"
+        member_id: sriram-chinthalagiri-venkata
+    authors: "Oğuz Gezmiş, Sriram Chinthalagiri Venkata"
     journal_details: Research in Number Theory
+    journal_name: "Research in Number Theory"
     status: Journal Article
-    doi: https://doi.org/10.1007/s40993-025-00666-2
+    doi: "10.1007/s40993-025-00666-2"
     type: Article
     links:
       - label: Link to PDF
         url: https://link.springer.com/epdf/10.1007/s40993-025-00666-2?sharing_token=WwR3FtvZKnNQlgm-IdFZ5Pe4RwlQNchNByi7wbcMAY7rXmZbgivqQFBVeYElHqszdPx21aQNH4kuPd1Mtp49-cfFCbgNJ0YV5vkHR7ikv1Bg0tqnFHktx69093eOYhF-ax85GnwUlohTzRuz3HaTsML_4gkXa2WZxfmJ-QAfPGg%3D
-    pdfs:
-      - {}
   - title: Equidimensionality of universal pseudodeformation rings in characteristic
       p for absolute Galois groups of p-adic fields (pdf), 91 pages.
     year: "2023"
-    authors: Joint with A.-K. Juschka
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Ann-Kristin Juschka"
+        member_id: dr-ann-kristin-juschka
+    authors: "Gebhard Böckle, Ann-Kristin Juschka"
     journal_details: Forum of Mathematics, Sigma, Vol. 11:e102
-    status: Preprint
+    journal_name: "Forum of Mathematics, Sigma"
+    status: "Journal Article"
     doi: 10.1017/fms.2023.82
     type: Article
     pdfs:
@@ -76,6 +107,9 @@ publications:
   - title: An Eichler-Shimura isomorphism over function fields between Drinfeld
       modular forms and cohomology classes of crystals. (pdf), 183 pages.
     year: "2002"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Preprint, 183 pages
     status: Preprint
@@ -86,7 +120,11 @@ publications:
   - title: Cartier Crystals. An overview can be found in a chapter of the
       habilitation treatise of M.Blickle
     year: "2013"
-    authors: Joint with M. Blickle
+    author_list:
+      - name: "Manuel Blickle"
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+    authors: "Manuel Blickle, Gebhard Böckle"
     journal_details: arXiv preprint arXiv:1309.1035
     status: Submitted
     doi: 10.48550/arXiv.1309.1035
@@ -96,7 +134,11 @@ publications:
         url: https://arxiv.org/abs/1309.1035
   - title: Lattices in rigid analytic representations
     year: "2024"
-    authors: Joint with A. Conti, E. Torti
+    author_list:
+      - name: "Andrea Conti"
+        member_id: dr-andrea-conti
+      - name: "Emiliano Torti"
+    authors: "Andrea Conti, Emiliano Torti"
     journal_details: arXiv preprint arXiv:2403.20232
     status: Preprint
     doi: 10.48550/arXiv.2403.20232
@@ -106,17 +148,24 @@ publications:
         url: https://arxiv.org/abs/2403.20232
   - title: Lifting Galois representations via Kummer flags
     year: "2024"
-    authors: Joint with A. Conti, C. Demarche, M. Florence
+    author_list:
+      - name: "Andrea Conti"
+        member_id: dr-andrea-conti
+      - name: "Cyril Demarche"
+      - name: "Mathieu Florence"
+    authors: "Andrea Conti, Cyril Demarche, Mathieu Florence"
     journal_details: arXiv preprint arXiv:2403.08888
     status: Preprint
     doi: 10.48550/arXiv.2403.08888
     type: Article
-    body: Test
     links:
       - label: arXiv
         url: https://arxiv.org/abs/2403.08888
   - title: p-adic rigidity of eigenforms of infinite slope
     year: "2024"
+    author_list:
+      - name: "Andrea Conti"
+        member_id: dr-andrea-conti
     authors: Andrea Conti
     journal_details: arXiv preprint arXiv:2403.16918
     status: Preprint
@@ -128,14 +177,23 @@ publications:
   - title: The trianguline variety for reductive groups and Zariski density of
       crystalline points
     year: "2024"
-    authors: Joint with A. Conti, J. Quast, M. Moakher
+    author_list:
+      - name: "Andrea Conti"
+        member_id: dr-andrea-conti
+      - name: "Mohamed Moakher"
+      - name: "Julian Quast"
+        member_id: dr-julian-quast
+    authors: "Andrea Conti, Mohamed Moakher, Julian Quast"
     journal_details: Preprint
     status: Preprint
-    doi: 10.48550/arXiv.2407.17005
     type: Article
   - title: Weak abelian direct summands and irreducibility of Galois representations
     year: "2024"
-    authors: Joint with C.-Y. Hui
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Chun-Yin Hui"
+    authors: "Gebhard Böckle, Chun-Yin Hui"
     journal_details: arXiv preprint arXiv:2404.08954, to appear in Mathematische Annalen
     status: Preprint
     doi: 10.48550/arXiv.2404.08954
@@ -145,9 +203,15 @@ publications:
         url: https://arxiv.org/abs/2404.08954
   - title: Big images of two-dimensional pseudorepresentations
     year: "2023"
-    authors: Joint with A. Conti, J. Lang, A. Medvedovsky
+    author_list:
+      - name: "Andrea Conti"
+        member_id: dr-andrea-conti
+      - name: "Jaclyn Lang"
+      - name: "Anna Medvedovsky"
+    authors: "Andrea Conti, Jaclyn Lang, Anna Medvedovsky"
     journal_details: Mathematische Annalen, Vol. 385 (3-4), pp. 1085-1179 (2023),
       arXiv:1904.10519
+    journal_name: "Mathematische Annalen"
     status: Journal Article
     doi: 10.1007/s00208-021-02345-w
     type: Article
@@ -156,25 +220,40 @@ publications:
         url: https://arxiv.org/abs/1904.10519
   - title: L-invariants and deep congruences between newforms
     year: "2023"
-    authors: Joint with A. Conti, P. Graef
+    author_list:
+      - name: "Andrea Conti"
+        member_id: dr-andrea-conti
+      - name: "Peter Mathias Gräf"
+        member_id: dr-peter-graf
+    authors: "Andrea Conti, Peter Mathias Gräf"
     journal_details: Preprint
     status: Preprint
     type: Article
   - title: Local constancy of families of Galois representations modulo prime powers
     year: "2023"
-    authors: Joint with A. Conti, E. Torti
+    author_list:
+      - name: "Andrea Conti"
+        member_id: dr-andrea-conti
+      - name: "Emiliano Torti"
+    authors: "Andrea Conti, Emiliano Torti"
     journal_details: Preprint
     status: Preprint
     type: Article
   - title: A class of functional identities associated to curves over finite fields
     year: "2022"
-    authors: Giacomo Ferraro
+    author_list:
+      - name: "Giacomo Hermes Ferraro"
+        member_id: dr-giacomo-hermes-ferraro
+    authors: "Giacomo Hermes Ferraro"
     journal_details: Preprint
     status: Preprint
     doi: 10.48550/arXiv.2212.07823
     type: Article
   - title: Lifting trianguline Galois representations along isogenies
     year: "2021"
+    author_list:
+      - name: "Andrea Conti"
+        member_id: dr-andrea-conti
     authors: Andrea Conti
     journal_details: arXiv preprint arXiv:2101.02189
     status: Preprint
@@ -185,7 +264,11 @@ publications:
         url: https://arxiv.org/abs/2101.02189
   - title: Deformation rings and images of Galois representations
     year: "2021"
-    authors: Joint with S. Arias-de-Reyna
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Sara Arias-de-Reyna"
+    authors: "Gebhard Böckle, Sara Arias-de-Reyna"
     journal_details: arXiv preprint arXiv:2107.03114, to appear
     status: Preprint
     doi: 10.48550/arXiv.2107.03114
@@ -196,7 +279,14 @@ publications:
   - title: A Hecke-equivariant decomposition of spaces of Drinfeld cusp forms via
       representation theory, and an investigation of its subfactors
     year: "2021"
-    authors: Joint with P. M. Gräf, R. Perkins
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Peter Mathias Gräf"
+        member_id: dr-peter-graf
+      - name: "Rudolph Perkins"
+        member_id: dr-rudolph-perkins
+    authors: "Gebhard Böckle, Peter Mathias Gräf, Rudolph Perkins"
     journal_details: arXiv preprint arXiv:2103.13126
     status: Preprint
     doi: 10.48550/arXiv.2103.13126
@@ -206,20 +296,33 @@ publications:
         url: https://arxiv.org/abs/2103.13126
   - title: Irreducibility of versal deformation rings in the (p,p)-case for
       2-dimensional representations.
-    year: "2020"
-    authors: Joint with A.-K. Juschka
-    journal_details: J. Algebra
+    year: "2015"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Ann-Kristin Juschka"
+        member_id: dr-ann-kristin-juschka
+    authors: "Gebhard Böckle, Ann-Kristin Juschka"
+    journal_details: "Journal of Algebra 444 (2015), 81–123"
+    doi: "10.1016/j.jalgebra.2015.07.009"
+    journal_name: "Journal of Algebra"
     status: Journal Article
     type: Article
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/BoeckleJuschka-Irreducibility.pdf
   - title: Independence of l-adic representations of geometric Galois groups.
-    year: "2020"
-    authors: Joint with W. Gajda, S. Petersen
-    journal_details: J. Reine Angew. Math., arXiv:1302.6597
+    year: "2018"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Wojciech Gajda"
+      - name: "Sebastian Petersen"
+    authors: "Gebhard Böckle, Wojciech Gajda, Sebastian Petersen"
+    journal_details: "J. Reine Angew. Math. 736 (2018), 69–93, arXiv:1302.6597"
+    journal_name: "Journal für die reine und angewandte Mathematik"
     status: Journal Article
-    doi: 10.48550/arXiv.1302.6597
+    doi: "10.1515/crelle-2015-0024"
     type: Article
     links:
       - label: arXiv
@@ -227,11 +330,16 @@ publications:
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/Boeckle-Gajda-Petersen-crelle-2015-0024.pdf
-  - title: Algebraic Hecke characters and compatible systems of abelian mod p Galois
-      representations over global fields.
-    year: "2020"
+  - title: "Algebraic Hecke characters and strictly compatible systems of abelian mod p Galois representations over global fields"
+    slug: algebraic-hecke-characters-and-compatible-systems-of-abelian-mod-p-galois-representations-over-global-fields
+    year: "2013"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
-    journal_details: Manuscripta Math.
+    journal_details: "Manuscripta Mathematica 140 (2013), 303–331"
+    doi: "10.1007/s00229-012-0543-4"
+    journal_name: "Manuscripta Mathematica"
     status: Journal Article
     type: Article
     pdfs:
@@ -239,8 +347,14 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/Boeckle-AlgHeckeCharsAndStrictlyCompSys.pdf
   - title: On computing quaternion quotient graphs for function fields.
     year: "2012"
-    authors: Joint with R. Butenuth
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Ralf Butenuth"
+        member_id: dr-ralf-butenuth
+    authors: "Gebhard Böckle, Ralf Butenuth"
     journal_details: J. Théor. Nombres Bordeaux, Vol. 24(1), pp. 73-99, arXiv:1010.4826
+    journal_name: "Journal de théorie des nombres de Bordeaux"
     status: Journal Article
     doi: 10.5802/jtnb.789
     type: Article
@@ -251,11 +365,15 @@ publications:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/Proofs-Boeckle-Butenuth.pdf
   - title: Deformations of Galois representations
-    year: "2020"
+    year: "2013"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
-    journal_details: Notes from a Lecture Series at the CRM Barcelona, Spring 2010
-    status: Journal Article
-    type: Article
+    journal_details: "In Elliptic Curves, Hilbert Modular Forms and Galois Deformations (2013), 21–115"
+    doi: "10.1007/978-3-0348-0618-3_2"
+    status: "Other"
+    type: "Chapter"
     links:
       - label: Link
         url: http://link.springer.com/chapter/10.1007%2F978-3-0348-0618-3_2
@@ -264,7 +382,7 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/Boeckle-Barcelona-DefTheory-Rev.pdf
   - title: Computations with Modular Forms
     year: "2014"
-    authors: Joint with G. Wiese
+    authors: "Edited by Gebhard Böckle and Gabor Wiese"
     status: Book
     doi: 10.1007/978-3-319-03847-6
     type: Book
@@ -273,90 +391,152 @@ publications:
     links:
       - label: Link
         url: http://link.springer.com/book/10.1007/978-3-319-03847-6
-  - title: published version
-    year: "2020"
-    authors: "Joint with G. Böckle, R. Perkins, Research in Number Theory 7, Article
-      number: 44, 2021, published version"
+  - title: "A Hecke-equivariant decomposition of spaces of Drinfeld cusp forms via representation theory, and an investigation of its subfactors (journal version)"
+    slug: published-version
+    year: "2021"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Peter Mathias Gräf"
+        member_id: dr-peter-graf
+      - name: "Rudolph Perkins"
+        member_id: dr-rudolph-perkins
+    authors: "Gebhard Böckle, Peter Mathias Gräf, Rudolph Perkins"
+    journal_details: "Research in Number Theory 7 (2021), Article 44"
+    doi: "10.1007/s40993-021-00254-0"
+    journal_name: "Research in Number Theory"
     status: Journal Article
     type: Article
     links:
       - label: Link
         url: https://link.springer.com/article/10.1007%2Fs40993-021-00254-0
   - title: Computing L-invariants via the Greenberg-Stevens formula
-    year: "2020"
-    authors: Joint with S. Anni, G. Böckle, A. Troya, Journal de Théorie des Nombres
-      de Bordeaux 31, 727–746, 2019, published version
+    year: "2019"
+    author_list:
+      - name: "Samuele Anni"
+        member_id: dr-samuele-anni
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Peter Gräf"
+        member_id: dr-peter-graf
+      - name: "Álvaro Troya"
+    authors: "Samuele Anni, Gebhard Böckle, Peter Gräf, Álvaro Troya"
+    journal_details: "Journal de théorie des nombres de Bordeaux 31 (2019), no. 3, 727–746"
+    doi: "10.5802/jtnb.1106"
+    journal_name: "Journal de théorie des nombres de Bordeaux"
     status: Journal Article
     type: Article
     pdfs:
       - label: PDF
         file: https://jtnb.centre-mersenne.org/article/JTNB_2019__31_3_727_0.pdf
-  - title: published version (2)
-    year: "2020"
-    authors: Gebhard Böckle
+  - title: "A control theorem for p-adic automorphic forms and Teitelbaum’s L-invariant"
+    slug: published-version-2
+    year: "2019"
+    author_list:
+      - name: "Peter Mathias Gräf"
+        member_id: dr-peter-graf
+    authors: "Peter Mathias Gräf"
+    journal_details: "The Ramanujan Journal 50 (2019), no. 1, 13–43"
+    doi: "10.1007/s11139-019-00160-1"
+    journal_name: "The Ramanujan Journal"
     status: Journal Article
     type: Article
-  - title: Boundary Distributions for GL3 over a Local Field and Symmetric Power
-      Coefficients (Ph.D. thesis, 2020, pdf)
+  - title: "Boundary Distributions for GL3 over a Local Field and Symmetric Power Coefficients"
+    slug: boundary-distributions-for-gl3-over-a-local-field-and-symmetric-power-coefficients-ph-d-thesis-2020-pdf
     year: "2020"
-    authors: Gebhard Böckle
-    status: Journal Article
-    type: Article
+    author_list:
+      - name: "Peter Mathias Gräf"
+        member_id: dr-peter-graf
+    authors: "Peter Mathias Gräf"
+    journal_details: "PhD thesis, Heidelberg University (2020), version of May 26, 2021"
+    status: "Other"
+    type: "Thesis"
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Peter_Graef/boundary_peter_graef.pdf
-  - title: Slides for the Journées du GDR TLAG 2021 (Rennes, 24/03/2021 - 26/03/2021)
-    year: "2020"
-    authors: Gebhard Böckle
-    status: Journal Article
-    type: Article
+  - title: "Boundary distributions on the Drinfeld period domain for GL3"
+    slug: slides-for-the-journees-du-gdr-tlag-2021-rennes-24-03-2021-26-03-2021
+    year: "2021"
+    author_list:
+      - name: "Peter Gräf"
+        member_id: dr-peter-graf
+    authors: "Peter Gräf"
+    journal_details: "Journées du GDR TLAG, Rennes, March 26, 2021"
+    status: "Other"
+    type: "Slides"
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Peter_Graef/slides_rennes.pdf
-  - title: Slides for the Special Session on Drinfeld Modules, Modular Varieties and
-      Arithmetic Applications (AMS Fall Eastern Virtual Sectional Meeting,
-      03/10/2020 - 04/10/2020)
+  - title: "Hyperderivatives on Drinfeld cusp forms via representation theory"
+    slug: slides-for-the-special-session-on-drinfeld-modules-modular-varieties-and-arithmetic-applications-ams-fall-eastern-virtual-sectional-meeting-03-10-2020-04-10-2020
     year: "2020"
-    authors: Gebhard Böckle
-    status: Journal Article
-    type: Article
+    author_list:
+      - name: "Peter Gräf"
+        member_id: dr-peter-graf
+    authors: "Peter Gräf"
+    journal_details: "AMS Fall Eastern Virtual Sectional Meeting, October 3, 2020. Joint work with Gebhard Böckle and Rudolph Perkins."
+    status: "Other"
+    type: "Slides"
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Peter_Graef/Slides_AMS.pdf
-  - title: Workshop Arithmetic Geometry and Computer Algebra
+  - title: "Computing Teitelbaum’s L-invariant"
+    slug: workshop-arithmetic-geometry-and-computer-algebra
     year: "2020"
-    authors: Gebhard Böckle
-    status: Journal Article
-    type: Article
+    author_list:
+      - name: "Peter Mathias Gräf"
+        member_id: dr-peter-graf
+    authors: "Peter Mathias Gräf"
+    journal_details: "Workshop Arithmetic Geometry and Computer Algebra"
+    status: "Other"
+    type: "Poster"
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Peter_Graef/Poster_Peter_Graef.pdf
-  - title: Magma package to compute Hecke eigensystems for harmonic cocycles on the
-      Bruhat-Tits tree for GL_2(F_q(T)) by Master's student Burak Cakir, thesis
-      available here.
-    year: "2020"
+  - title: "Algorithmic Aspects of Hecke-Eigensystems on Spaces of Harmonic Cocycles"
+    slug: magma-package-to-compute-hecke-eigensystems-for-harmonic-cocycles-on-the-bruhat-tits-tree-for-gl-2-f-q-t-by-master-s-student-burak-cakir-thesis-available-here
+    year: "2018"
+    journal_details: "Master’s thesis, Heidelberg University, July 3, 2018"
+    author_list:
+      - name: "Burak Cakir"
+    authors: "Burak Cakir"
     status: Other
-    type: Article
+    type: "Thesis"
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Thesis_Cakir.pdf
   - title: $\hat G$-local systems on smooth projective curves are potentially
       automorphic
     year: "2019"
-    authors: Joint with G. Böckle, M. Harris, C. Khare, J. A. Thorne
-    journal_details: Published
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Michael Harris"
+      - name: "Chandrashekhar Khare"
+      - name: "Jack A. Thorne"
+    authors: "Gebhard Böckle, Michael Harris, Chandrashekhar Khare, Jack A. Thorne"
+    journal_details: "Acta Mathematica 223 (2019)"
+    journal_name: "Acta Mathematica"
     status: Journal Article
     type: Article
   - title: New Bounds on the Biplanar and $k$-Planar Crossing Numbers
     year: "2019"
-    authors: Joint with A. Shavali, H. Zarrabi-Zadeh
+    author_list:
+      - name: "Alireza Shavali"
+        member_id: alireza-shavali
+      - name: "Hamid Zarrabi-Zadeh"
+    authors: "Alireza Shavali, Hamid Zarrabi-Zadeh"
     journal_details: CCCG 2022
     status: Journal Article
     type: Article
   - title: Hecke characters associated to Drinfeld modular forms
     year: "2015"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
-    journal_details: Compositio Mathematica, Vol. 151(2015), pp. 2437-2477
+    journal_details: "Compositio Mathematica 151 (2015), 2437–2477. With an appendix jointly with Tommaso Centeleghe."
+    journal_name: "Compositio Mathematica"
     status: Journal Article
     doi: 10.1112/S0010437X15007290
     type: Article
@@ -366,8 +546,12 @@ publications:
   - title: The distribution of the zeros of the Goss zeta-function for
       A=F2[x,y]/(y2+y+x3+x+1)
     year: "2013"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Math. Z.
+    journal_name: "Mathematische Zeitschrift"
     status: Journal Article
     type: Article
     pdfs:
@@ -375,28 +559,39 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/ZeroDistribForOneA.pdf
   - title: Galois representations
     year: "2013"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Travaux mathématiques.
+    journal_name: "Travaux mathématiques"
     status: Journal Article
     type: Article
     pdfs:
       - label: PDF
-        file: http://wwwfr.uni.lu/content/download/75430/940982/file/Boeckle.pdf
+        file: https://orbilu.uni.lu/bitstream/10993/11527/1/Volume-23-complete-big-zoom-with-cover.pdf#page=11
   - title: Cohomological theory of crystals over function fields and applications
-    year: "2012"
+    year: "2014"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
-    journal_details: In "Arithmetic Geometry in Positive Characteristic". Advanced
-      Courses in Mathematics. CRM Barcelona. Birkhäuser Verlag, Basel (2012), to
-      appear.
-    status: Journal Article
-    type: Article
+    journal_details: "In Arithmetic Geometry over Global Function Fields (2014), 1–118"
+    doi: "10.1007/978-3-0348-0853-8_1"
+    status: "Other"
+    type: "Chapter"
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/LectureNotesOnCrystals-Barcelona2012-01-24.pdf
   - title: "Cartier Modules: finiteness results"
     year: "2011"
-    authors: Joint with M. Blickle
+    author_list:
+      - name: "Manuel Blickle"
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+    authors: "Manuel Blickle, Gebhard Böckle"
     journal_details: J. Reine Angew. Math. 661 (2011), 85-123
+    journal_name: "Journal für die reine und angewandte Mathematik"
     status: Journal Article
     doi: 10.1515/CRELLE.2011.087
     type: Article
@@ -409,8 +604,12 @@ publications:
   - title: Deformation rings for some mod 3 Galois representations of the absolute
       Galois group of Q3
     year: "2010"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Astérisque 330 (2010), pp. 529-542
+    journal_name: "Astérisque"
     status: Journal Article
     type: Article
     pdfs:
@@ -418,8 +617,12 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/Boeckle-Mod3DefRings-2010_01_11.pdf
   - title: The Miller-Rabin test with randomized exponents
     year: "2009"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: J. Math. Cryptol.
+    journal_name: "Journal of Mathematical Cryptology"
     status: Journal Article
     type: Article
     pdfs:
@@ -428,14 +631,22 @@ publications:
   - title: Cohomological Theory of Crystals over Function Fields Tracts in
       Mathematics 5, European Mathematical Society
     year: "2009"
-    authors: Joint with R. Pink
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Richard Pink"
+    authors: "Gebhard Böckle, Richard Pink"
     journal_details: Tracts in Mathematics 5, European Mathematical Society (2009).
     status: Book
     type: Book
   - title: Deformations and the rigidity method
     year: "2008"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: J. Algebra 320 (2008), 3613-3658
+    journal_name: "Journal of Algebra"
     status: Journal Article
     doi: 10.1016/j.jalgebra.2008.07.023
     type: Article
@@ -444,18 +655,26 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/Rigidity-CorrectionsThm8.9.pdf
   - title: Presentations of universal deformation rings
     year: "2007"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: "in: $L$-functions and Galois representations, 24--58, LMS
       Lecture Note Ser., 320, Cambridge Univ. Press, Cambridge (2007)."
-    status: Journal Article
-    type: Article
+    status: "Other"
+    type: "Chapter"
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/OnUDefPres9.pdf
   - title: Uniformizable families of t-motives
     year: "2007"
-    authors: Joint with U. Hartl
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Urs Hartl"
+    authors: "Gebhard Böckle, Urs Hartl"
     journal_details: Trans. Amer. Math. Soc.
+    journal_name: "Transactions of the American Mathematical Society"
     status: Journal Article
     type: Article
     pdfs:
@@ -464,8 +683,13 @@ publications:
   - title: Mod l representations of arithmetic fundamental groups. II. A conjecture
       of A. J. de Jong
     year: "2006"
-    authors: Joint with C. Khare
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Chandrashekhar Khare"
+    authors: "Gebhard Böckle, Chandrashekhar Khare"
     journal_details: Compos. Math.
+    journal_name: "Compositio Mathematica"
     status: Journal Article
     doi: 10.1112/S0010437X05002022
     type: Article
@@ -475,16 +699,24 @@ publications:
   - title: Mod l representations of arithmetic fundamental groups. I. An analog of
       Serre's conjecture for function fields
     year: "2005"
-    authors: Joint with C. Khare
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Chandrashekhar Khare"
+    authors: "Gebhard Böckle, Chandrashekhar Khare"
     journal_details: Duke Math. J.
+    journal_name: "Duke Mathematical Journal"
     status: Journal Article
-    doi: 10.1215/S0012-7094-05-12923-4
+    doi: "10.1215/S0012-7094-05-12925-8"
     type: Article
     pdfs:
       - label: PDF
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/BK-Serre-dmj4021.pdf
   - title: "Arithmetic over function fields: a cohomological approach"
     year: "2005"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Number fields and function fields---two parallel worlds,
     status: Journal Article
@@ -494,8 +726,12 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/TexelProcRev.pdf
   - title: Lifting mod p representations to characteristic p2
     year: "2003"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: J. Number Theory
+    journal_name: "Journal of Number Theory"
     status: Journal Article
     type: Article
     pdfs:
@@ -503,9 +739,13 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/LiftModp2Corr.pdf
   - title: On the isomorphism R0 -> T0
     year: "2003"
-    mr_number: "342342342343"
+    mr_number: "2004460"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
-    journal_details: appendix to
+    journal_details: "Appendix to Chandrashekhar Khare, On isomorphisms between deformation rings and Hecke rings, Inventiones Mathematicae 154 (2003), 199–222 (MR2004460)"
+    journal_name: "Inventiones Mathematicae"
     status: Journal Article
     type: Article
     pdfs:
@@ -513,8 +753,12 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/KhareAppboeckleNew2.pdf
   - title: Finiteness conjectures for Fl[[T]]-analytic extensions of number fields
     year: "2002"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: J. Number Theory
+    journal_name: "Journal of Number Theory"
     status: Journal Article
     type: Article
     pdfs:
@@ -522,8 +766,12 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/DeJongAnJNTbRev2.pdf
   - title: Global L-functions over function fields
     year: "2002"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Math. Ann.
+    journal_name: "Mathematische Annalen"
     status: Journal Article
     type: Article
     pdfs:
@@ -531,8 +779,12 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/AofC-MAProof.pdf
   - title: On the density of modular points in universal deformation spaces
     year: "2001"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Amer. J. Math.
+    journal_name: "American Journal of Mathematics"
     status: Journal Article
     type: Article
     pdfs:
@@ -541,8 +793,12 @@ publications:
   - title: A remark on a finiteness conjecture on mod $p$ Galois representations by
       C. Khare
     year: "2001"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: J. Ramanujan Math. Soc.
+    journal_name: "Journal of the Ramanujan Mathematical Society"
     status: Journal Article
     type: Article
     pdfs:
@@ -551,8 +807,12 @@ publications:
   - title: Demuskin groups with group actions and applications to deformations of
       Galois representations
     year: "2000"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Compositio Math.
+    journal_name: "Compositio Mathematica"
     status: Journal Article
     type: Article
     pdfs:
@@ -561,8 +821,13 @@ publications:
   - title: The prime-to-adjoint principle and unobstructed Galois deformations in
       the Borel case
     year: "1999"
-    authors: Joint with A. Mezard
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
+      - name: "Ariane Mézard"
+    authors: "Gebhard Böckle, Ariane Mézard"
     journal_details: J. Number Theory
+    journal_name: "Journal of Number Theory"
     status: Journal Article
     type: Article
     pdfs:
@@ -570,8 +835,12 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/AriGebJNTRev2.pdf
   - title: A local-to-global principle for deformations of Galois representations
     year: "1999"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: J. Reine Angew. Math.
+    journal_name: "Journal für die reine und angewandte Mathematik"
     status: Journal Article
     type: Article
     pdfs:
@@ -579,8 +848,12 @@ publications:
         file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/LocalGlobalRev3.pdf
   - title: Explicit universal deformations of even Galois representations
     year: "1999"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Math. Nachr.
+    journal_name: "Mathematische Nachrichten"
     status: Journal Article
     type: Article
     pdfs:
@@ -589,8 +862,12 @@ publications:
   - title: The generic fiber of the universal deformation space associated to a tame
       Galois representation
     year: "1998"
+    author_list:
+      - name: "Gebhard Böckle"
+        member_id: prof-dr-gebhard-bockle
     authors: Gebhard Böckle
     journal_details: Manuscripta Math.
+    journal_name: "Manuscripta Mathematica"
     status: Journal Article
     type: Article
     pdfs:

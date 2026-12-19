@@ -3,6 +3,12 @@ name: CI
 on:
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      upload_pages:
+        description: Upload the tested site for deployment
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,18 +21,20 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      JEKYLL_ENV: production
     steps:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3"
+          ruby-version: "3.4"
           bundler-cache: true
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -47,4 +55,19 @@ jobs:
       - name: Run repository checks
         run: bundle exec rake check
       - name: Run browser smoke tests
+        env:
+          PREBUILT_SITE: "1"
         run: npm run test:e2e
+      - name: Save responsive screenshots and failure traces
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Upload tested site
+        if: inputs.upload_pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_site

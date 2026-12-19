@@ -1,0 +1,54 @@
+<div class="members-page">
+  {% assign loading = "eager" %}
+  {% for section in site.data.members.sections %}
+    {% assign section_slug = section.title | slugify: "latin" %}
+    {% assign size = 45 %}
+    {% if section.layout == "big" %}{% assign size = 120 %}{% endif %}
+    <section class="member-section member-section-{{ section_slug }} section-layout-{{ section.layout | default: 'medium' | escape }}">
+      <h2 class="section-title">
+        {% case section.title %}
+          {% when "Head" %}Leitung
+          {% when "Secretary" %}Sekretariat
+          {% when "Members" %}Mitglieder
+          {% when "Former Members" %}Ehemalige Mitglieder
+          {% else %}{{ section.title | escape }}
+        {% endcase %}
+      </h2>
+      <div class="content-grid {{ section_slug }}-grid">
+        {% for member in section.members %}
+          {% assign slug = member | member_slug %}
+          <div class="feature-card member-card position-relative">
+            <div class="card-header">
+              {% unless section.title == "Former Members" %}
+                <div class="member-photo-container">
+                  {% if member.photo and member.photo != "" %}
+                    <img class="member-photo" src="{{ member.photo | relative_url | escape }}" alt=""
+                         width="{{ size }}" height="{{ size }}" loading="{{ loading }}" decoding="async">
+                    {% assign loading = "lazy" %}
+                  {% else %}
+                    <div class="member-photo-placeholder"><i class="fas fa-user" aria-hidden="true"></i></div>
+                  {% endif %}
+                </div>
+              {% endunless %}
+              <div class="member-header-info">
+                <h3 class="member-name{% if member.name.size > 25 %} long-name{% endif %}">
+                  <a class="text-reset text-decoration-none stretched-link" hreflang="en"
+                     href="{{ '/members/' | append: slug | append: '/' | relative_url }}">{{ member.name | escape }}</a>
+                </h3>
+                <p class="member-role">
+                  {% case member.role %}
+                    {% when "Group Leader" %}Gruppenleitung
+                    {% when "Assistant" %}Assistenz
+                    {% when "PhD Student" %}Promotion
+                    {% when "Former Member" %}Ehemaliges Mitglied
+                    {% else %}{{ member.role | escape }}
+                  {% endcase %}
+                </p>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>

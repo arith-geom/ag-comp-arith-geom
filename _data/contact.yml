@@ -2,6 +2,7 @@ address:
   - title: Computational Arithmetic Geometry
     institution: IWR (Interdisciplinary Center for Scientific Computing)
     university: Heidelberg University
+    building: Mathematikon
     street: Im Neuenheimer Feld 205
     city: 69120 Heidelberg
     country: Germany
@@ -11,6 +12,8 @@ address:
     map_url: https://www.google.com/maps?q=Im+Neuenheimer+Feld+205,+69120+Heidelberg,+Germany&output=embed
 contact_details:
   - phone: +49-6221-54-14715
+    assistant_phone: +49-6221-54-14734
+    group_email: arithgeo@iwr.uni-heidelberg.de
     phone_hours: "Office hours: Mon-Fri, 9:00-17:00 CET"
     fax: +49-6221-54-14737
     fax_note: For official correspondence

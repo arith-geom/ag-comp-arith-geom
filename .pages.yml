@@ -31,8 +31,9 @@ content:
         label: "Hero Section"
         type: "object"
         fields:
-          - { name: "image", label: "Image", type: "image" }
-          - { name: "title", label: "Title", type: "string" }
+          - { name: "image", label: "Image", type: "image", required: true, hint: "Choose a wide photo. Uploads have a 5 MB limit. Use a filename such as heidelberg.jpg." }
+          - { name: "image_alt", label: "Image description", type: "string", hint: "Describe a new photo for screen readers. Leave blank for a decorative photo or to use the original Heidelberg description with the default image." }
+          - { name: "title", label: "Title", type: "string", required: true }
           - { name: "subtitle", label: "Subtitle", type: "string" }
           - { name: "description", label: "Description", type: "rich-text" }
 
@@ -44,12 +45,12 @@ content:
             summary: "{fields.title}"
             collapsed: true
         fields:
-          - { name: "title", label: "Title", type: "string" }
-          - { name: "icon", label: "Icon Class", type: "string" }
+          - { name: "title", label: "Title", type: "string", required: true }
+          - { name: "icon", label: "Icon Class", type: "string", hint: "Use Font Awesome classes, for example fas fa-university." }
           - { name: "content", label: "Content", type: "rich-text" }
-          - { name: "link", label: "Link", type: "string" }
-          - { name: "link_text", label: "Link Text", type: "string" }
-          - { name: "link_icon", label: "Link Icon", type: "string" }
+          - { name: "link", label: "Link", type: "string", required: true, hint: "Use a site path such as /members/ without the repository name." }
+          - { name: "link_text", label: "Link Text", type: "string", required: true, hint: "Describe the destination, for example Meet the team." }
+          - { name: "link_icon", label: "Link Icon", type: "string", hint: "Use Font Awesome classes, for example fas fa-users." }
 
   - name: "research"
     label: "Research Page"
@@ -68,7 +69,7 @@ content:
             summary: "{fields.title}"
             collapsed: true
         fields:
-          - { name: "title", label: "Title", type: "string" }
+          - { name: "title", label: "Title", type: "string", required: true }
           - { name: "icon", label: "Icon Class (e.g. fas fa-infinity)", type: "string" }
           - { name: "content", label: "Content", type: "rich-text" }
 
@@ -89,15 +90,33 @@ content:
             summary: "{fields.title}"
             collapsed: true
         fields:
-          - { name: "title", label: "Title (Both)", type: "string" }
-          - { name: "year", label: "Year (Both)", type: "string" }
-          - { name: "mr_number", label: "MR Number (Both)", type: "string" }
-          - { name: "authors", label: "Authors (Both)", type: "string" }
-          - { name: "journal_details", label: "Journal / Publisher Details (Both)", type: "string" }
-          - { name: "status", label: "Status (Both)", type: "select", options: { values: ["Preprint", "Journal Article", "Book", "Submitted", "Other"] } }
-          - { name: "doi", label: "DOI (Subpage Only)", type: "string", hint: "e.g. 10.1007/s00222-014-0544-x" }
+          - { name: "title", label: "Title", type: "string", required: true, hint: "Before changing a published title, preserve the existing page address in URL slug." }
+          - name: "slug"
+            label: "URL slug"
+            type: "string"
+            hint: "Leave blank for a new title, or enter the last part of the published page address without slashes. Keep existing slugs unchanged."
+            pattern: '^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$'
+            options: { maxlength: 255 }
+          - { name: "year", label: "Year", type: "string", required: true, hint: "Enter four digits, for example 2025. The list is sorted by year." }
+          - { name: "mr_number", label: "MR Number", type: "string", hint: "Enter the MathSciNet identifier, for example MR1234567." }
+          - name: "author_list"
+            label: "Author list"
+            type: "object"
+            hint: "Enter one author per row in published order. This list takes precedence over the legacy credit and supplies citation exports."
+            list:
+              collapsible:
+                summary: "{fields.name}"
+                collapsed: true
+            fields:
+              - { name: "name", label: "Author name", type: "string", required: true, hint: "Use the name as published. Keep journal and page details separate." }
+              - { name: "member_id", label: "Member ID", type: "string", hint: "For group members, copy the last part of their profile address without slashes, for example prof-dr-gebhard-bockle. Otherwise leave blank." }
+          - { name: "authors", label: "Authors (legacy credit)", type: "string", hint: "Shown when Author list is empty. Keep existing credits until the full list has been verified." }
+          - { name: "journal_name", label: "Journal name", type: "string", hint: "Enter only the journal name for citations. Put volume, issue and pages in Journal / Publisher Details." }
+          - { name: "journal_details", label: "Journal / Publisher Details", type: "string" }
+          - { name: "status", label: "Status", type: "select", options: { values: ["Preprint", "Journal Article", "Book", "Submitted", "Other"] } }
+          - { name: "doi", label: "DOI (Subpage Only)", type: "string", hint: "Enter just the identifier, for example 10.1007/s00222-014-0544-x. The site adds https://doi.org/." }
 
-          - { name: "type", label: "Type (Both)", type: "select", options: { values: ["Article", "Book", "Other"] } }
+          - { name: "type", label: "Type", type: "select", options: { values: ["Article", "Book", "Chapter", "Thesis", "Slides", "Poster", "Software", "Other"] } }
           - { name: "publisher_details", label: "Publisher Details (Books Only)", type: "string" }
           - { name: "isbn", label: "ISBN (Books Only)", type: "string" }
           - { name: "appendix", label: "Appendix (Subpage Only)", type: "string" }
@@ -110,8 +129,8 @@ content:
                 summary: "{fields.label}"
                 collapsed: true
             fields:
-              - { name: "label", label: "Label", type: "string" }
-              - { name: "url", label: "URL", type: "string" }
+              - { name: "label", label: "Label", type: "string", hint: "For example, arXiv preprint." }
+              - { name: "url", label: "URL", type: "string", required: true, hint: "Paste the full link, including https://." }
           - name: "pdfs"
             label: "PDFs"
             type: "object"
@@ -121,7 +140,7 @@ content:
                 collapsed: true
             fields:
               - { name: "label", label: "Label", type: "string" }
-              - { name: "file", label: "File", type: "file" }
+              - { name: "file", label: "File", type: "file", hint: "Upload a PDF up to 5 MB. Use a filename such as preprint-2025.pdf." }
 
       - name: "software"
         label: "Software Packages"
@@ -131,10 +150,10 @@ content:
             summary: "{fields.title}"
             collapsed: true
         fields:
-          - { name: "title", label: "Title", type: "string" }
+          - { name: "title", label: "Title", type: "string", required: true }
           - { name: "description", label: "Description", type: "rich-text" }
           - { name: "author", label: "Author", type: "string" }
-          - { name: "link", label: "Link URL", type: "string" }
+          - { name: "link", label: "Link URL", type: "string", hint: "Paste the full link to the package or its repository, including https://." }
           - { name: "link_text", label: "Link Text", type: "string" }
           - { name: "thesis", label: "Thesis URL (Optional)", type: "string" }
 
@@ -155,7 +174,7 @@ content:
             summary: "{fields.year}"
             collapsed: true
         fields:
-          - { name: "year", label: "Year", type: "number" }
+          - { name: "year", label: "Year", type: "number", required: true, hint: "Use the starting year. For winter 2025/26, enter 2025. Reuse an existing year when possible." }
           - name: "semesters"
             label: "Semesters"
             type: "object"
@@ -165,7 +184,7 @@ content:
                 collapsed: true
 
             fields:
-              - { name: "semester", label: "Term", type: "select", options: { values: ["Winter", "Summer"] } }
+              - { name: "semester", label: "Term", type: "select", required: true, options: { values: ["Winter", "Summer"] } }
               - name: "courses"
                 label: "Courses"
                 type: "object"
@@ -174,13 +193,20 @@ content:
                     summary: "{fields.title}"
                     collapsed: true
                 fields:
-                  - { name: "title", label: "Course Title (Both)", type: "string" }
-                  - { name: "instructor", label: "Instructor (Both)", type: "string" }
+                  - { name: "title", label: "Course Title", type: "string", required: true, hint: "Use a unique title within this semester. Changing the year or term changes the page address." }
+                  - name: "slug"
+                    label: "URL slug"
+                    type: "string"
+                    hint: "Leave blank for a new course. Before renaming a course, copy the last part of its existing page address here without slashes."
+                    pattern: '^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$'
+                    options: { maxlength: 255 }
+                  - { name: "language", label: "Course details language", type: "select", options: { values: ["en", "de"] }, hint: "Choose en for English or de for German according to the language of the course text." }
+                  - { name: "instructor", label: "Instructor", type: "string" }
                   - { name: "course_type", label: "Course Type (Subpage Only)", type: "select", options: { values: ["Lecture", "Seminar", "Proseminar", "Exercise", "Other"] } }
-                  - { name: "description", label: "Description (Both)", type: "rich-text" }
+                  - { name: "description", label: "Description", type: "rich-text", hint: "Write a short overview. Put the full syllabus in Course Details." }
 
                   - name: "links"
-                    label: "Links (Both)"
+                    label: "Links"
                     type: "object"
                     list:
                       collapsible:
@@ -188,9 +214,9 @@ content:
                         collapsed: true
                     fields:
                       - { name: "label", label: "Label", type: "string" }
-                      - { name: "url", label: "URL", type: "string" }
+                      - { name: "url", label: "URL", type: "string", required: true, hint: "Paste the full course link, including https://." }
                   - name: "pdfs"
-                    label: "PDFs (Both)"
+                    label: "PDFs"
                     type: "object"
                     list:
                       collapsible:
@@ -198,7 +224,7 @@ content:
                         collapsed: true
                     fields:
                       - { name: "label", label: "Label", type: "string" }
-                      - { name: "file", label: "File", type: "file", hint: "No spaces/special chars. PDF/IMG only. Max 5MB rec." }
+                      - { name: "file", label: "File", type: "file", hint: "Upload a PDF up to 5 MB. Use a filename such as lecture-notes-01.pdf." }
                   - { name: "body", label: "Course Details (Subpage Only)", type: "rich-text" }
 
   - name: "members"
@@ -218,7 +244,7 @@ content:
             summary: "{fields.title}"
             collapsed: true
         fields:
-          - { name: "title", label: "Section Title", type: "string" }
+          - { name: "title", label: "Section Title", type: "string", required: true }
           - { name: "layout", label: "Layout Style", type: "select", options: { values: ["big", "medium", "small"], labels: ["Big (Highlight)", "Medium (Standard)", "Small (Compact)"] }, default: "medium" }
           - name: "members"
             label: "Members"
@@ -228,13 +254,23 @@ content:
                 summary: "{fields.name}"
                 collapsed: true
             fields:
-              - { name: "name", label: "Name (Both)", type: "string", required: true }
-              - { name: "role", label: "Role (Both)", type: "string" }
+              - { name: "name", label: "Name", type: "string", required: true, hint: "Use the full display name. Add alternative spellings under Aliases." }
+              - name: "slug"
+                label: "URL slug and member ID"
+                type: "string"
+                hint: "Leave blank to derive the profile address from the name. Before renaming a member, copy the last part of the current profile address here without slashes."
+                pattern: '^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$'
+                options: { maxlength: 255 }
+              - { name: "role", label: "Role", type: "string", hint: "For example, Doctoral Researcher." }
+              - { name: "membership_status", label: "Membership status", type: "select", options: { values: ["Current", "Former", "Visitor", "Collaborator"] }, hint: "Leave blank to infer status from the section and role. Keep this consistent when moving a member." }
+              - { name: "affiliation", label: "Affiliation", type: "string", hint: "Enter a verified institution name, especially for a visitor or collaborator." }
+              - { name: "membership_start", label: "Membership start", type: "string", hint: "Use a year or full date, for example 2024 or 2024-01-01." }
+              - { name: "membership_end", label: "Membership end", type: "string", hint: "Use a year or full date. Leave blank for ongoing membership." }
               - { name: "group", label: "Group (Both)", type: "select", options: { values: ["Head", "Secretary", "Members", "Former Members"] }, default: "Members", hidden: true }
-              - { name: "photo", label: "Photo (Both)", type: "image" }
-              - { name: "description", label: "Short Description (Card) (Main Page Only)", type: "rich-text" }
+              - { name: "photo", label: "Photo", type: "image", hint: "Choose a square portrait up to 5 MB. Use a filename such as ada-lovelace.jpg." }
+              - { name: "description", label: "Short Description (Member Card Only)", type: "rich-text" }
 
-              - { name: "email", label: "Email (Subpage Only)", type: "string" }
+              - { name: "email", label: "Email (Subpage Only)", type: "string", hint: "Enter a public contact address such as name@example.org without a mailto prefix." }
               - { name: "orcid", label: "ORCID (Subpage Only)", type: "string", hint: "e.g. 0000-0002-1825-0097" }
               - name: "aliases"
                 label: "Content Matching Names & Aliases"
@@ -245,7 +281,7 @@ content:
                     summary: "{fields.name}"
                     collapsed: true
                 fields:
-                  - { name: "name", label: "Alias", type: "string" }
+                  - { name: "name", label: "Alias", type: "string", required: true }
               - name: "files"
                 label: "Files / CVs (Subpage Only)"
                 type: "object"
@@ -255,7 +291,7 @@ content:
                     collapsed: true
                 fields:
                   - { name: "label", label: "Label", type: "string" }
-                  - { name: "file", label: "File", type: "file", hint: "No spaces/special chars. PDF/IMG only. Max 5MB rec." }
+                  - { name: "file", label: "File", type: "file", hint: "Upload a public PDF or image up to 5 MB. Use a filename such as ada-lovelace-cv.pdf." }
               - { name: "phone", label: "Phone (Subpage Only)", type: "string" }
               - { name: "fax", label: "Fax (Subpage Only)", type: "string" }
               - { name: "room", label: "Room (Subpage Only)", type: "string" }
@@ -301,7 +337,7 @@ content:
                   - { name: "type", label: "Type (e.g. PhD Thesis)", type: "string" }
                   - { name: "institution", label: "Institution", type: "string" }
                   - { name: "year", label: "Year", type: "string" }
-                  - { name: "file", label: "File", type: "file" }
+                  - { name: "file", label: "File", type: "file", hint: "Upload a PDF up to 5 MB. Use a filename such as thesis-2025.pdf." }
               - name: "links"
                 label: "Social Links (Subpage Only)"
                 type: "object"
@@ -310,7 +346,7 @@ content:
                     summary: "{fields.text}"
                     collapsed: true
                 fields:
-                  - { name: "url", label: "URL", type: "string" }
+                  - { name: "url", label: "URL", type: "string", required: true, hint: "Paste the full profile link, including https://." }
                   - { name: "icon", label: "Icon Class (e.g. fas fa-globe)", type: "string" }
                   - { name: "text", label: "Link Text", type: "string" }
 
@@ -331,8 +367,8 @@ content:
             summary: "{fields.title}"
             collapsed: true
         fields:
-          - { name: "title", label: "Group Title", type: "string" }
-          - { name: "icon", label: "Icon Class", type: "string" }
+          - { name: "title", label: "Group Title", type: "string", required: true }
+          - { name: "icon", label: "Icon Class", type: "string", hint: "Use Font Awesome classes, for example fas fa-university." }
           - name: "links"
             label: "Links"
             type: "object"
@@ -341,8 +377,8 @@ content:
                 summary: "{fields.title}"
                 collapsed: true
             fields:
-              - { name: "title", label: "Title", type: "string" }
-              - { name: "url", label: "URL", type: "string" }
+              - { name: "title", label: "Title", type: "string", required: true, hint: "Use the name of the institution or resource." }
+              - { name: "url", label: "URL", type: "string", required: true, hint: "Paste the full link, for example https://www.uni-heidelberg.de/." }
 
   - name: "contact"
     label: "Contact Page"
@@ -355,6 +391,7 @@ content:
     fields:
       - name: "address"
         label: "Address"
+        hint: "The first address also supplies the site footer."
         type: "object"
         list:
           min: 1
@@ -366,13 +403,15 @@ content:
           - { name: "title", label: "Title", type: "string" }
           - { name: "institution", label: "Institution", type: "string" }
           - { name: "university", label: "University", type: "string" }
+          - { name: "building", label: "Building", type: "string", hint: "For example, Mathematikon." }
           - { name: "street", label: "Street", type: "string" }
-          - { name: "city", label: "City", type: "string" }
+          - { name: "city", label: "Postal Code and City", type: "string", hint: "For example, 69120 Heidelberg." }
           - { name: "country", label: "Country", type: "string" }
           - { name: "description", label: "Description", type: "rich-text" }
-          - { name: "map_url", label: "Map URL", type: "string" }
+          - { name: "map_url", label: "Map URL", type: "string", required: true, hint: "Paste the public HTTPS map embed URL. Omit iframe markup, API keys and access tokens." }
       - name: "contact_details"
         label: "Contact Details"
+        hint: "The first entry also supplies the footer and the organization's search metadata."
         type: "object"
         list:
           min: 1
@@ -381,7 +420,9 @@ content:
             summary: "{fields.phone}"
             collapsed: true
         fields:
-          - { name: "phone", label: "Phone", type: "string" }
+          - { name: "phone", label: "Group leader phone", type: "string" }
+          - { name: "assistant_phone", label: "Assistant phone", type: "string" }
+          - { name: "group_email", label: "Group email", type: "string", hint: "Use the public group mailbox for the footer and search metadata." }
           - { name: "phone_hours", label: "Phone Hours", type: "string" }
           - { name: "fax", label: "Fax", type: "string" }
           - { name: "fax_note", label: "Fax Note", type: "string" }
@@ -397,8 +438,94 @@ content:
             collapsed: true
         fields:
           - { name: "intro", label: "Intro Text", type: "rich-text" }
-          - { name: "address", label: "Email Address", type: "string" }
+          - { name: "address", label: "Secretariat email", type: "string", required: true, hint: "This address is public. Enter a mailbox such as office@example.org." }
           - { name: "outro", label: "Outro Text", type: "rich-text" }
+
+  - name: "german"
+    label: "German Pages"
+    path: "_data/german.yml"
+    type: "file"
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: "home"
+        label: "Home"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+          - { name: "image_alt", label: "Bildbeschreibung", type: "string", hint: "Beschreiben Sie das Titelbild für Personen, die es nicht sehen können." }
+          - name: "cards"
+            label: "Karten"
+            type: "object"
+            required: true
+            list:
+              collapsible:
+                summary: "{fields.title}"
+                collapsed: true
+            fields:
+              - { name: "title", label: "Titel", type: "string", required: true }
+              - { name: "text", label: "Beschreibung", type: "text", required: true }
+              - { name: "link", label: "Zielseite", type: "string", required: true, hint: "Geben Sie den englischen Pfad an, zum Beispiel /members/. Die Karte verlinkt automatisch auf die deutsche Übersichtsseite." }
+              - { name: "button", label: "Linktext", type: "string", required: true }
+              - { name: "icon", label: "Symbol", type: "string", hint: "Verwenden Sie die passenden Font-Awesome-Klassen, zum Beispiel fas fa-users." }
+      - name: "research"
+        label: "Research"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+          - name: "areas"
+            label: "Forschungsgebiete"
+            type: "object"
+            required: true
+            list:
+              collapsible:
+                summary: "{fields.title}"
+                collapsed: true
+            fields:
+              - { name: "title", label: "Titel", type: "string", required: true }
+              - { name: "text", label: "Beschreibung", type: "text", required: true }
+              - { name: "link", label: "Zielseite", type: "string", required: true, hint: "Verwenden Sie den Pfad der englischen Detailseite, zum Beispiel /research/galois-representations/." }
+      - name: "publications"
+        label: "Publications"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+      - name: "teaching"
+        label: "Teaching"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+      - name: "members"
+        label: "Members"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+      - name: "links"
+        label: "Links"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
+      - name: "contact"
+        label: "Contact"
+        type: "object"
+        required: true
+        fields:
+          - { name: "title", label: "Titel", type: "string", required: true }
+          - { name: "description", label: "Beschreibung", type: "string", required: true }
 
   - name: "shortlinks"
     label: "Shortlinks"
@@ -414,9 +541,9 @@ content:
         type: "object"
         list:
           collapsible:
-            summary: "{fields.title} (/{fields.slug})"
+            summary: "/{fields.slug} → {fields.target}"
             collapsed: true
         fields:
-          - { name: "slug", label: "Short Slug", type: "string", hint: "The part after the domain, e.g. 'paper1'" }
-          - { name: "target", label: "Target URL", type: "string", hint: "Absolute or relative path, e.g. '/publications/...' or 'https://google.com'" }
-          - { name: "title", label: "Internal Note/Title", type: "string" }
+          - { name: "slug", label: "Short Slug", type: "string", required: true, hint: "Choose one unused path segment such as paper-2025. Avoid spaces, slashes and existing pages such as members." }
+          - { name: "target", label: "Target URL", type: "string", required: true, hint: "Use a site path such as /publications/ or a full URL such as https://example.org/paper." }
+          - { name: "title", label: "Editor Note", type: "string", hint: "This note stays out of the redirect page but is visible in the public repository. Omit confidential information." }

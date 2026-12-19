@@ -1,5 +1,6 @@
+{%- assign language = page.lang | default: site.lang -%}
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ language | escape }}">
   <!-- Head -->
   <head>
     {% if page.redirect %}
@@ -17,7 +18,7 @@
 
   <!-- Body -->
   <body class="d-flex flex-column min-vh-100 {% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">{% if language == 'de' %}Zum Hauptinhalt{% else %}Skip to main content{% endif %}</a>
     <!-- Header -->
     {% include layout/header.liquid %}
 

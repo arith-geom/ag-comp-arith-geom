@@ -1,50 +1,30 @@
-# Website Management Documentation
+# Website editor guide
 
-Welcome to the documentation for managing the **AG Computational Arithmetic Geometry** website.
+Use [Pages CMS](https://app.pagescms.org/) to update the [Computational Arithmetic Geometry website](https://arith-geom.github.io/ag-comp-arith-geom/). If this is your first edit, start with [Getting started](1-getting-started.md). The [screenshot gallery](https://arith-geom.github.io/ag-comp-arith-geom/docs/cms-gallery/) shows where to find the forms.
 
-This guide is designed to help you update and maintain the website content without needing any programming knowledge. We use a system called **Pages CMS** which provides a user-friendly interface for editing text, uploading images, and managing lists like publications and members.
+## Choose a task
 
-## 📚 Table of Contents
+| I want to… | Guide |
+| --- | --- |
+| Add a profile, change a photo or move a member to alumni | [Members](2-managing-members.md) |
+| List a paper, add a DOI or attach a PDF | [Publications](3-managing-publications.md) |
+| Add a semester, course or lecture notes | [Teaching](4-managing-teaching.md) |
+| Change the homepage, research, links or contact details | [Pages](5-managing-pages.md) |
+| Edit the German version of an overview page | [German pages](5-managing-pages.md#german-pages) |
+| Share a short URL that redirects to another page | [Shortlinks](8-shortlinks.md) |
+| Prepare an image or PDF for upload | [Uploading files](uploading-files.md) |
 
-1. **[🛡️ Troubleshooting & Errors](docs/6-troubleshooting.md)**
-   Learn how to read error messages and fix common issues if your changes don't appear.
+## Rename a published entry
 
-2. **[🖼️ Screenshot Gallery](docs/7-gallery.md)**
-   Visual guide to the CMS interface.
+Before changing a name or title, open the **published detail page** and copy the final part of its address. For `/members/anna-mueller/`, copy `anna-mueller`. This part is called the **slug**.
 
-3. **[Getting Started](1-getting-started.md)**
-   - How to access the CMS.
-   - Understanding the interface.
-   - Saving and publishing your changes.
+1. In the same edit, put the old slug in **URL slug** for a publication or course, or **URL slug and member ID** for a person. Keep an existing slug unchanged. Leave this field blank for a new record unless you need a specific address.
+2. Update the name or title. Keep a course in its original year and semester. Changing either changes the rest of its address.
+3. Save and test the old link after deployment. If the editor rejects the old slug or you need to retire an address, ask a maintainer for help before publishing.
 
-4. **[Managing Members](2-managing-members.md)**
-   - Adding new team members.
-   - Updating profiles, photos, and CVs.
-   - Managing alumni.
+## When something goes wrong
 
-3. **[Managing Publications](3-managing-publications.md)**
-   - Adding new publications.
-   - Updating publication details.
-   - Managing software packages.
+- **My change is missing or a check failed.** [Find the relevant check and fix the error](6-troubleshooting.md).
+- **I accidentally removed or changed content.** [Recover an earlier version](recovering-changes.md).
 
-4. **[Managing Teaching](4-managing-teaching.md)**
-   - Adding new semesters and courses.
-   - Uploading lecture notes and PDFs.
-
-5. **[Managing Static Pages](5-managing-pages.md)**
-   - Updating the Home page (hero section, cards).
-   - Updating Research areas.
-   - Updating Contact information.
-   - Managing Links.
-
-6. **[Managing Shortlinks](8-shortlinks.md)**
-   - Creating short, memorable URLs.
-   - Redirecting to external sites or long paths.
-
----
-
-## 🆘 Need Help?
-
-If you are unsure about something, always refer to these guides first. Each section explains every field in detail.
-
-If you encounter technical issues (e.g., the site is down, layout is broken), please contact the technical administrator.
+For local setup, tests and deployment, see the [developer instructions](../README.md).

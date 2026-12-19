@@ -10,23 +10,16 @@ description: "An overview of our courses, seminars, and lectures, organized by s
 {% assign current_year = site.time | date: "%Y" | plus: 0 %}
 {% assign current_month = site.time | date: "%m" | plus: 0 %}
 
-{% if current_month >= 4 and current_month <= 9 %}
-  {% assign current_semester_string = "Summer Term " | append: current_year %}
-{% else %}
-  {% if current_month >= 10 %}
-    {% assign next_year = current_year | plus: 1 %}
-    {% assign next_year_short = next_year | modulo: 100 %}
-    {% assign current_semester_string = "Winter Term " | append: current_year | append: "/" | append: next_year_short %}
-  {% else %}
-    {% assign prev_year = current_year | minus: 1 %}
-    {% assign current_year_short = current_year | modulo: 100 %}
-    {% assign current_semester_string = "Winter Term " | append: prev_year | append: "/" | append: current_year_short %}
-  {% endif %}
+{% assign current_semester = "Winter" %}
+{% if current_month < 4 %}
+  {% assign current_year = current_year | minus: 1 %}
+{% elsif current_month < 10 %}
+  {% assign current_semester = "Summer" %}
 {% endif %}
 
 <div class="teaching-by-semester-container">
-    {% assign previous_university = "" %}
-    {% assign sorted_years = site.data.teaching.courses | sort: "year" | reverse %}
+    <p>For current courses and registration, see <a href="https://www.uni-heidelberg.de/en/study/course-catalogues">Heidelberg University’s course catalogue</a>. The archive below lists selected courses by semester.</p>
+    {% assign sorted_years = site.data.teaching.courses | semester_archive %}
     {% assign previous_university = "" %}
 
     {% for year_data in sorted_years %}
@@ -44,34 +37,13 @@ description: "An overview of our courses, seminars, and lectures, organized by s
       {% endif %}
 
 
-      {% comment %} Sort semesters: Winter should come before Summer {% endcomment %}
-      {% assign empty_array = "" | split: "" %}
-      {% if year_data.semesters %}
-        {% assign winter_semesters = year_data.semesters | where: "semester", "Winter" | default: empty_array %}
-        {% assign summer_semesters = year_data.semesters | where: "semester", "Summer" | default: empty_array %}
-        {% assign other_semesters = year_data.semesters | where_exp: "item", "item.semester != 'Winter' and item.semester != 'Summer'" | default: empty_array %}
-      {% else %}
-        {% assign winter_semesters = empty_array %}
-        {% assign summer_semesters = empty_array %}
-        {% assign other_semesters = empty_array %}
-      {% endif %}
-
-      {% assign sorted_semesters = winter_semesters | concat: summer_semesters | concat: other_semesters %}
-
-      {% for semester in sorted_semesters %}
-        {% assign semester_title = semester.semester %}
-        {% if semester.semester == "Winter" %}
-           {% assign next_year_short = year_data.year | plus: 1 | modulo: 100 %}
-           {% if next_year_short < 10 %}
-             {% assign next_year_short = "0" | append: next_year_short %}
-           {% endif %}
-           {% assign semester_title = "Winter Semester " | append: year_data.year | append: "/" | append: next_year_short %}
-        {% elsif semester.semester == "Summer" %}
-           {% assign semester_title = "Summer Semester " | append: year_data.year %}
-        {% endif %}
+      {% for semester in year_data.semesters %}
+        {% assign semester_title = year_data.year | semester_title: semester.semester %}
+        {% assign semester_slug = year_data.year | semester_slug: semester.semester %}
 
         {% assign highlight_class = "" %}
-        {% if semester_title == current_semester_string %}
+        {% assign semester_year = year_data.year | plus: 0 %}
+        {% if semester.semester == current_semester and semester_year == current_year %}
           {% assign highlight_class = "highlight-current" %}
         {% endif %}
         <div class="semester-section {{ highlight_class | strip }}">
@@ -79,8 +51,7 @@ description: "An overview of our courses, seminars, and lectures, organized by s
           {% for course in semester.courses %}
             <div class="course-card position-relative">
               <h3 class="course-title">
-                {% assign course_slug = course.title | slugify: "latin" %}
-                {% assign semester_slug = semester_title | slugify: "latin" %}
+                {% assign course_slug = course | course_slug %}
                 <a href="{{ '/teaching/' | append: year_data.year | append: '/' | append: semester_slug | append: '/' | append: course_slug | append: '/' | relative_url }}" class="text-decoration-none text-dark stretched-link">{{ course.title | escape }}</a>
               </h3>
               {% if course.instructor %}

@@ -11,8 +11,8 @@ layout: default
         <div class="col-md-auto text-center text-md-start mb-3 mb-md-0">
           <div class="member-photo-wrapper">
             {% if page.photo %}
-            <img src="{{ page.photo | relative_url }}" alt="{{ page.title }}"
-              class="member-avatar-large shadow-lg rounded-circle" loading="lazy">
+            <img src="{{ page.photo | relative_url | escape }}" alt="{{ page.title | escape }}"
+              class="member-avatar-large shadow-lg rounded-circle" width="150" height="150" decoding="async">
             {% else %}
             <div
               class="member-avatar-placeholder-large shadow-lg d-flex align-items-center justify-content-center mx-auto mx-md-0">
@@ -61,46 +61,14 @@ layout: default
             <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Research Interests</h2>
             <div class="d-flex flex-wrap gap-2">
               {% for interest in page.research_interests %}
-              <span class="badge-custom badge-custom-light shadow-sm">{{ interest }}</span>
+              <span class="badge-custom badge-custom-light shadow-sm text-break">{{ interest | escape }}</span>
               {% endfor %}
             </div>
           </div>
           {% endif %}
 
-          <!-- Determine Content Match Names -->
-          {% assign match_names = "" | split: "" %}
-
-
-          <!-- 1. Add Inferred Surname -->
-          {% if page.title %}
-          {% assign name_parts = page.title | split: " " %}
-          {% assign inferred_surname = name_parts | last %}
-          {% assign match_names = match_names | push: inferred_surname %}
-          {% endif %}
-
-          <!-- 2. Add Aliases -->
-          {% if page.aliases %}
-          {% for alias in page.aliases %}
-          {% assign match_names = match_names | push: alias.name %}
-          {% endfor %}
-          {% endif %}
-
-          {% assign match_names = match_names | uniq %}
-
           <!-- Dynamic Software Packages -->
-          {% if match_names.size > 0 %}
-          {% assign matching_software = "" | split: "" %}
-          {% if site.data.publications and site.data.publications.software %}
-          {% for item in site.data.publications.software %}
-          {% for name in match_names %}
-          {% if item.author contains name %}
-          {% assign matching_software = matching_software | push: item %}
-          {% break %}
-          {% endif %}
-          {% endfor %}
-          {% endfor %}
-          {% endif %}
-
+          {% assign matching_software = page.related.software %}
           {% if matching_software.size > 0 %}
           <div class="mb-5">
             <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Software Packages</h2>
@@ -128,22 +96,9 @@ layout: default
             </div>
           </div>
           {% endif %}
-          {% endif %}
 
           <!-- Dynamic Publications -->
-          {% if match_names.size > 0 %}
-          {% assign matching_pubs = "" | split: "" %}
-          {% if site.data.publications and site.data.publications.publications %}
-          {% for pub in site.data.publications.publications %}
-          {% for name in match_names %}
-          {% if pub.authors contains name %}
-          {% assign matching_pubs = matching_pubs | push: pub %}
-          {% break %}
-          {% endif %}
-          {% endfor %}
-          {% endfor %}
-          {% endif %}
-
+          {% assign matching_pubs = page.related.publications %}
           {% if matching_pubs.size > 0 %}
           <div class="mb-5">
             <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Publications</h2>
@@ -157,13 +112,13 @@ layout: default
               {% for pub in sorted_matching_pubs %}
               <div class="list-group-item px-0 py-4 publication-item">
                 <h5 class="h5 fw-bold mb-2">
-                  <a href="{{ '/publications/' | relative_url }}{{ pub.title | slugify: 'latin' }}/"
-                    class="text-decoration-none text-dark">{{ pub.title }}</a>
+                  <a href="{{ '/publications/' | relative_url }}{{ pub | publication_slug }}/"
+                    class="text-decoration-none text-dark">{{ pub.title | escape }}</a>
                   {% if pub.year %}
                   <span class="text-muted ms-2 small">({{ pub.year }})</span>
                   {% endif %}
                 </h5>
-                <div class="text-secondary mb-1">{{ pub.authors | linkify_authors }}</div>
+                <div class="text-secondary mb-1">{{ pub.author_list | default: pub.authors | linkify_authors }}</div>
                 <div class="small text-muted"><em>{{ pub.journal_details }}</em></div>
               </div>
               {% endfor %}
@@ -171,72 +126,29 @@ layout: default
               {% for pub in matching_pubs_without_year %}
               <div class="list-group-item px-0 py-4 publication-item">
                 <h5 class="h5 fw-bold mb-2">
-                  <a href="{{ '/publications/' | relative_url }}{{ pub.title | slugify: 'latin' }}/"
-                    class="text-decoration-none text-dark">{{ pub.title }}</a>
+                  <a href="{{ '/publications/' | relative_url }}{{ pub | publication_slug }}/"
+                    class="text-decoration-none text-dark">{{ pub.title | escape }}</a>
                 </h5>
-                <div class="text-secondary mb-1">{{ pub.authors | linkify_authors }}</div>
+                <div class="text-secondary mb-1">{{ pub.author_list | default: pub.authors | linkify_authors }}</div>
                 <div class="small text-muted"><em>{{ pub.journal_details }}</em></div>
               </div>
               {% endfor %}
             </div>
           </div>
           {% endif %}
-          {% endif %}
 
-          <!-- Selected Publications (Manual) -->
           <!-- Dynamic Teaching -->
-          {% if match_names.size > 0 %}
-          {% assign has_teaching = false %}
-          {% for year_data in site.data.teaching.courses %}
-          {% for semester_data in year_data.semesters %}
-          {% assign course_matched = false %}
-          {% for course in semester_data.courses %}
-          {% for name in match_names %}
-          {% if course.instructor contains name %}
-          {% assign course_matched = true %}
-          {% break %}
-          {% endif %}
-          {% endfor %}
-          {% if course_matched %}
-          {% assign has_teaching = true %}
-          {% break %}
-          {% endif %}
-          {% endfor %}
-          {% endfor %}
-          {% if has_teaching %}{% break %}{% endif %}
-          {% endfor %}
-
-          {% if has_teaching %}
+          {% if page.related.courses.size > 0 %}
           <div class="mb-5">
             <h2 class="h3 fw-bold mb-4 text-dark border-bottom pb-2">Teaching</h2>
             <div class="list-group list-group-flush">
-              {% for year_data in site.data.teaching.courses %}
-              {% for semester_data in year_data.semesters %}
-              {% assign matching_courses = "" | split: "" %}
-              {% for course in semester_data.courses %}
-              {% for name in match_names %}
-              {% if course.instructor contains name %}
-              {% assign matching_courses = matching_courses | push: course %}
-              {% break %}
-              {% endif %}
-              {% endfor %}
-              {% endfor %}
-              {% for course in matching_courses %}
+              {% for course in page.related.courses %}
               <div class="list-group-item px-0 py-4 publication-item">
                 <h5 class="h5 fw-bold mb-2">
-                  {% assign year = year_data.year %}
-                  {% assign semester = semester_data.semester %}
-                  {% assign semester_title = semester %}
-                  {% if semester == "Winter" %}
-                  {% assign next_year = year | plus: 1 %}
-                  {% assign next_year_short = next_year | modulo: 100 %}
-                  {% if next_year_short < 10 %} {% assign next_year_short="0" | append: next_year_short %} {% endif %}
-                    {% assign semester_title="Winter Semester " | append: year | append: "/" | append: next_year_short
-                    %} {% elsif semester=="Summer" %} {% assign semester_title="Summer Semester " | append: year %} {%
-                    endif %} {% assign semester_slug=semester_title | slugify: "latin" %} <a
-                    href="{{ '/teaching/' | relative_url }}{{ year }}/{{ semester_slug }}/{{ course.title | slugify: 'latin' }}/"
-                    class="text-decoration-none text-dark">{{ course.title }}</a>
-                    <span class="text-muted ms-2 small">({{ semester_data.semester }} {{ year_data.year }})</span>
+                  {% assign term_slug = course.year | semester_slug: course.semester %}
+                  <a href="{{ '/teaching/' | relative_url }}{{ course.year }}/{{ term_slug }}/{{ course | course_slug }}/"
+                    class="text-decoration-none text-dark">{{ course.title | escape }}</a>
+                  <span class="text-muted ms-2 small">({{ course.semester }} {{ course.year }})</span>
                 </h5>
                 <div class="text-secondary mb-1">{{ course.course_type }}</div>
                 {% if course.description %}
@@ -245,11 +157,8 @@ layout: default
                 {% endif %}
               </div>
               {% endfor %}
-              {% endfor %}
-              {% endfor %}
             </div>
           </div>
-          {% endif %}
           {% endif %}
 
           {% if page.selected_publications %}
@@ -261,12 +170,12 @@ layout: default
                 <h5 class="h5 fw-bold mb-2">
                   {% if pub.link %}
                   <a href="{{ pub.link | sanitize_url | escape }}" target="_blank"
-                    rel="noopener noreferrer" class="text-decoration-none text-dark">{{ pub.title }}</a>
+                    rel="noopener noreferrer" class="text-decoration-none text-dark">{{ pub.title | escape }}</a>
                   {% else %}
-                  {{ pub.title }}
+                  {{ pub.title | escape }}
                   {% endif %}
                 </h5>
-                <div class="text-secondary mb-1">{{ pub.authors | linkify_authors }}</div>
+                <div class="text-secondary mb-1">{{ pub.author_list | default: pub.authors | linkify_authors }}</div>
                 <div class="small text-muted"><em>{{ pub.journal }}</em></div>
               </div>
               {% endfor %}
@@ -322,11 +231,11 @@ layout: default
 
               {% if page.orcid %}
               <div class="mb-3">
-                <a href="https://orcid.org/{{ page.orcid }}" target="_blank"
+                <a href="https://orcid.org/{{ page.orcid | escape }}" target="_blank"
                   rel="noopener noreferrer"
                   class="d-flex align-items-center text-decoration-none text-dark p-2 rounded hover-bg-light">
                   <div class="icon-box me-3 text-success"><i class="fab fa-orcid fa-lg"></i></div>
-                  <span class="text-break">{{ page.orcid }}</span>
+                  <span class="text-break">{{ page.orcid | escape }}</span>
                 </a>
               </div>
               {% endif %}
@@ -391,7 +300,6 @@ layout: default
                 {% endfor %}
               </div>
               {% elsif page.cv %}
-              {# Backward compatibility #}
               <a href="{{ page.cv | relative_url }}"
                 class="btn-custom btn-custom-primary w-100 mb-3 justify-content-center" target="_blank" rel="noopener noreferrer">
                 <i class="fas fa-file-pdf me-2"></i> Download CV
@@ -416,10 +324,10 @@ layout: default
                 {% assign icon_class = "fas fa-link" %}
                 {% endif %}
                 {% endunless %}
-                <a href="{{ link.url | escape }}"
+                <a href="{{ link.url | sanitize_url | escape }}"
                   class="btn-custom btn-custom-outline w-100 justify-content-start border-0" target="_blank"
                   rel="noopener noreferrer">
-                  <i class="{{ icon_class }} me-2 text-secondary"></i> {{ link.text }}
+                  <i class="{{ icon_class | escape }} me-2 text-secondary"></i> {{ link.text | default: link.url | escape }}
                 </a>
                 {% endfor %}
               </div>
@@ -457,7 +365,7 @@ layout: default
   </div>
 </div>
 
-<script type="application/ld+json">
+{% capture profile_json %}
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -466,18 +374,21 @@ layout: default
     "@type": "Person",
     "@id": {{ page.url | append: '#person' | absolute_url | jsonify }},
     "name": {{ page.title | jsonify }},
-    "jobTitle": {{ page.role | jsonify }},
-    "description": {{ page.description | strip_html | strip_newlines | jsonify }},
+    {% if page.membership_status == 'Current' and page.role %}"jobTitle": {{ page.role | jsonify }},{% endif %}
+    {% if page.profile_urls != empty %}"sameAs": {{ page.profile_urls | jsonify }},{% endif %}
     {% if page.photo %}"image": {{ page.photo | absolute_url | jsonify }},{% endif %}
+    {% if page.membership_status == 'Current' %}
     "worksFor": {
       "@type": "EducationalOrganization",
       "@id": "{{ site.url }}{{ site.baseurl }}/#organization",
       "name": {{ site.title | jsonify }}
-    }{% if page.links %},
-    "sameAs": [
-      {% assign profile_links = page.links | where_exp: 'link', 'link.url != nil and link.url != empty' %}
-      {% for link in profile_links %}{{ link.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}
-    ]{% endif %}
+    },
+    {% endif %}
+    {% if page.affiliation != empty %}
+    "affiliation": { "@type": "Organization", "name": {{ page.affiliation | jsonify }} },
+    {% endif %}
+    "description": {{ page.description | strip_html | strip_newlines | jsonify }}
   }
 }
-</script>
+{% endcapture %}
+<script type="application/ld+json">{{ profile_json | replace: '<', '\u003c' }}</script>

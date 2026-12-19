@@ -1,26 +1,17 @@
-# 8. Managing Shortlinks
+# Managing shortlinks
 
-The **Shortlinks** section allows you to create easy-to-remember URLs that automatically redirect to other pages (either on this website or external websites).
+A shortlink gives readers a stable address that sends them to a page or document. For example, a shortlink named `seminar-notes` would create `https://arith-geom.github.io/ag-comp-arith-geom/seminar-notes/`.
 
-## 🔗 When to use Shortlinks?
+## Add a redirect
 
-*   **Sharing a paper**: Instead of creating a long link like `yoursite.com/publications/complex-title-of-paper-2024`, you can create `yoursite.com/paper2024`.
-*   **Redirecting old pages**: If you change a URL, you can create a shortlink from the old address to the new one so links don't break.
-*   **External links**: You can create `yoursite.com/zoom` that redirects to your Zoom meeting room.
+1. Open **Shortlinks** in Pages CMS. In the **Redirects** list, add an item.
+2. In **Short Slug**, enter one unused name, such as `seminar-notes`. Lowercase letters, numbers and hyphens work well. Leave out slashes, spaces and the website address. Avoid existing pages such as `members` or `teaching`.
+3. Set **Target URL** to the final destination. For a page on this site, use a path such as `/teaching/` and leave out the project prefix `/ag-comp-arith-geom`. For another site, enter the complete address, such as `https://www.uni-heidelberg.de/en`.
+4. Use **Editor Note** if you need to explain where the link is used. The redirect page omits this note, but the public repository stores it. Keep confidential information, access codes and private invitations out of every field.
+5. Save the form. After [deployment](6-troubleshooting.md), open the full shortlink in a new tab and check that it reaches the intended destination.
 
-## 📝 How to Create a Shortlink
+## Change a destination
 
-1.  Open the **Shortlinks** collection in the sidebar.
-2.  Click **"New Shortlinks"** (or similar button).
-3.  **Short Slug**: Enter the short part of the URL you want.
-    *   *Example*: `test` (this will create `yoursite.com/test`)
-    *   *Note*: Do not include the domain name or slashes.
-4.  **Target URL**: Enter where the user should go.
-    *   *Internal*: `/publications/`
-    *   *External*: `https://google.com`
-5.  **Internal Note**: (Optional) Add a note for yourself about what this link is for.
-6.  **Save** and **Publish**.
+When a document moves, edit the existing **Target URL** and keep the **Short Slug** unchanged. Anyone using the printed or bookmarked address will still reach the document. Point directly to the final page to avoid redirect loops.
 
-## ⚠️ Important Note
-
-The redirect happens immediately when the user visits the page. They will barely notice the intermediate page.
+[Editor guide](README.md) · [Recovering changes](recovering-changes.md)

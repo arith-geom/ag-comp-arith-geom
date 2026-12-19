@@ -47,57 +47,29 @@ scripts:
 
     {% assign sorted_pubs = pubs_with_year | sort: "year" | reverse %}
 
-    {% for pub in sorted_pubs %}
-      <div class="publication-card">
+    {% assign ordered_pubs = sorted_pubs | concat: pubs_without_year %}
+    {% for pub in ordered_pubs %}
+      {% assign pub_slug = pub | publication_slug %}
+      <div class="publication-card"
+           {% if pub.doi %}data-doi="{{ pub.doi | escape }}"{% endif %}
+           {% if pub.isbn %}data-isbn="{{ pub.isbn | escape }}"{% endif %}
+           {% if pub.mr_number %}data-mr="{{ pub.mr_number | escape }}"{% endif %}>
         <div class="publication-main">
           <div class="publication-title">
-            <a href="/publications/{{ pub.title | slugify: 'latin' }}/" class="text-decoration-none text-dark">{{ pub.title | escape }}</a>
+            <a href="{{ '/publications/' | append: pub_slug | append: '/' | relative_url }}" class="text-decoration-none text-dark">{{ pub.title | escape }}</a>
             {% if pub.year %}
               <span class="text-muted ms-2 small">({{ pub.year | escape }})</span>
             {% endif %}
           </div>
           <div class="publication-details">
-            {{ pub.journal_details | escape }}
+            {{ pub.journal_details | default: pub.journal_name | escape }}
           </div>
           <div class="publication-authors">
-            {{ pub.authors | escape }}
-          </div>
-
-        </div>
-        <div class="publication-sidebar">
-          {% if pub.status %}
-            <span class="publication-status text-decoration-none badge-custom badge-custom-{{ pub.status | slugify: 'latin' }}">
-              <i class="fas {% case pub.status %}{% when 'Journal Article' %}fa-newspaper{% when 'Book' %}fa-book{% when 'Submitted' %}fa-file-import{% when 'Preprint' %}fa-file-alt{% else %}fa-file{% endcase %}"></i> {{ pub.status | escape }}
-            </span>
-          {% endif %}
-          {% if pub.mr_number and pub.mr_number != "" %}
-          <a href="https://mathscinet.ams.org/mathscinet/article?mr={{ pub.mr_number | remove: 'MR' | escape }}" target="_blank" rel="noopener noreferrer" class="btn-custom btn-custom-outline btn-custom-sm">
-            {{ pub.mr_number | escape }}
-          </a>
-          {% endif %}
-          {% if pub.type == "Article" %}
-            <span class="badge-custom badge-custom-danger">
-              <i class="fas fa-file-pdf"></i> Article
-            </span>
-          {% endif %}
-        </div>
-      </div>
-    {% endfor %}
-
-    {% for pub in pubs_without_year %}
-      <div class="publication-card">
-        <div class="publication-main">
-          <div class="publication-title">
-            <a href="/publications/{{ pub.title | slugify: 'latin' }}/" class="text-decoration-none text-dark">{{ pub.title | escape }}</a>
-            {% if pub.year %}
-              <span class="text-muted ms-2 small">({{ pub.year | escape }})</span>
+            {% if pub.author_list and pub.author_list != empty %}
+              {{ pub.author_list | map: 'name' | join: ', ' | escape }}
+            {% else %}
+              {{ pub.authors | escape }}
             {% endif %}
-          </div>
-          <div class="publication-details">
-            {{ pub.journal_details | escape }}
-          </div>
-          <div class="publication-authors">
-            {{ pub.authors | escape }}
           </div>
 
         </div>
@@ -165,7 +137,7 @@ scripts:
   {% endif %}
 </div>
 
-<script type="application/ld+json">
+{% capture collection_json %}
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -174,8 +146,8 @@ scripts:
     "@type": "ItemList",
     "numberOfItems": {{ site.data.publications.publications.size }},
     "itemListElement": [
-    {% for pub in site.data.publications.publications %}
-    {% assign pub_slug = pub.title | slugify: 'latin' %}
+    {% for pub in ordered_pubs %}
+    {% assign pub_slug = pub | publication_slug %}
     {
       "@type": "ListItem",
       "position": {{ forloop.index }},
@@ -186,4 +158,5 @@ scripts:
     ]
   }
 }
-</script>
+{% endcapture %}
+<script type="application/ld+json">{{ collection_json | replace: '<', '\u003c' }}</script>

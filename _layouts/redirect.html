@@ -3,15 +3,15 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     {% assign redirect_url = page.target %}
-    {% unless page.target contains '://' %}
+    {% assign first_character = page.target | slice: 0 %}
+    {% if first_character == '/' %}
     {% assign redirect_url = page.target | relative_url %}
-    {% endunless %}
+    {% endif %}
     <meta http-equiv="refresh" content="0; url={{ redirect_url | escape }}">
-    <title>{{ page.title | escape }}</title>
-    <script type="text/javascript">
-        window.location.replace({{ redirect_url | jsonify }});
-    </script>
+    <title>Redirecting…</title>
 </head>
 
 <body>

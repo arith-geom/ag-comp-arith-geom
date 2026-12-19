@@ -1,55 +1,32 @@
-# 1. Getting Started
+# Getting started with Pages CMS
 
-This section explains how to access the website management interface and the basics of how it works.
+A save to the website’s `main` branch starts publication automatically. Prepare your text, links and files before saving. Anyone can read files and their history in the [public repository](https://github.com/arith-geom/ag-comp-arith-geom), including content that never appears on the website.
 
-## 🔑 How to Log In
+## Open the editor
 
-1.  Go to **[https://pagescms.org](https://pagescms.org)**.
-2.  Click **"Sign in with GitHub"**.
-3.  Select the repository for the website (e.g., `arith-geom/ag-comp-arith-geom`).
-**You must be added to the Github repository as a collaborator to be able to log in.**
+1. Open [Pages CMS](https://app.pagescms.org/) and sign in with the account that has access to the site. If an administrator emailed you an invitation, follow its sign-in instructions.
+2. Select **arith-geom/ag-comp-arith-geom**. Check which branch you’re editing. Only changes that reach **main** go live.
+3. If the site is missing or you cannot edit it, check that you signed in with the invited email address. Ask the site administrator to check your access if needed.
 
-Once logged in, you will see the **Dashboard**.
+**For managers** — Open the project, select **Collaborators** and choose **Invite collaborator**. See the [Pages CMS invitation guide](https://pagescms.org/docs/guides/collaborators/) for access requirements.
 
-## 👥 Managing Users (Inviting Members)
+## Make your first change
 
-If you are an administrator, you can invite other people to edit the website without them needing a GitHub account.
+For example, to correct a typo in a member’s biography, open **Members**, expand the person’s section and select their existing entry. Change only the affected text. Check the spelling and links, then **Save**.
 
-1.  Log in to the **Pages CMS Dashboard**.
-2.  Click on the **Settings** icon (usually a gear ⚙️) in the sidebar.
-3.  Go to the **"Collaborators"** or **"Users"** section.
-4.  Click **"Invite"** or **"Add Member"**.
-5.  Enter their **email address**. They will receive an email with a link to log in.
+Each sidebar item opens a form for an entire section of the site. To add a paper, course or person, add an item inside the relevant list. To change an existing entry, edit it in place.
 
+- [Members](2-managing-members.md), [Publications](3-managing-publications.md) and [Teaching](4-managing-teaching.md) contain lists of entries.
+- [Home Page, Research Page, Links Page and Contact Page](5-managing-pages.md) control individual pages.
+- [German Pages](5-managing-pages.md#german-pages) holds the German headings and introductions. Edit shared records such as papers only once.
+- [Shortlinks](8-shortlinks.md) contains the list of redirects.
 
-## 🖥️ The Interface
+Before adding an attachment, check the [file requirements](uploading-files.md). Only upload material cleared for public release.
 
-On the left sidebar, you will see a list of **Collections**. These are the different types of content you can edit:
+## Confirm publication
 
-*   **Home Page**: The main landing page.
-*   **Research Page**: Research areas and descriptions.
-*   **Publications**: List of papers, books, and software.
-*   **Teaching**: Courses, seminars, and lecture notes.
-*   **Members**: Profiles of current and former group members.
-*   **Links Page**: Useful links for students and researchers.
-*   **Contact Page**: Address, phone numbers, and email info.
+1. Allow a few minutes for GitHub to check and build the site. You can follow the [deployment runs](https://github.com/arith-geom/ag-comp-arith-geom/actions/workflows/pages.yml). Match the change and time to your save.
+2. After deployment, open the [live website](https://arith-geom.github.io/ag-comp-arith-geom/) and refresh the page. For a member, publication or course, check both the list and the detail page.
+3. Follow any new links and open any uploaded files. If something is missing, [check the deployment status](6-troubleshooting.md). If you saved an unintended edit, [recover the previous content](recovering-changes.md).
 
-## 💾 Saving and Publishing
-
-When you make changes, they are not immediately visible to the public. You must **Save** and then **Publish** them.
-
-1.  **Make your changes**: Edit text, upload images, etc.
-2.  **Save**: Click the **"Save"** button (usually at the top right). This saves your changes as a "Draft" or "Commit".
-3.  **Wait**: It may take a few minutes for the website to rebuild and show your changes live.
-
-> **💡 Tip:** Always double-check your spelling and links before saving!
-
-## 🖼️ Uploading Images and Files
-
-*   When you see a field for an **Image** or **File**, you can click to upload a file from your computer.
-*   The system will automatically put it in the correct folder.
-*   **Important:** Try to use descriptive filenames (e.g., `max-mustermann-photo.jpg` instead of `IMG_1234.jpg`).
-
----
-
-[Next: Managing Members →](2-managing-members.md)
+[Editor guide](README.md) · [Screenshot gallery](https://arith-geom.github.io/ag-comp-arith-geom/docs/cms-gallery/)

@@ -74,6 +74,7 @@
   .contact-item {
     display: flex;
     align-items: flex-start;
+    overflow-wrap: anywhere;
   }
 
   .contact-icon {

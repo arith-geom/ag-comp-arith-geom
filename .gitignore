@@ -5,7 +5,7 @@ _site/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
-vendor/
+/vendor/
 .bundle/
 assets/search-data.json
 

@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="page-article tex2jax_process">
+  {% unless page.section == "home" %}
+    <header class="publication-page-heading">
+      <h1>{{ page.title | escape }}</h1>
+      <p>{{ page.description | escape }}</p>
+    </header>
+  {% endunless %}
+  {{ content }}
+</article>

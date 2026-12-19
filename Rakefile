@@ -7,6 +7,7 @@ python = ENV.fetch("PYTHON", File.executable?(".venv/bin/python") ? ".venv/bin/p
 desc "Validate CMS data and uploaded assets"
 task :validate do
   sh "#{python} scripts/validate.py"
+  sh "#{python} scripts/check_cms_schema.py"
 end
 
 namespace :lint do
@@ -35,8 +36,8 @@ end
 
 desc "Run unit tests for custom validators and Jekyll plugins"
 task :test do
-  sh "#{python} scripts/test_validate.py"
-  sh "bundle exec ruby scripts/test_plugins.rb"
+  Dir["scripts/test_*.py"].sort.each { |path| sh python, path }
+  Dir["scripts/test_*.rb"].sort.each { |path| sh "bundle", "exec", "ruby", path }
 end
 
 desc "Check generated HTML and internal links"
@@ -44,14 +45,13 @@ task site: :build do
   sh "bundle exec htmlproofer ./_site --disable-external --allow-hash-href " \
      "--swap-urls '/ag-comp-arith-geom/:/' --no-check-internal-hash --no-enforce-https"
   sh "#{python} scripts/check_generated_site.py"
+  sh "#{python} scripts/check_docs.py"
   sh "#{python} scripts/check_external_resources.py"
   sh "#{python} scripts/check_seo.py"
   sh "#{python} scripts/check_performance.py"
 end
 
 desc "Run all repository checks"
-task check: [:validate, "lint:yaml", "lint:styles", :test, :site, "audit:assets"] do
-  sh "npm run audit"
-end
+task check: [:validate, "lint:yaml", "lint:styles", :test, :site, "audit:assets"]
 
 task default: :check

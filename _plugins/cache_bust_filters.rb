@@ -1,45 +1,55 @@
 # frozen_string_literal: true
 
-# Simple cache-busting filters for assets
-# Usage in Liquid: {{ '/assets/css/main.css' | relative_url | bust_css_cache }}
+require "digest/sha2"
 
 module Jekyll
   module CacheBustFilters
-    # Append a version query param based on file mtime
+    MAIN_CSS = "/assets/css/main.css"
+    CSS_TOKEN = "__JEKYLL_MAIN_CSS_DIGEST__"
+
     def bust_file_cache(input)
-      append_version_query(input)
+      return input if input.to_s.empty?
+
+      site = @context.registers[:site]
+      url, fragment, anchor = input.to_s.partition("#")
+      path, _, query = url.partition("?")
+      return input if query.match?(/(?:\A|&)v=/)
+
+      base = site.config["baseurl"].to_s.delete_suffix("/")
+      path = path.delete_prefix(base) if path.start_with?("#{base}/")
+      path = "/#{path}" unless path.start_with?("/")
+      version = site.filter_cache[:asset_versions][path]
+      return input unless version
+
+      "#{url}#{url.include?('?') ? '&' : '?'}v=#{version}#{fragment}#{anchor}"
     end
+    alias bust_css_cache bust_file_cache
+  end
+end
 
-    # Alias for CSS assets (same logic)
-    def bust_css_cache(input)
-      append_version_query(input)
-    end
+# Hash requested static assets once per render, including during watched rebuilds.
+Jekyll::Hooks.register :site, :pre_render do |site|
+  files = site.static_files.to_h { |file| [file.url, file.path] }
+  versions = Hash.new do |cache, path|
+    cache[path] = Digest::SHA256.file(files[path]).hexdigest[0, 16] if files.key?(path)
+  end
+  css = Jekyll::CacheBustFilters::MAIN_CSS
+  versions[css] = Jekyll::CacheBustFilters::CSS_TOKEN if site.pages.any? { |page| page.url == css }
+  site.filter_cache[:asset_versions] = versions
+end
 
-    private
+# Jekyll can render HTML before compiling Sass. Resolve the token only once
+# the final CSS is available, without depending on an earlier _site build.
+Jekyll::Hooks.register :site, :post_render do |site|
+  css = site.pages.find { |page| page.url == Jekyll::CacheBustFilters::MAIN_CSS }
+  next unless css&.output
 
-    def append_version_query(input)
-      return input if input.to_s.strip.empty?
+  version = Digest::SHA256.hexdigest(css.output)[0, 16]
+  site.each_site_file do |file|
+    next unless file.respond_to?(:output_ext) && file.output_ext == ".html"
 
-      begin
-        site = @context.registers[:site]
-        src = input.to_s
-        # Normalize the path on disk (strip any site.baseurl)
-        baseurl = site.config['baseurl'].to_s
-        src_path = src.start_with?(baseurl) ? src.sub(baseurl, '') : src
-        src_path = src_path.sub(%r{^/}, '')
-        file_path = File.join(site.source, src_path)
-
-        if File.file?(file_path)
-          mtime = File.mtime(file_path).to_i
-          separator = src.include?('?') ? '&' : '?'
-          return "#{src}#{separator}v=#{mtime}"
-        end
-      rescue StandardError
-        # fall through to return original src
-      end
-
-      input
-    end
+    token = "v=#{Jekyll::CacheBustFilters::CSS_TOKEN}"
+    file.output = file.output.gsub(token, "v=#{version}") if file.output&.include?(token)
   end
 end
 

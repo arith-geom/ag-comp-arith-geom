@@ -1,0 +1,33 @@
+<div class="teaching-by-semester-container">
+  <p>Aktuelle Lehrveranstaltungen und Hinweise zur Anmeldung finden Sie im <a href="https://www.uni-heidelberg.de/de/studium/vorlesungsverzeichnisse">Vorlesungsverzeichnis der Universität Heidelberg</a>. Das Archiv zeigt ausgewählte Veranstaltungen nach Semester.</p>
+  {% assign years = site.data.teaching.courses | semester_archive %}
+  {% for year in years %}
+    {% for term in year.semesters %}
+      {% if term.courses.size > 0 %}
+        {% assign semester = year.year | semester_slug: term.semester %}
+        <section class="semester-section">
+          <h2 class="semester-title">
+            {% if term.semester == "Winter" %}
+              Wintersemester {{ year.year }}/{{ year.year | plus: 1 | slice: -2, 2 }}
+            {% else %}
+              Sommersemester {{ year.year }}
+            {% endif %}
+            {% if year.university %} · {{ year.university | escape }}{% endif %}
+          </h2>
+          {% for course in term.courses %}
+            {% assign slug = course | course_slug %}
+            <div class="course-card position-relative">
+              <h3 class="course-title">
+                <a class="text-decoration-none text-dark stretched-link" hreflang="en"
+                   href="{{ '/teaching/' | append: year.year | append: '/' | append: semester | append: '/' | append: slug | append: '/' | relative_url }}">{{ course.title | escape }}</a>
+              </h3>
+              {% if course.instructor %}
+                <p class="course-instructor"><i class="fas fa-user-tie" aria-hidden="true"></i> {{ course.instructor | escape }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+</div>

@@ -149,7 +149,7 @@ courses:
             pdfs:
               - label: the seminar program
                 file: /assets/img/fileadmin/groups/arithgeo/SeminarProgramSummer2024.pdf
-              - label: Here
+              - label: Preliminary meeting notes
                 file: /assets/img/fileadmin/groups/arithgeo/VorbesprechungNotes_240122_165909.pdf
             body: >-
               ## Seminar on Representation theory of finite groups (Summer
@@ -199,7 +199,7 @@ courses:
             pdfs:
               - label: announcement
                 file: /assets/img/fileadmin/groups/arithgeo/annquad__2_.pdf
-              - label: here
+              - label: Seminar rubric
                 file: /assets/img/fileadmin/groups/arithgeo/quad_form.pdf
               - label: Handout
                 file: /assets/img/fileadmin/groups/arithgeo/document_2_.pdf
@@ -236,7 +236,7 @@ courses:
             pdfs:
               - label: Announcement
                 file: /assets/img/fileadmin/groups/arithgeo/Announcement.pdf
-              - label: here
+              - label: Talk descriptions
                 file: /assets/img/fileadmin/groups/arithgeo/p_adic_psem.pdf
             body: >-
               ## Proseminar on p-adic numbers
@@ -293,7 +293,7 @@ courses:
             pdfs:
               - label: Announcement
                 file: /assets/img/fileadmin/groups/arithgeo/Announcement-1.pdf
-              - label: here
+              - label: Talk descriptions
                 file: /assets/img/fileadmin/groups/arithgeo/AffineAlgGrpSem.pdf
             body: >-
               ## Seminar on Affine Algebraic Groups(Winter Semester 2022/23)
@@ -346,33 +346,33 @@ courses:
             instructor: Dr. Banwait, C. V. Sriram
             course_type: Seminar
             pdfs:
-              - label: click here
+              - label: Announcement
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/announcement-crypto.pdf
-              - label: click here
+              - label: Seminar program
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/program-crypto.pdf
-              - label: click here
+              - label: Preliminary meeting slides
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/seminar_prime_numbers.pdf
-              - label: click here
+              - label: Handout Stock
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_stock.pdf
-              - label: click here
+              - label: Handout Höcht
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_hoecht.pdf
-              - label: click here
+              - label: Handout Nazari
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_nazari.pdf
-              - label: click here
+              - label: Handout Behr
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_behr.pdf
-              - label: click here
+              - label: Handout Mandour
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_mandour.pdf
-              - label: click here
+              - label: Handout Zahlen
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_zahlen.pdf
-              - label: click here
+              - label: Handout Sriram
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_sriram.pdf
-              - label: click here
+              - label: Handout Eichberg
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_eichberg.pdf
-              - label: click here
+              - label: Handout Yilmaz
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_yilmaz.pdf
-              - label: click here
+              - label: Handout Scheerer
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_scheerer.pdf
-              - label: click here
+              - label: Handout Banwait
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_banwait.pdf
             body: >-
               ## Prime numbers and cryptography (Proseminar/Seminar SS 2022)
@@ -396,7 +396,7 @@ courses:
               here](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/announcement-crypto.pdf)
 
 
-              **Program**: [click here](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/program-crypto.pdf)
+              **Program**: [Seminar program](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/program-crypto.pdf)
 
 
               **Vorbesprechung slides**: [click
@@ -444,7 +444,7 @@ courses:
               here](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_nazari.pdf) |
 
               | The Theorem of Agrawal-Kayal-Saxena I | Carola Behr | 12.4.2022
-              | 09:15 | [click here](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_behr.pdf) |
+              | 09:15 | [Handout Behr](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_behr.pdf) |
 
               | The Theorem of Agrawal-Kayal-Saxena II | Saif Mandour |
               12.4.2022 | 11:00 | [click
@@ -459,10 +459,10 @@ courses:
               here](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_sriram.pdf) |
 
               | Brief overview of elliptic curves | Marcel Eichberg | 13.4.2022
-              | 09:15 | [click here](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_eichberg.pdf) |
+              | 09:15 | [Handout Eichberg](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_eichberg.pdf) |
 
               | Public-key cryptography | Akin Yilmaz | 13.4.2022 | 11:00 |
-              [click here](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_yilmaz.pdf) |
+              [Handout Yilmaz](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_yilmaz.pdf) |
 
               | Lenstra's elliptic curve method and elliptic curve primality
               proving | Mona Scheerer | 14.4.2022 | 09:15 | [click
@@ -470,7 +470,7 @@ courses:
 
               | Post-quantum cryptography, and the Supersingular Isogeny
               Diffie-Hellman protocol | B. S. Banwait | 14.4.2022 | 11:00 |
-              [click here](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_banwait.pdf) |
+              [Handout Banwait](/assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/handout_banwait.pdf) |
   - year: 2021
     semesters:
       - semester: Winter
@@ -572,6 +572,7 @@ courses:
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Judith_Ludwig/Derivierte_Kategorien/Programm_Derivierte_Kategorien.pdf
               - label: Tipps für gute Seminarvorträge
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Judith_Ludwig/Elliptische_Kurven/Tipps.pdf
+            language: de
             body: >-
               ## Seminar Derivierte Kategorien und Algebraische Geometrie (SoSe
               2021)
@@ -653,8 +654,7 @@ courses:
               University Press, 2006.
 
               *   \[M\] Morel, Sophie, _Homological Algebra,_ Lecture notes,
-              2019. [Link](http://perso.ens-lyon.fr/sophie.morel/notes540.pdf
-              "Opens internal link in current window").
+              2019. [Lecture notes](https://morel.perso.math.cnrs.fr/notes540.pdf).
           - title: Vorlesung Algebraische Geometrie 2
             instructor: Prof. Dr. Böckle, Chilla, Quast
             course_type: Lecture
@@ -670,6 +670,7 @@ courses:
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Judith_Ludwig/Elliptische_Kurven/Programm_Elliptische_Kurven.pdf
               - label: Tipps für gute Seminarvorträge
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Judith_Ludwig/Elliptische_Kurven/Tipps.pdf
+            language: de
             body: >-
               ## Seminar Elliptische Kurven (WS 2020/21)
 
@@ -775,39 +776,6 @@ courses:
           - title: Vorlesung Algebraische Geometrie 1
             instructor: Prof. Dr. Böckle, Chilla, Quast
             course_type: Lecture
-            body: >-
-              # AG Computational Arithmetic Geometry
-
-
-              ### [Prof. Dr. Gebhard
-              Böckle](/members/prof-dr-gebhard-bockle/ "Opens internal link
-              in current window")
-
-
-              This is the website of the research group "computational
-              arithmetic geometry" at the Interdisciplinary Center for
-              Scientific Computing (IWR) in
-              [Heidelberg](http://www.heidelberg.de/ "Opens external link in new
-              window").
-
-
-              Within algebraic number theory and arithmetic geometry, the focus
-              of the research group is on Galois representations, their
-              relations to modular forms and elliptic curves, their deformation
-              theory etc., as well as on some aspects of function field
-              arithmetic such as L-functions and Drinfeld modular forms.
-
-
-              To tackle problems in the themes described above, we apply a broad
-              range of methods. On one hand we pursue these questions by purely
-              theoretical methods. On the other, we use computer algebra to
-              carry out experiments that help us gather examples for the theory
-              or to solve particular questions that arise from the theory. Some
-              members of our group have also developed routines on top of
-              existing computer algebra packages. A more detailed survey of our
-              activities can be found [here](/research/ "Opens internal link in
-              current window") and in the [publications](/publications/ "Opens
-              internal link in current window") of our members.
       - semester: Summer
         courses:
           - title: Vorlesung Adische Räume II
@@ -816,6 +784,7 @@ courses:
             pdfs:
               - label: Adic spaces
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Judith_Ludwig/Skripte/WedhornAdicSpaces.pdf
+            language: de
             body: >-
               ## Vorlesung Adische Räume II (Sommersemester 2020)
 
@@ -910,6 +879,7 @@ courses:
           - title: Vorlesung Algebra 2
             instructor: Prof. Dr. Böckle, Quast
             course_type: Lecture
+            language: de
             body: |-
               # Algebra 2
 
@@ -946,6 +916,7 @@ courses:
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Julian_Quast/Seminar_Affine_Algebraische_Gruppen_Aushang.pdf
               - label: Programm
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Julian_Quast/Seminar_Affine_Algebraische_Gruppen__Programm.pdf
+            language: de
             body: >-
               ## Seminar "Affine algebraische Gruppen" (WS 2019/20)
 
@@ -1053,6 +1024,7 @@ courses:
             pdfs:
               - label: Vorlesungsankündigung
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/Vorlesungsankuendigung-MumfordTate.pdf
+            language: de
             body: >-
               ## Vorlesung "Kompatible Systeme von Galoisdarstellungen" (SS
               2018)
@@ -1117,6 +1089,7 @@ courses:
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Julian_Quast/Proseminar_Bilinearformen_und_Klassische_Gruppen_Aushang.pdf
               - label: Programm
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Julian_Quast/Proseminar_Bilinearformen_und_klassische_Gruppen__Programm.pdf
+            language: de
             body: >-
               ## Proseminar "Bilinearformen und Klassische Gruppen" (SS 2019)
 
@@ -1216,7 +1189,7 @@ courses:
             course_type: Lecture
             description: dasdas
             pdfs:
-              - label: hier
+              - label: Ankündigung
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Judith_Ludwig/Ankuendigung_p-divisible_groups.pdf
               - label: Übungen April
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Judith_Ludwig/Blatt1.pdf
@@ -1224,6 +1197,7 @@ courses:
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Judith_Ludwig/Blatt2.pdf
               - label: Übungen Juni
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Judith_Ludwig/Blatt3.pdf
+            language: de
             body: >-
               ## Vorlesung: p-divisible Gruppen
 
@@ -1282,8 +1256,8 @@ courses:
               p-divisible groups_
 
               *   Schoof, R.: [Introduction to finite group
-              schemes](https://math.dartmouth.edu/~jvoight/notes/274-Schoof.pdf
-              "Opens internal link in current window") (notes by J.Voight)
+              schemes](https://jvoight.github.io/notes/274-Schoof.pdf)
+              (notes by J. Voight)
 
               *   Tate, J.: _p_\-divisible groups
 
@@ -1322,6 +1296,7 @@ courses:
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Julian_Quast/ft2_blatt11.pdf
               - label: Übungsblatt 12
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Julian_Quast/ft2_blatt12.pdf
+            language: de
             body: >-
               ## Vorlesung "Funktionentheorie 2" (WS 2018/19)
 
@@ -1447,6 +1422,7 @@ courses:
           - title: Galoiskohomologie und Galoisdarstellungen
             instructor: Prof. Dr. Böckle
             course_type: Lecture
+            language: de
             body: >-
               ## Vorlesung "Galoiskohomologie und Galoisdarstellungen" (WS
               2018/2019)
@@ -1512,10 +1488,11 @@ courses:
             instructor: Dr. Maurischat
             course_type: Seminar
             pdfs:
-              - label: hier
+              - label: Ankündigung
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/ws18-sem-algo-alg-ankuendigung.pdf
               - label: Programm
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/ws18-sem-algo-alg-programm.pdf
+            language: de
             body: >-
               **Seminar** **"Algorithmische Algebra"** im Wintersemester 2018/19
 
@@ -1585,6 +1562,7 @@ courses:
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/AZT2-Blatt10.pdf
               - label: Übungsblatt 12
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Gebhard_Boeckle/AZT2-Blatt12.pdf
+            language: de
             body: >-
               ## Vorlesung "Algebraische Zahlentheorie 2" (SS 2018)
 
@@ -1696,6 +1674,7 @@ courses:
             pdfs:
               - label: PDF
                 file: /assets/migrated/Gouvea-2001-Deformations_of_Galois_representations.pdf
+            language: de
             body: "## Vorlesung \"Galois representations and their deformations\" (SS 2018)
 
 
@@ -1745,6 +1724,7 @@ courses:
             pdfs:
               - label: Seminar program
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Hauptseminare/oberseminar-ss2018.pdf
+            language: de
             body: >-
               **Hauptseminar "Arithmetik von Zahl- und Funktionenkörpern" (SS
               2018)**
@@ -1763,10 +1743,11 @@ courses:
             instructor: Prof. Dr. Böckle, Fischer
             course_type: Seminar
             pdfs:
-              - label: hier
+              - label: Seminarinformationen
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/ws17_sem_gp-coh_INFO.pdf
               - label: Programm
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/SS18_LT_Programm.pdf
+            language: de
             body: >-
               **Seminar** **"Lubin-Tate Theorie"** im Sommersemester 2018
 
@@ -1819,6 +1800,7 @@ courses:
           - title: Algebraische Zahlentheorie 1
             instructor: Prof. Dr. Böckle, Dr. Guiraud
             course_type: Lecture
+            language: de
             body: >-
               ## Vorlesung "Algebraische Zahlentheorie 1" (WS 2017/18)
 
@@ -1896,6 +1878,7 @@ courses:
             pdfs:
               - label: Seminar program
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/David_Guiraud/oberseminar.pdf
+            language: de
             body: >-
               **Hauptseminar "Arithmetik von Zahl- und Funktionenkörpern" (WS
               2017/18)**
@@ -1914,10 +1897,11 @@ courses:
             instructor: Prof. Dr. Böckle, Fischer
             course_type: Seminar
             pdfs:
-              - label: hier
+              - label: Seminarinformationen
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/ws17_sem_gp-coh_INFO.pdf
               - label: Programm
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/programm_gp-coh.pdf
+            language: de
             body: '<div class="ce-textpic ce-center ce-above"><p><b>Seminar</b><b>
               "Gruppenkohomologie"</b> im Wintersemester 2017</p><p>Prof. Dr.
               Gebhard Böckle, Konrad Fischer</p><p><b>Ziel</b>: Das Seminar wird
@@ -1956,6 +1940,7 @@ courses:
           - title: Algebra 2
             instructor: Dr. Malte Witte, K. Fischer
             course_type: Lecture
+            language: de
             body: >-
               # **Algebra 2** im Sommersemester 2017
 
@@ -2119,10 +2104,11 @@ courses:
             instructor: Prof. Dr. Böckle, Fischer
             course_type: Proseminar
             pdfs:
-              - label: hier
+              - label: Ankündigung
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/ws16_prosem_ankuendigung.pdf
-              - label: hier.
+              - label: Vortragsdetails
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/ws16_sem_talks_details.pdf
+            language: de
             body: >-
               **Proseminar** **"Primzahlen und Faktorisierung für die
               Kryptographie"** im Wintersemester 2016
@@ -2205,8 +2191,9 @@ courses:
             instructor: Prof. Dr. Böckle, Gräf
             course_type: Proseminar
             pdfs:
-              - label: hier
+              - label: Seminarprogramm
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/p-adic_analysis_prosem.pdf
+            language: de
             body: >-
               ## Proseminar p-adische Analysis
 
@@ -2214,20 +2201,20 @@ courses:
               ### Prof. Dr. Gebhard Böckle, Peter Gräf
 
 
-              [Termin und Ort](#c5040 "Opens internal link in current window")
+              [Termin und Ort](#termin-und-ort "Opens internal link in current window")
 
 
-              [Ankündigung und Vorbesprechung](#c5048 "Opens internal link in
+              [Ankündigung und Vorbesprechung](#ankündigung-und-vorbesprechung "Opens internal link in
               current window")
 
 
-              [Seminarprogramm](#c5042 "Opens internal link in current window")
+              [Seminarprogramm](#seminarprogramm "Opens internal link in current window")
 
 
-              [Vorträge](#c5044 "Opens internal link in current window")
+              [Vorträge](#vorträge "Opens internal link in current window")
 
 
-              [Literatur](#c5046 "Opens internal link in current window")
+              [Literatur](#literatur "Opens internal link in current window")
 
 
               #### Termin und Ort
@@ -2334,14 +2321,13 @@ courses:
               Taelman´s body of work on Drinfeld modules"'
             instructor: Prof. Dr. Böckle, Dr. Perkins, Dr. Hubschmid
             course_type: Seminar
-            pdfs:
-              - {}
           - title: Seminar "Darstellungstheorie"
             instructor: Prof. Dr. Böckle, Qiu
             course_type: Seminar
             pdfs:
-              - label: hier
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
+              - label: Seminarprogramm
+                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/dar-end/Seminarprogram.pdf
+            language: de
             body: >-
               ## Seminar zur Darstellungstheorie endlicher Gruppen
 
@@ -2349,20 +2335,19 @@ courses:
               ### Prof. Dr. Gebhard Böckle und Yujia Qiu
 
 
-              [Termin und Ort](#c3360 "Opens internal link in current window")
+              [Termin und Ort](#termin-und-ort "Opens internal link in current window")
 
 
-              [Seminarprogramm](#c3358 "Opens internal link in current window")
+              [Seminarprogramm](#seminarprogramm "Opens internal link in current window")
 
 
-              [Vorträge](#c3356 "Opens internal link in current window")
+              [Vorträge](#vorträge "Opens internal link in current window")
 
 
-              [Literatur](#c3354 "Opens internal link in current window")
+              [Literatur](#literatur "Opens internal link in current window")
 
 
-              [Ankündigung und Vorbesprechung](#c3352 "Opens internal link in
-              current window")
+              Ankündigung und Vorbesprechung (nicht im Archiv verfügbar)
 
 
               #### Termin und Ort
@@ -2378,9 +2363,7 @@ courses:
               #### Seminarprogramm
 
 
-              Das vorläufige Seminarprogramm befindet sich
-              [hier](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download").
+              [Seminarprogramm (PDF)](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/dar-end/Seminarprogram.pdf)
 
 
               #### Vorträge
@@ -2451,13 +2434,9 @@ courses:
           - title: Vorlesung "Bruhat-Tits Gebäude"
             instructor: Prof. Dr. Böckle
             course_type: Lecture
-            pdfs:
-              - {}
           - title: Vorlesung "Darstellungen und Invarianten 2"
             instructor: Dr. Cerviño
             course_type: Lecture
-            pdfs:
-              - {}
   - year: 2014
     semesters:
       - semester: Winter
@@ -2466,16 +2445,13 @@ courses:
               towards the BSD conjecture for elliptic curves over Q"'
             instructor: Prof. Dr. Böckle, Dr. Cerviño, Dr. Hubschmid
             course_type: Seminar
-            pdfs:
-              - {}
           - title: Seminar "Klassenkörpertheorie über Funktionenkörpern und Drinfeld Moduln"
             instructor: Prof. Dr. Böckle, Qiu
             course_type: Seminar
             pdfs:
-              - label: hier
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: hier
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
+              - label: Seminarprogramm (nicht verfügbar)
+              - label: Vorbesprechung (nicht verfügbar)
+            language: de
             body: >-
               ## Seminar zur Klassenkörpertheorie über Funktionenkörpern und
               Drinfeld Moduln
@@ -2484,19 +2460,19 @@ courses:
               ### Prof. Dr. Gebhard Böckle und Yujia Qiu
 
 
-              [Termin und Ort](#c3360 "Opens internal link in current window")
+              [Termin und Ort](#termin-und-ort "Opens internal link in current window")
 
 
-              [Seminarprogramm](#c3358 "Opens internal link in current window")
+              [Seminarprogramm](#seminarprogramm "Opens internal link in current window")
 
 
-              [Vorträge](#c3356 "Opens internal link in current window")
+              [Vorträge](#vorträge "Opens internal link in current window")
 
 
-              [Literatur](#c3354 "Opens internal link in current window")
+              [Literatur](#literatur "Opens internal link in current window")
 
 
-              [Ankündigung und Vorbesprechung](#c3352 "Opens internal link in
+              [Ankündigung und Vorbesprechung](#ankündigung-und-vorbesprechung "Opens internal link in
               current window")
 
 
@@ -2513,9 +2489,7 @@ courses:
               #### Seminarprogramm
 
 
-              Das vorläufige Seminarprogramm befindet sich
-              [hier](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download").
+              Das vorläufige Seminarprogramm ist nicht im Archiv verfügbar.
 
 
               #### Vorträge
@@ -2585,9 +2559,7 @@ courses:
               #### Ankündigung und Vorbesprechung
 
 
-              Die PDF-Version des Seminarprograms befindet sich
-              [hier](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download").
+              Die PDF-Version ist nicht im Archiv verfügbar.
 
 
               Die Vorbesprechung zum Seminar ist am Freitag, den 25.7. um 10:45
@@ -2599,15 +2571,12 @@ courses:
           - title: Vorlesung "Automorphe Formen"
             instructor: Prof. Dr. Böckle
             course_type: Lecture
-            pdfs:
-              - {}
           - title: Vorlesung "Darstellungen und Invarianten"
             instructor: Dr. Cerviño
             course_type: Lecture
             links:
-              - url: https://jmcrv.org/?page_id=253
-            pdfs:
-              - {}
+              - label: Course website
+                url: https://jmcrv.org/?page_id=253
       - semester: Summer
         courses:
           - title: 'Hauptseminar "Arithmetik von Zahl- und Funktionenkörpern: Shimura
@@ -2618,10 +2587,11 @@ courses:
             instructor: Prof. Dr. Böckle, Juschka, Qiu
             course_type: Seminar
             pdfs:
-              - label: hier
+              - label: Seminarprogramm
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Ann-Kristin_Juschka/LiteraturSS14/Seminarp-adischeGeometrie.pdf
-              - label: hier
+              - label: Ankündigung
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Ann-Kristin_Juschka/LiteraturSS14/Ankuendigungp-adischeGeometrie.pdf
+            language: de
             body: >-
               ## Seminar zur p-adischen Geometrie
 
@@ -2629,19 +2599,19 @@ courses:
               ### Prof. Dr. Gebhard Böckle, Ann-Kristin Juschka und Yujia Qiu
 
 
-              [Termin und Ort](#c3190 "Opens internal link in current window")
+              [Termin und Ort](#termin-und-ort "Opens internal link in current window")
 
 
-              [Seminarprogramm](#c3265 "Opens internal link in current window")
+              [Seminarprogramm](#seminarprogramm "Opens internal link in current window")
 
 
-              [Vorträge](#c3186 "Opens internal link in current window")
+              [Vorträge](#vorträge "Opens internal link in current window")
 
 
-              [Literatur](#c3184 "Opens internal link in current window")
+              [Literatur](#literatur "Opens internal link in current window")
 
 
-              [Ankündigung und Vorbesprechung](#c3262 "Opens internal link in
+              [Ankündigung und Vorbesprechung](#ankündigung-und-vorbesprechung "Opens internal link in
               current window")
 
 
@@ -2813,20 +2783,19 @@ courses:
               external link in new window">Program</a></p><p>If you are
               interested in giving a talk please let me <a class="mail"
               href="mailto:konrad.fischer@iwr.uni-heidelberg.de" title="Opens
-              window for sending email">know</a>.</p><p>Some of the references
-              are available in digital form here: <a class="internal-link"
-              href="#c3112" title="Opens internal link in current
-              window">Literature</a> (protected, <a class="mail"
+              window for sending email">know</a>.</p><p>
+              The protected literature collection is no longer linked in the archive. For access, <a class="mail"
               href="mailto:konrad.fischer@iwr.uni-heidelberg.de" title="Opens
-              window for sending email">mail me</a> for the pass)</p></div>
+              window for sending email">contact the organizer</a>.</p></div>
           - title: Seminar "Deformationen von (Pseudo-)Darstellungen"
             instructor: Prof. Dr. Böckle, Juschka
             course_type: Seminar
             pdfs:
-              - label: hier
+              - label: Seminarprogramm
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Ann-Kristin_Juschka/Literatur/SeminarDeterminants_01.pdf
-              - label: hier
+              - label: Ankündigung
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Ann-Kristin_Juschka/Literatur/AnkuendigungDeterminants.pdf
+            language: de
             body: >-
               ## Seminar über Deformationen von (Pseudo-)Darstellungen
 
@@ -2834,16 +2803,16 @@ courses:
               ### Prof. Dr. Gebhard Böckle und Ann-Kristin Juschka
 
 
-              [Termin und Ort](#c3051 "Opens internal link in current window")
+              [Termin und Ort](#termin-und-ort "Opens internal link in current window")
 
 
-              [Seminarprogramm](#c3085 "Opens internal link in current window")
+              [Seminarprogramm](#seminarprogramm "Opens internal link in current window")
 
 
-              [Vorträge](#c3063 "Opens internal link in current window")
+              [Vorträge](#vorträge "Opens internal link in current window")
 
 
-              [Ankündigung](#c3049 "Opens internal link in current window")
+              [Ankündigung](#ankündigung "Opens internal link in current window")
 
 
               #### Termin und Ort
@@ -2942,45 +2911,13 @@ courses:
           - title: Exercise sessions for "Lineare Algebra 2"
             instructor: Dr. Maurischat
             course_type: Exercise
-            body: >-
-              # AG Computational Arithmetic Geometry
-
-
-              ### [Prof. Dr. Gebhard
-              Böckle](/members/prof-dr-gebhard-bockle/ "Opens internal link
-              in current window")
-
-
-              This is the website of the research group "computational
-              arithmetic geometry" at the Interdisciplinary Center for
-              Scientific Computing (IWR) in
-              [Heidelberg](http://www.heidelberg.de/ "Opens external link in new
-              window").
-
-
-              Within algebraic number theory and arithmetic geometry, the focus
-              of the research group is on Galois representations, their
-              relations to modular forms and elliptic curves, their deformation
-              theory etc., as well as on some aspects of function field
-              arithmetic such as L-functions and Drinfeld modular forms.
-
-
-              To tackle problems in the themes described above, we apply a broad
-              range of methods. On one hand we pursue these questions by purely
-              theoretical methods. On the other, we use computer algebra to
-              carry out experiments that help us gather examples for the theory
-              or to solve particular questions that arise from the theory. Some
-              members of our group have also developed routines on top of
-              existing computer algebra packages. A more detailed survey of our
-              activities can be found [here](/research/ "Opens internal link in
-              current window") and in the [publications](/publications/ "Opens
-              internal link in current window") of our members.
           - title: Group cohomology
             instructor: Dr. Cerviño
             course_type: Lecture
           - title: Seminar "Torische Varietäten"
             instructor: Prof. Dr. Böckle
             course_type: Seminar
+            language: de
             body: '<div class="ce-textpic ce-right ce-intext ce-nowrap"><p><b>Seminar</b><b>
               "Torische Varietäten"</b> im Sommersemester 2013</p><p>Prof. Dr.
               Gebhard Böckle, Konrad Fischer</p><p><b>Ziel</b>: Das Seminar wird
@@ -3026,8 +2963,6 @@ courses:
           - title: Seminar "Trianguline Representations"
             instructor: Prof. Dr. Böckle
             course_type: Seminar
-            pdfs:
-              - {}
   - year: 2012
     semesters:
       - semester: Winter
@@ -3035,6 +2970,7 @@ courses:
           - title: Algebraische Geometrie 1
             instructor: Prof. Dr. Böckle
             course_type: Lecture
+            language: de
             body: >-
               ## Algebraische Geometrie 1
 
@@ -3091,34 +3027,21 @@ courses:
             instructor: Qiu
             course_type: Exercise
             pdfs:
-              - label: hier
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 12
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Wiederholungszettel
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 11
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 10
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 9
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben  8
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 7
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 6
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 5
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 4
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 3
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 2
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              - label: Aufgaben 1
-                file: /assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
+              - label: Skript (nicht verfügbar)
+              - label: Aufgaben 12 (nicht verfügbar)
+              - label: Wiederholungszettel (nicht verfügbar)
+              - label: Aufgaben 11 (nicht verfügbar)
+              - label: Aufgaben 10 (nicht verfügbar)
+              - label: Aufgaben 9 (nicht verfügbar)
+              - label: Aufgaben  8 (nicht verfügbar)
+              - label: Aufgaben 7 (nicht verfügbar)
+              - label: Aufgaben 6 (nicht verfügbar)
+              - label: Aufgaben 5 (nicht verfügbar)
+              - label: Aufgaben 4 (nicht verfügbar)
+              - label: Aufgaben 3 (nicht verfügbar)
+              - label: Aufgaben 2 (nicht verfügbar)
+              - label: Aufgaben 1 (nicht verfügbar)
+            language: de
             body: >-
               ## Analytische Zahlentheorie I
 
@@ -3154,7 +3077,7 @@ courses:
               ## Skript für den Kurs
 
 
-              [hier](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file download")
+              Das Skript ist nicht im Archiv verfügbar.
 
 
               updated: 21.03.2013
@@ -3163,57 +3086,44 @@ courses:
               ## Aufgaben
 
 
-              [Aufgaben 12](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 12 (nicht verfügbar)
 
 
-              [Wiederholungszettel](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf
-              "Initiates file download")  zu eroertern in der Uebungsstunde am
+              Wiederholungszettel (nicht verfügbar)  zu eroertern in der Uebungsstunde am
               30.01.
 
 
-              [Aufgaben 11](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 11 (nicht verfügbar)
 
 
-               [Aufgaben 10](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Opens internal
-              link in current window")
+               Aufgaben 10 (nicht verfügbar)
 
 
-              [Aufgaben 9](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 9 (nicht verfügbar)
 
 
-              [Aufgaben  8](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben  8 (nicht verfügbar)
 
 
-              [Aufgaben 7](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 7 (nicht verfügbar)
 
 
-              [Aufgaben 6](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 6 (nicht verfügbar)
 
 
-              [Aufgaben 5](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 5 (nicht verfügbar)
 
 
-              [Aufgaben 4](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 4 (nicht verfügbar)
 
 
-              [Aufgaben 3](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 3 (nicht verfügbar)
 
 
-              [Aufgaben 2](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 2 (nicht verfügbar)
 
 
-              [Aufgaben 1](/assets/img/fileadmin/groups/arithgeo/templates/data/Yujia_Qiu/AZ.pdf "Initiates file
-              download")
+              Aufgaben 1 (nicht verfügbar)
 
 
               Bitte geben vor 13 Uhr Freitags ins Postfach neben Hoersaal 2 ab!
@@ -3223,49 +3133,12 @@ courses:
           - title: Exercise sessions for "Lineare Algebra 1"
             instructor: Dr. Maurischat
             course_type: Exercise
-            body: >-
-              # AG Computational Arithmetic Geometry
-
-
-              ### [Prof. Dr. Gebhard
-              Böckle](/members/prof-dr-gebhard-bockle/ "Opens internal link
-              in current window")
-
-
-              This is the website of the research group "computational
-              arithmetic geometry" at the Interdisciplinary Center for
-              Scientific Computing (IWR) in
-              [Heidelberg](http://www.heidelberg.de/ "Opens external link in new
-              window").
-
-
-              Within algebraic number theory and arithmetic geometry, the focus
-              of the research group is on Galois representations, their
-              relations to modular forms and elliptic curves, their deformation
-              theory etc., as well as on some aspects of function field
-              arithmetic such as L-functions and Drinfeld modular forms.
-
-
-              To tackle problems in the themes described above, we apply a broad
-              range of methods. On one hand we pursue these questions by purely
-              theoretical methods. On the other, we use computer algebra to
-              carry out experiments that help us gather examples for the theory
-              or to solve particular questions that arise from the theory. Some
-              members of our group have also developed routines on top of
-              existing computer algebra packages. A more detailed survey of our
-              activities can be found [here](/research/ "Opens internal link in
-              current window") and in the [publications](/publications/ "Opens
-              internal link in current window") of our members.
           - title: Seminar "Affine algebraische Gruppen"
             instructor: Prof. Dr. Böckle, Dr. Cerviño
             course_type: Seminar
-            pdfs:
-              - {}
           - title: Seminar "Transcendence theory in positive characteristic"
             instructor: Prof. Dr. Böckle, Dr. Hubschmid
             course_type: Seminar
-            pdfs:
-              - {}
       - semester: Summer
         courses:
           - title: Algebra 2
@@ -3274,44 +3147,9 @@ courses:
           - title: Exercise sessions for "Computeralgebra"
             instructor: Dr. Maurischat
             course_type: Exercise
-            body: >-
-              # AG Computational Arithmetic Geometry
-
-
-              ### [Prof. Dr. Gebhard
-              Böckle](/members/prof-dr-gebhard-bockle/ "Opens internal link
-              in current window")
-
-
-              This is the website of the research group "computational
-              arithmetic geometry" at the Interdisciplinary Center for
-              Scientific Computing (IWR) in
-              [Heidelberg](http://www.heidelberg.de/ "Opens external link in new
-              window").
-
-
-              Within algebraic number theory and arithmetic geometry, the focus
-              of the research group is on Galois representations, their
-              relations to modular forms and elliptic curves, their deformation
-              theory etc., as well as on some aspects of function field
-              arithmetic such as L-functions and Drinfeld modular forms.
-
-
-              To tackle problems in the themes described above, we apply a broad
-              range of methods. On one hand we pursue these questions by purely
-              theoretical methods. On the other, we use computer algebra to
-              carry out experiments that help us gather examples for the theory
-              or to solve particular questions that arise from the theory. Some
-              members of our group have also developed routines on top of
-              existing computer algebra packages. A more detailed survey of our
-              activities can be found [here](/research/ "Opens internal link in
-              current window") and in the [publications](/publications/ "Opens
-              internal link in current window") of our members.
           - title: Seminar "Automorphic Forms and representations of GL2"
             instructor: Dr. Cerviño, Dr. Centeleghe
             course_type: Seminar
-            pdfs:
-              - {}
   - year: 2011
     semesters:
       - semester: Winter
@@ -3319,52 +3157,15 @@ courses:
           - title: Algebra 1
             instructor: Prof. Dr. Böckle
             course_type: Lecture
-            body: >-
-              # AG Computational Arithmetic Geometry
-
-
-              ### [Prof. Dr. Gebhard
-              Böckle](/members/prof-dr-gebhard-bockle/ "Opens internal link
-              in current window")
-
-
-              This is the website of the research group "computational
-              arithmetic geometry" at the Interdisciplinary Center for
-              Scientific Computing (IWR) in
-              [Heidelberg](http://www.heidelberg.de/ "Opens external link in new
-              window").
-
-
-              Within algebraic number theory and arithmetic geometry, the focus
-              of the research group is on Galois representations, their
-              relations to modular forms and elliptic curves, their deformation
-              theory etc., as well as on some aspects of function field
-              arithmetic such as L-functions and Drinfeld modular forms.
-
-
-              To tackle problems in the themes described above, we apply a broad
-              range of methods. On one hand we pursue these questions by purely
-              theoretical methods. On the other, we use computer algebra to
-              carry out experiments that help us gather examples for the theory
-              or to solve particular questions that arise from the theory. Some
-              members of our group have also developed routines on top of
-              existing computer algebra packages. A more detailed survey of our
-              activities can be found [here](/research/ "Opens internal link in
-              current window") and in the [publications](/publications/ "Opens
-              internal link in current window") of our members.
           - title: Proseminar "Bilinear forms and classical groups"
             instructor: Prof. Dr. Böckle, Dr. Maurischat
             course_type: Seminar
           - title: Seminar "Borcherds Products"
             instructor: Prof. Dr. Böckle, Dr. Cerviño
             course_type: Seminar
-            pdfs:
-              - {}
           - title: Seminar "Ikeda-Lift"
             instructor: Dr. Bouganis, Dr. Cerviño, Dr. Kasten
             course_type: Seminar
-            pdfs:
-              - {}
   - year: 2010
     semesters:
       - semester: Winter
@@ -3375,39 +3176,6 @@ courses:
           - title: Exercise sessions for "Introduction to elementary geometry"
             instructor: Ralf Butenuth
             course_type: Exercise
-            body: >-
-              # AG Computational Arithmetic Geometry
-
-
-              ### [Prof. Dr. Gebhard
-              Böckle](/members/prof-dr-gebhard-bockle/ "Opens internal link
-              in current window")
-
-
-              This is the website of the research group "computational
-              arithmetic geometry" at the Interdisciplinary Center for
-              Scientific Computing (IWR) in
-              [Heidelberg](http://www.heidelberg.de/ "Opens external link in new
-              window").
-
-
-              Within algebraic number theory and arithmetic geometry, the focus
-              of the research group is on Galois representations, their
-              relations to modular forms and elliptic curves, their deformation
-              theory etc., as well as on some aspects of function field
-              arithmetic such as L-functions and Drinfeld modular forms.
-
-
-              To tackle problems in the themes described above, we apply a broad
-              range of methods. On one hand we pursue these questions by purely
-              theoretical methods. On the other, we use computer algebra to
-              carry out experiments that help us gather examples for the theory
-              or to solve particular questions that arise from the theory. Some
-              members of our group have also developed routines on top of
-              existing computer algebra packages. A more detailed survey of our
-              activities can be found [here](/research/ "Opens internal link in
-              current window") and in the [publications](/publications/ "Opens
-              internal link in current window") of our members.
           - title: Linear Algebra 1
             instructor: Prof. Dr. Böckle
             course_type: Lecture
@@ -3422,7 +3190,6 @@ courses:
             instructor: mit U. Goertz und G. Wiese
             course_type: Seminar
             pdfs:
-              - {}
               - label: The Eigencurve (mit U. Goertz und G. Wiese)
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Hauptseminare/0910WS_Eigencurve.pdf
           - title: Mathematik Vorkurs
@@ -3435,7 +3202,6 @@ courses:
             instructor: G. Böckle, G. Wiese
             course_type: Seminar
             pdfs:
-              - {}
               - label: Study group on p-adic L-functions and the Mazur-Tate-Teitelbaum
                   conjecture
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Hauptseminare/09SS_pAdicLF.pdf
@@ -3453,7 +3219,6 @@ courses:
             instructor: G. Böckle, G. Wiese
             course_type: Seminar
             pdfs:
-              - {}
               - label: p-adische Galoisdarstellungen
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Hauptseminare/0809WS_PadicGalois.pdf
           - title: Mathematik Vorkurs
@@ -3469,14 +3234,12 @@ courses:
             instructor: G. Böckle, G. Hein
             course_type: Seminar
             pdfs:
-              - {}
               - label: Eine kanonische Kompaktifizierung des Modulraums Abelscher Varietäten
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Hauptseminare/08SS_CanComp.pdf
           - title: "Arbeitsgemeinschaft: Quaternionenalgebren"
             instructor: G. Böckle, J.-M. Cerviño, G. Wiese
             course_type: Seminar
             pdfs:
-              - {}
               - label: Quaternionenalgebren
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Hauptseminare/08SS_QuaternionAlgebras.pdf
           - title: Explizite Klassenkörpertheorie
@@ -3486,7 +3249,6 @@ courses:
             instructor: Prof. Dr. Böckle, Dr. Cerviño
             course_type: Seminar
             pdfs:
-              - {}
               - label: Quadratische Formen
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/QF_ProgrammC.pdf
   - year: 2007
@@ -3497,7 +3259,6 @@ courses:
             instructor: G. Böckle, G. Frey
             course_type: Seminar
             pdfs:
-              - {}
               - label: Kolyvagin's Euler system for elliptic curves
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Hauptseminare/0708WS_Kolyv.pdf
           - title: Mathematik Vorkurs
@@ -3514,14 +3275,12 @@ courses:
             instructor: P. Angel, G. Böckle, J.-M. Cerviño, G. Wiese
             course_type: Seminar
             pdfs:
-              - {}
               - label: Einführung in die Theorie der Automorphen Formen
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Hauptseminare/06SS_AutFormen.pdf
           - title: Seminar "Elliptische Kurven"
             instructor: Prof. Dr. Böckle, Dr. Cerviño
             course_type: Seminar
             pdfs:
-              - {}
               - label: Elliptische Kurven
                 file: /assets/img/fileadmin/groups/arithgeo/templates/data/Seminare/EllKurvenSemRev2.pdf
           - title: Übungen zu "Lineare Algebra II"
@@ -3608,4 +3367,3 @@ courses:
           - title: Elliptische Kurven und Anwendungen in der Krytographie
             instructor: Prof. Dr. Böckle
             course_type: Lecture
-  - year: 9999
