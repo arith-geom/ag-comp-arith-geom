@@ -24,8 +24,10 @@ jobs:
       - name: Check public HTTP links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
+          # Resolve root-relative paths before filtering out local files.
+          # The production build checks those links with HTMLProofer.
           args: >-
-            --scheme http --scheme https --exclude-all-private
+            --root-dir / --scheme http --scheme https --exclude-all-private
             --max-retries 2 --max-concurrency 6 --timeout 15
             './_site/**/*.html' './docs/**/*.md' README.md
           fail: true
